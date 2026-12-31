@@ -10,10 +10,12 @@ from typing import Any
 from .classifier import (
     ALL_CATEGORIES,
     CAT_A,
+    CAT_B,
     CAT_C,
     CAT_D,
     annotate_records,
     cluster_a_candidates,
+    cluster_b_subreasons,
     cluster_c_subreasons,
     count_unsupported_feature_types,
 )
@@ -111,6 +113,7 @@ def build_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         "self_heal_warnings": self_heal,
         "occt_referee": referee_stats,
         "unsupported_feature_types": count_unsupported_feature_types(annotated, top_k=20),
+        "b_transpiler_subreasons": cluster_b_subreasons(annotated, top_k=15),
         "c_adapter_subreasons": cluster_c_subreasons(annotated, top_k=15),
         "triage_A_candidates": cluster_a_candidates(annotated, top_k=10),
     }
@@ -207,6 +210,17 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         lines.extend(["", "## `self_heal_check` Warnings", ""])
         for code, cnt in summary["self_heal_warnings"].items():
             lines.append(f"- `{code}`: `{cnt}`")
+
+    lines.extend(["", f"## `{CAT_B}` Failure Sub-Reason Breakdown", ""])
+    b_subs = summary.get("b_transpiler_subreasons") or []
+    if b_subs:
+        lines.append("| Error Code | Dataset | Count | Sample Item IDs |")
+        lines.append("| --- | --- | ---: | --- |")
+        for b in b_subs:
+            ids = ", ".join(f"`{i}`" for i in b["sample_item_ids"])
+            lines.append(f"| `{b['error_code']}` | `{b['dataset']}` | {b['count']} | {ids} |")
+    else:
+        lines.append(f"No `{CAT_B}` failures recorded in this run.")
 
     lines.extend(["", f"## `{CAT_C}` Failure Sub-Reason Breakdown", ""])
     c_subs = summary.get("c_adapter_subreasons") or []

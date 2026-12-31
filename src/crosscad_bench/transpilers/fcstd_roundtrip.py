@@ -40,22 +40,139 @@ src = sys.argv[-2]
 out_path = sys.argv[-1]
 doc = FreeCAD.openDocument(src)
 try:
-    objs = [o for o in doc.Objects if hasattr(o, "Shape") and not o.Shape.isNull()]
+    _SKIP_PREFIXES = (
+        "Sketcher::",
+        "PartDesign::Plane",
+        "PartDesign::Line",
+        "PartDesign::Point",
+        "PartDesign::CoordinateSystem",
+        "PartDesign::ShapeBinder",
+        "PartDesign::SubShapeBinder",
+        "App::Origin",
+        "App::Line",
+        "App::Plane",
+        "App::Point",
+        "App::DocumentObjectGroup",
+        "Spreadsheet::",
+        "TechDraw::",
+        "Drawing::",
+        "Mesh::",
+    )
+
+    def _is_geom(o):
+        return (
+            o is not None
+            and hasattr(o, "Shape")
+            and not o.Shape.isNull()
+            and not o.TypeId.startswith(_SKIP_PREFIXES)
+            and o.TypeId != "App::Part"
+        )
+
+    def _is_2d_only(o):
+        sh = o.Shape
+        return len(sh.Solids) == 0 and len(sh.Faces) == 0
+
+    def _collect_consumed_refs(root):
+        # Transitively collect geometry objects referenced via OutList / Support / AttachmentSupport.
+        consumed = set()
+        stack = []
+        def _push_deps(obj):
+            for dep in getattr(obj, "OutList", None) or []:
+                stack.append(dep)
+            for attr in ("Support", "AttachmentSupport"):
+                sup = getattr(obj, attr, None)
+                if not sup:
+                    continue
+                if isinstance(sup, (list, tuple)):
+                    for item in sup:
+                        if isinstance(item, (list, tuple)) and item:
+                            stack.append(item[0])
+                        else:
+                            stack.append(item)
+                else:
+                    stack.append(sup)
+        _push_deps(root)
+        visited = set()
+        while stack:
+            cur = stack.pop()
+            if cur is None or not hasattr(cur, "Name") or cur.Name in visited:
+                continue
+            visited.add(cur.Name)
+            if cur.Name != root.Name and hasattr(cur, "Shape") and not cur.Shape.isNull():
+                if not cur.TypeId.startswith(_SKIP_PREFIXES) and cur.TypeId != "App::Part":
+                    consumed.add(cur.Name)
+            _push_deps(cur)
+        return consumed
+
+    def _global_placement(obj, parent_map):
+        pl = obj.Placement.copy() if hasattr(obj, "Placement") else FreeCAD.Placement()
+        cur = obj.Name
+        seen = {cur}
+        while cur in parent_map:
+            par = parent_map[cur]
+            if par.Name in seen:
+                break
+            seen.add(par.Name)
+            if hasattr(par, "Placement"):
+                pl = par.Placement.multiply(pl)
+            cur = par.Name
+        return pl
+
+    all_objs = [o for o in doc.Objects if hasattr(o, "Shape") and not o.Shape.isNull()]
     parametric_types = {"PartDesign::Pad", "PartDesign::Pocket", "PartDesign::Revolution",
                         "PartDesign::Groove", "PartDesign::Fillet", "PartDesign::Chamfer",
                         "PartDesign::Hole", "Part::Box", "Part::Cylinder", "Part::Extrusion",
                         "Part::Fuse", "Part::Cut", "Part::Common", "Sketcher::SketchObject"}
-    has_parametric = any(o.TypeId in parametric_types for o in objs)
-    dead_brep_only = bool(objs) and all(o.TypeId == "Part::Feature" for o in objs) and not has_parametric
+    has_parametric = any(o.TypeId in parametric_types for o in all_objs)
+    dead_brep_only = bool(all_objs) and all(o.TypeId == "Part::Feature" for o in all_objs) and not has_parametric
+
+    inside_body = set()
+    parent_map = {}
+    for o in doc.Objects:
+        if o.TypeId == "PartDesign::Body":
+            for child in getattr(o, "Group", None) or []:
+                inside_body.add(child.Name)
+                parent_map[child.Name] = o
+        elif o.TypeId == "App::Part":
+            for child in getattr(o, "Group", None) or []:
+                parent_map[child.Name] = o
+
+    # Prefer explicit crosscad_result_object when present.
+    root_objs = []
+    meta_name = doc.Meta.get("crosscad_result_object") if hasattr(doc, "Meta") else None
+    if meta_name:
+        target = doc.getObject(meta_name)
+        if target is not None and hasattr(target, "Shape") and not target.Shape.isNull():
+            root_objs = [target]
+
+    if not root_objs:
+        candidates = [o for o in doc.Objects if _is_geom(o) and o.Name not in inside_body]
+        # Filter out pure 2D/wire-only helper objects when solid or face objects exist.
+        has_3d_or_face = any(not _is_2d_only(o) for o in candidates)
+        if has_3d_or_face:
+            candidates = [o for o in candidates if not _is_2d_only(o)]
+        consumed = set()
+        for o in candidates:
+            consumed.update(_collect_consumed_refs(o))
+        root_objs = [o for o in candidates if o.Name not in consumed]
+        if not root_objs:
+            root_objs = candidates
+
+    placed_shapes = []
+    for o in root_objs:
+        sh = o.Shape.copy()
+        if o.Name in parent_map and o.TypeId != "PartDesign::Body":
+            anc_pl = _global_placement(parent_map[o.Name], parent_map)
+            sh.Placement = anc_pl.multiply(sh.Placement)
+        placed_shapes.append(sh)
 
     solids = []
     shells = []
-    for o in objs:
-        sh = o.Shape
+    for sh in placed_shapes:
         solids.extend(sh.Solids)
         shells.extend(sh.Shells)
 
-    compound = Part.makeCompound([o.Shape for o in objs]) if objs else None
+    compound = placed_shapes[0] if len(placed_shapes) == 1 else (Part.makeCompound(placed_shapes) if placed_shapes else None)
     baseline = None
     output_kind = "solid"
     if compound is not None and not compound.isNull():
@@ -75,7 +192,6 @@ try:
             area_mm2 = float(compound.Area)
             com = compound.CenterOfMass if hasattr(compound, "CenterOfMass") else FreeCAD.Vector(0, 0, 0)
             cx_m, cy_m, cz_m = com.x * 1e-3, com.y * 1e-3, com.z * 1e-3
-            # Compute accurate area-weighted centroid across faces for open_sheet comparison.
             total_area = 0.0
             wx = wy = wz = 0.0
             for f in compound.Faces:
@@ -105,7 +221,8 @@ try:
             "bbox_is_conservative": False,
         }
     res = {
-        "object_count": len(objs),
+        "object_count": len(root_objs),
+        "root_names": [o.Name for o in root_objs],
         "solid_count": len(solids),
         "shell_count": len(shells),
         "has_parametric": has_parametric,

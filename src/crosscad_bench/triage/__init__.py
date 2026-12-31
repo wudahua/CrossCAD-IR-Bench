@@ -13,6 +13,7 @@ from .classifier import (
     annotate_records,
     classify_record,
     cluster_a_candidates,
+    cluster_b_subreasons,
     cluster_c_subreasons,
     count_unsupported_feature_types,
 )
@@ -30,6 +31,7 @@ __all__ = [
     "build_summary",
     "classify_record",
     "cluster_a_candidates",
+    "cluster_b_subreasons",
     "cluster_c_subreasons",
     "count_unsupported_feature_types",
     "render_summary_markdown",

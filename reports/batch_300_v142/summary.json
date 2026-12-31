@@ -1,4 +1,18 @@
 {
+  "b_transpiler_subreasons": [
+    {
+      "count": 46,
+      "dataset": "freecad_library",
+      "error_code": "GAP_UNSUPPORTED_FEATURE_TREE",
+      "sample_item_ids": [
+        "fc_001_square_bar_40_en1005",
+        "fc_002_flat_bar_60x6_en1005",
+        "fc_003_upe-profile_200_din1",
+        "fc_004_he-m-profile_340_din",
+        "fc_005_angle_bar_70x50x6_en"
+      ]
+    }
+  ],
   "by_dataset": {
     "deepcad": {
       "clean": 150,
@@ -7,7 +21,7 @@
     },
     "freecad_library": {
       "clean": 79,
-      "passed": 10,
+      "passed": 14,
       "raw": 90
     },
     "fusion360_gallery": {
@@ -18,14 +32,24 @@
   },
   "c_adapter_subreasons": [
     {
-      "count": 4,
+      "count": 15,
+      "dataset": "freecad_library",
+      "error_code": "OCCT_OTHER_BUILD_ERROR",
+      "sample_item_ids": [
+        "fc_012_screw_m5x22_iso4762_",
+        "fc_014_screw_m2x8_iso4762_8",
+        "fc_015_led_holder",
+        "fc_016_screw_m5x65_iso4762_",
+        "fc_019_screw_m5x35_iso4762_"
+      ]
+    },
+    {
+      "count": 2,
       "dataset": "freecad_library",
       "error_code": "BASELINE_FAIL",
       "sample_item_ids": [
         "fc_028_sprocket_iso606_simp",
-        "fc_058_sprocket_iso606_simp",
-        "fc_069_gantry_plate_20mm_v_",
-        "fc_088_profile_bosh_30x30mm"
+        "fc_058_sprocket_iso606_simp"
       ]
     },
     {
@@ -44,66 +68,98 @@
       "sample_item_ids": [
         "f360_55216_d28562a7_0000"
       ]
+    },
+    {
+      "count": 1,
+      "dataset": "freecad_library",
+      "error_code": "OCCT_BOOLEAN_OR_SOLID_FAILED",
+      "sample_item_ids": [
+        "fc_051_iso4762_hex_socket_h"
+      ]
+    },
+    {
+      "count": 1,
+      "dataset": "freecad_library",
+      "error_code": "OCCT_FEATURE_OP_FAILED",
+      "sample_item_ids": [
+        "fc_089_iso4762_hex_socket_h"
+      ]
     }
   ],
   "categories": {
     "A_protocol_semantic": 0,
-    "B_transpiler_or_exporter": 65,
-    "C_adapter_or_kernel": 7,
+    "B_transpiler_or_exporter": 46,
+    "C_adapter_or_kernel": 22,
     "D_dirty_source_data": 13,
     "INFRA_FETCH_ERROR": 0,
-    "PASS": 215
+    "PASS": 219
   },
   "funnel": {
     "s1_transpiled": {
-      "clean_passed": 222,
-      "clean_rate": 0.773519,
+      "clean_passed": 241,
+      "clean_rate": 0.839721,
       "clean_total": 287,
-      "passed": 222,
-      "raw_rate": 0.74,
+      "passed": 241,
+      "raw_rate": 0.803333,
       "raw_total": 300
     },
     "s2_l0_valid": {
-      "clean_passed": 222,
-      "clean_rate": 0.773519,
+      "clean_passed": 241,
+      "clean_rate": 0.839721,
       "clean_total": 287,
-      "passed": 222,
-      "raw_rate": 0.74,
+      "passed": 241,
+      "raw_rate": 0.803333,
       "raw_total": 300
     },
     "s3_l2_compiled": {
-      "clean_passed": 222,
-      "clean_rate": 0.773519,
+      "clean_passed": 241,
+      "clean_rate": 0.839721,
       "clean_total": 287,
-      "passed": 222,
-      "raw_rate": 0.74,
+      "passed": 241,
+      "raw_rate": 0.803333,
       "raw_total": 300
     },
     "s4_l3_reloaded_match": {
-      "clean_passed": 215,
-      "clean_rate": 0.749129,
+      "clean_passed": 219,
+      "clean_rate": 0.763066,
       "clean_total": 287,
-      "passed": 215,
-      "raw_rate": 0.716667,
+      "passed": 219,
+      "raw_rate": 0.73,
       "raw_total": 300
     }
   },
   "node_coverage": {
-    "circular_pattern": {
+    "chamfer": {
       "in_s4_pass_items": 0,
-      "total_occurrences": 2
+      "total_occurrences": 4
+    },
+    "circular_pattern": {
+      "in_s4_pass_items": 1,
+      "total_occurrences": 3
+    },
+    "combine": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 1
     },
     "extrude": {
-      "in_s4_pass_items": 474,
-      "total_occurrences": 485
+      "in_s4_pass_items": 481,
+      "total_occurrences": 506
+    },
+    "linear_pattern": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 1
+    },
+    "mirror": {
+      "in_s4_pass_items": 3,
+      "total_occurrences": 3
     },
     "revolve": {
       "in_s4_pass_items": 0,
-      "total_occurrences": 2
+      "total_occurrences": 4
     },
     "sketch": {
-      "in_s4_pass_items": 474,
-      "total_occurrences": 487
+      "in_s4_pass_items": 481,
+      "total_occurrences": 510
     }
   },
   "occt_referee": {
@@ -120,54 +176,19 @@
   "triage_A_candidates": [],
   "unsupported_feature_types": [
     {
-      "count": 16,
-      "share_of_flagged": 0.761905,
-      "type_id": "PartDesign::Pocket"
+      "count": 44,
+      "share_of_flagged": 0.956522,
+      "type_id": "Part::Extrusion:non_positive_length"
     },
     {
       "count": 1,
-      "share_of_flagged": 0.047619,
-      "type_id": "Part::Feature"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.047619,
+      "share_of_flagged": 0.021739,
       "type_id": "Part::FeaturePython"
     },
     {
       "count": 1,
-      "share_of_flagged": 0.047619,
-      "type_id": "PartDesign::Chamfer"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.047619,
-      "type_id": "PartDesign::LinearPattern"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.047619,
-      "type_id": "PartDesign::Mirrored:missing_originals"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.047619,
-      "type_id": "PartDesign::MultiTransform"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.047619,
-      "type_id": "PartDesign::Pad"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.047619,
-      "type_id": "PartDesign::PolarPattern:missing_original"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.047619,
-      "type_id": "PartDesign::Revolution"
+      "share_of_flagged": 0.021739,
+      "type_id": "dead_brep:Part::Feature"
     }
   ]
 }
