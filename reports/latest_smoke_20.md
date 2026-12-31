@@ -51,6 +51,10 @@
 | `surface_planar` | 2 | 2 |
 | `thicken` | 1 | 1 |
 
+## `C_adapter_or_kernel` Failure Sub-Reason Breakdown
+
+No `C_adapter_or_kernel` failures recorded in this run.
+
 ## Top `A_protocol_semantic` Candidates (for `RFC-004`)
 
 No `A_protocol_semantic` gaps recorded in this run.

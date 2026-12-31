@@ -134,7 +134,7 @@ def test_parts_json_transpiler_deepcad_and_fusion() -> None:
     assert cx.validate(g_fu, profile="1.4").ok
 
 
-def test_parts_json_flags_multi_region_and_two_sides_cut_as_protocol_gaps() -> None:
+def test_parts_json_multi_face_expands_losslessly_and_two_sides_cut_is_a_gap() -> None:
     multi_face = {
         "parts": {
             "part_1": {
@@ -147,9 +147,10 @@ def test_parts_json_flags_multi_region_and_two_sides_cut_as_protocol_gaps() -> N
             }
         }
     }
-    with pytest.raises(ProtocolSemanticGapError) as e1:
-        transpile_deepcad(multi_face)
-    assert e1.value.subcode == "multi_region_subloop"
+    graph, meta = transpile_deepcad(multi_face)
+    assert meta["multi_face_expansions"] == 1
+    assert len([n for n in graph["nodes"] if n["type"] == "extrude"]) == 2
+    assert cx.validate(graph, profile="1.4").ok
 
     two_side_cut = {
         "parts": {

@@ -54,16 +54,18 @@ uv run crosscad-bench report \
 
 ## Latest Results
 
-- **20-fixture MIT smoke**: [reports/latest_smoke_20.md](reports/latest_smoke_20.md) — `20/20` passed across `S1`–`S4` + OCCT referee `< 0.01 mm`.
-- **300-model stratified batch (`seed=20261231`)**: [reports/batch_300_v142/SUMMARY.md](reports/batch_300_v142/SUMMARY.md) — `300/300` completed in `2m34s` across 4 shards (zero crashes, `0 INFRA_FETCH_ERROR`), `144/300` raw (`144/289 = 49.83%` clean) S4 pass:
-  - `deepcad` (150): `112/150` (`74.67%`) S4 pass; `34` `A_protocol_semantic` (`multi_region_subloop`)
-  - `fusion360_gallery` (60, CC-BY-NC-4.0): `32/60` (`53.33%`) S4 pass; `16` `A_protocol_semantic` (`multi_region_subloop`)
-  - `freecad_library` (90 @ `398e284626`): `0/79` clean (`11 D_dirty_source_data`; `79 B_transpiler_or_exporter` — `exporter.py` requires `crosscad_parametric_mode` tag not present on native community `.FCStd` files)
+- **20-fixture MIT smoke (`v0.4.0`)**: [reports/latest_smoke_20.md](reports/latest_smoke_20.md) — `20/20` passed across `S1`–`S4` + OCCT referee `< 0.01 mm`.
+- **1,000-model stratified batch (`seed=20261231`)**: [reports/batch_1000_v142/SUMMARY.md](reports/batch_1000_v142/SUMMARY.md) — `1,000/1,000` completed in `12m59s` across 4 shards (zero crashes, `0 INFRA_FETCH_ERROR`), `577/1,000` raw (`577/961 = 60.04%` clean) S4 pass:
+  - `deepcad` (500): **`443/500` (`88.60%`)** S4 pass; `57` hit `OCCT_COMPOUND_CENTER_OF_MASS_BUG`
+  - `fusion360_gallery` (200, CC-BY-NC-4.0): **`134/200` (`67.00%` raw / `68.72%` clean)** S4 pass; `61` hit `OCCT_COMPOUND_CENTER_OF_MASS_BUG`; `5` `D_dirty_source_data`
+  - `freecad_library` (300 @ `398e284626`): `0/266` clean (`34 D_dirty_source_data`; `266 B_transpiler_or_exporter` — `exporter.py` requires `crosscad_parametric_mode` tag)
+  - **`118/118` (`100%`) of `C_adapter_or_kernel` failures** trace to one line in `MCP_FreeCAD_MechDog v0.4.0`: `_freecad_worker.py:1470` (`AttributeError: 'Part.Compound' object has no attribute 'CenterOfMass'`)!
+- **300-model `M3-2` multi-face fix before/after**: [reports/batch_300_v142/SUMMARY.md](reports/batch_300_v142/SUMMARY.md) — eliminating `multi_region_subloop` false positive drove `A_protocol_semantic` **`50 → 0`** and S4 pass **`144/300 → 172/300` (`+28`; `DeepCAD 74.67% → 89.33%`, `Fusion 53.33% → 63.33%`)**.
 - **`S12` 3-kernel OCCT referee**: [reports/s12_occt_referee_v142.md](reports/s12_occt_referee_v142.md) — CATIA CGM vs SW Parasolid vs FreeCAD OCCT (`no_window` & `circular_window` agree to sub-0.02 mm³; 6-point periodic cubic spline diverges `16,855.92 < 16,868.18 < 16,873.11 mm³`).
 
 ## Milestones
 
 - **M1 (Done)**: Repository scaffold, governance, 3-tier fetchers, transpilers, isolated L3 runner, OCCT referee, triage/report engine, 20 MIT synthetic smoke fixtures, and CI workflows.
 - **M2 (Done)**: 300-model stratified manifest (`DeepCAD 150` / `FreeCAD-library 90` / `Fusion 60`), 4-shard baseline report, streaming archive hardening, and `S12` visor 3-kernel OCCT attribution.
-- **M3**: 1,000-model 4-shard matrix batch stress run.
-- **M4**: Distill top `A_protocol_semantic` gaps (`multi_region_subloop`, periodic cubic spline parameterization) into clean-room MIT reproducers to feed `CrossCAD-IR` `RFC-004`.
+- **M3 (Done)**: Upgraded to `MCP_FreeCAD_MechDog v0.4.0`, eliminated `multi_region_subloop` false positives, added `C_adapter_or_kernel` sub-reason breakdown, and completed `1,000/1,000` 4-shard headless stress run.
+- **M4**: Distill true `A_protocol_semantic` gaps (e.g., periodic cubic spline parameterization, asymmetric two-side extrude) into clean-room MIT reproducers to feed `CrossCAD-IR` `RFC-004`.

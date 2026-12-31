@@ -115,20 +115,59 @@ def _export_fcstd_to_step(fcstd_path: Path, step_path: Path, cmd: list[str], tim
         return proc.returncode == 0 and step_path.is_file() and step_path.stat().st_size > 0
 
 
-def _validate_baseline_sanity(baseline: dict[str, Any], output_kind: str) -> tuple[bool, str | None]:
+def _sanitize_detail(text: str, limit: int = 400) -> str:
+    """Trim traceback noise and avoid leaking absolute local paths in reports."""
+    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    tail = " | ".join(lines[-3:]) if lines else ""
+    tail = tail.replace("\\", "/")
+    return tail[:limit]
+
+
+def _classify_l3_error(compiled: dict[str, Any]) -> tuple[str, str]:
+    """Classify FreeCADCmd L3 build failures into deterministic sub-reason codes."""
+    if compiled.get("timed_out"):
+        return "TIMEOUT", _sanitize_detail(str(compiled.get("error") or "timed out"))
+    if compiled.get("crashed") or (
+        isinstance(compiled.get("returncode"), int)
+        and (compiled["returncode"] < 0 or compiled["returncode"] == 139)
+    ):
+        return "KERNEL_CRASH", _sanitize_detail(str(compiled.get("error") or "SIGSEGV"))
+
+    combined = f"{compiled.get('output') or ''}\n{compiled.get('error') or ''}"
+    low = combined.lower()
+    detail = _sanitize_detail(combined)
+
+    if "compound' object has no attribute 'centerofmass" in low or "centerofmass" in low and "compound" in low:
+        return "OCCT_COMPOUND_CENTER_OF_MASS_BUG", detail
+    if "wire is not closed" in low or "makeface" in low or "failed to create face" in low or "brepbuilderapi_makeface" in low or "wire(" in low:
+        return "OCCT_WIRE_OR_FACE_FAILED", detail
+    if "brep_api: command not done" in low or "null shape" in low or "boolean" in low or "fuse" in low or ".cut(" in low or ".common(" in low or "no solid geometry" in low:
+        return "OCCT_BOOLEAN_OR_SOLID_FAILED", detail
+    if "degenerate" in low or "zero length" in low or "collinear" in low or "radius" in low or "curve" in low or "arc(" in low:
+        return "OCCT_DEGENERATE_CURVE", detail
+    if "unsupported node type" in low or "not implemented" in low:
+        return "L3_UNSUPPORTED_NODE", detail
+    if "fillet" in low or "chamfer" in low or "shell" in low or "thickness" in low or "draft" in low or "revolve" in low or "sweep" in low or "loft" in low:
+        return "OCCT_FEATURE_OP_FAILED", detail
+    return "OCCT_OTHER_BUILD_ERROR", detail
+
+
+def _validate_baseline_sanity(baseline: dict[str, Any], output_kind: str) -> tuple[bool, str | None, str | None]:
     area = float(baseline.get("surface_area_m2") or 0.0)
     vol = float(baseline.get("volume_m3") or 0.0)
     if output_kind == "open_sheet":
         if area <= 0.0:
-            return False, f"open_sheet surface_area_m2={area} <= 0"
+            return False, "BASELINE_ZERO_AREA", f"open_sheet surface_area_m2={area} <= 0"
         if baseline.get("solid_count", 0) not in (0, None):
-            return False, f"open_sheet reported fake solid_count={baseline.get('solid_count')}"
-        return True, None
-    if vol <= 0.0:
-        return False, f"solid volume_m3={vol} <= 0"
+            return False, "BASELINE_OPEN_SHEET_FAKE_SOLID", f"open_sheet reported fake solid_count={baseline.get('solid_count')}"
+        return True, None, None
+    if vol < 0.0:
+        return False, "BASELINE_NEGATIVE_VOLUME", f"solid volume_m3={vol} < 0"
+    if vol == 0.0:
+        return False, "BASELINE_ZERO_VOLUME", "solid volume_m3=0"
     if area <= 0.0:
-        return False, f"solid surface_area_m2={area} <= 0"
-    return True, None
+        return False, "BASELINE_ZERO_AREA", f"solid surface_area_m2={area} <= 0"
+    return True, None, None
 
 
 def run_isolated_l3(
@@ -222,17 +261,10 @@ def run_isolated_l3(
             return record
 
         if not compiled.get("ok"):
-            err_code = "L3_BUILD_FAILED"
-            if compiled.get("timed_out"):
-                err_code = "TIMEOUT"
-            elif compiled.get("crashed") or (
-                isinstance(compiled.get("returncode"), int)
-                and (compiled["returncode"] < 0 or compiled["returncode"] == 139)
-            ):
-                err_code = "KERNEL_CRASH"
+            err_code, err_detail = _classify_l3_error(compiled)
             record["error_stage"] = "S4_l3"
             record["error_code"] = err_code
-            record["error_detail"] = str(compiled.get("error") or compiled.get("output") or "")[:500]
+            record["error_detail"] = err_detail
             return record
 
         actual_bl = compiled.get("baseline")
@@ -243,10 +275,10 @@ def run_isolated_l3(
             record["error_detail"] = f"verify_mode={verify_mode!r}, baseline present={isinstance(actual_bl, dict)}"
             return record
 
-        sane_ok, sane_err = _validate_baseline_sanity(actual_bl, output_kind)
+        sane_ok, sane_code, sane_err = _validate_baseline_sanity(actual_bl, output_kind)
         if not sane_ok:
             record["error_stage"] = "S4_l3"
-            record["error_code"] = "BASELINE_SANITY_FAILED"
+            record["error_code"] = sane_code or "BASELINE_SANITY_FAILED"
             record["error_detail"] = sane_err
             return record
 
