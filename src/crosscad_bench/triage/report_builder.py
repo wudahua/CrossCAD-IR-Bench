@@ -15,6 +15,7 @@ from .classifier import (
     annotate_records,
     cluster_a_candidates,
     cluster_c_subreasons,
+    count_unsupported_feature_types,
 )
 
 
@@ -109,6 +110,7 @@ def build_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         "node_coverage": node_coverage,
         "self_heal_warnings": self_heal,
         "occt_referee": referee_stats,
+        "unsupported_feature_types": count_unsupported_feature_types(annotated, top_k=20),
         "c_adapter_subreasons": cluster_c_subreasons(annotated, top_k=15),
         "triage_A_candidates": cluster_a_candidates(annotated, top_k=10),
     }
@@ -216,6 +218,18 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             lines.append(f"| `{c['error_code']}` | `{c['dataset']}` | {c['count']} | {ids} |")
     else:
         lines.append(f"No `{CAT_C}` failures recorded in this run.")
+
+    unsupported = summary.get("unsupported_feature_types") or []
+    if unsupported:
+        lines.extend([
+            "",
+            "## Unsupported Feature Tree Types (`FreeCAD-library`)",
+            "",
+            "| FreeCAD `TypeId` | Records Mentioning | Share of Flagged |",
+            "| --- | ---: | ---: |",
+        ])
+        for row in unsupported:
+            lines.append(f"| `{row['type_id']}` | {row['count']} | {row['share_of_flagged'] * 100.0:.2f}% |")
 
     lines.extend(["", f"## Top `{CAT_A}` Candidates (for `RFC-004`)", ""])
     cands = summary["triage_A_candidates"]

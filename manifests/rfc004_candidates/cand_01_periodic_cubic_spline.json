@@ -1,0 +1,64 @@
+{
+  "candidate_id": "rfc004_cand_01_periodic_cubic_spline",
+  "title": "Explicit knot vector & periodic parameterization for closed cubic splines",
+  "license": "MIT",
+  "provenance": "independent_synthetic_zero_external_lineage",
+  "motivation": "Three-kernel S12 referee (CATIA CGM 16,855.92 < SW Parasolid 16,868.18 < FreeCAD OCCT 16,873.11 mm³) proved closed 6-point periodic cubic spline divergence up to +727 ppm while non-spline features agreed within < 0.8 ppm.",
+  "minimal_ir": {
+    "schema_version": "crosscad-ir/1.4",
+    "units": "meters",
+    "extrude_direction_basis": "sketch_frame",
+    "nodes": [
+      {
+        "id": "sk_plate",
+        "type": "sketch",
+        "ref": {"datum": "front"},
+        "frame": {"origin": [0.0, 0.0, 0.0], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 1.0, 0.0]},
+        "profile": [{"kind": "rectangle", "cx": 0.0, "cy": 0.0, "width": 0.06, "height": 0.04}]
+      },
+      {
+        "id": "ex_plate",
+        "type": "extrude",
+        "sketch": "sk_plate",
+        "operation": "boss",
+        "end": "blind",
+        "depth": 0.01,
+        "reversed": false
+      },
+      {
+        "id": "sk_slot_spline",
+        "type": "sketch",
+        "ref": {"datum": "front", "offset": 0.01},
+        "frame": {"origin": [0.0, 0.0, 0.01], "xdir": [1.0, 0.0, 0.0], "ydir": [0.0, 1.0, 0.0]},
+        "profile": [
+          {
+            "kind": "spline",
+            "closed": true,
+            "points": [
+              0.012, 0.0,
+              0.006, 0.008,
+              -0.006, 0.008,
+              -0.012, 0.0,
+              -0.006, -0.008,
+              0.006, -0.008
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cut_spline",
+        "type": "extrude",
+        "sketch": "sk_slot_spline",
+        "operation": "cut",
+        "end": "through_all",
+        "reversed": true
+      }
+    ]
+  },
+  "proposed_rfc004_fields": {
+    "degree": 3,
+    "periodic": true,
+    "parameterization": "chord_length | centripetal | uniform",
+    "knots": "optional explicit non-decreasing knot vector"
+  }
+}
