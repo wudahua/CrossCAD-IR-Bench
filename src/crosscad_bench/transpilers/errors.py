@@ -8,10 +8,17 @@ class TranspilerError(RuntimeError):
 
     category: str = "B_transpiler_or_exporter"
 
-    def __init__(self, subcode: str, message: str) -> None:
+    def __init__(
+        self,
+        subcode: str,
+        message: str,
+        *,
+        unsupported_types: list[str] | None = None,
+    ) -> None:
         super().__init__(message)
         self.subcode = subcode
         self.message = message
+        self.unsupported_types = list(unsupported_types) if unsupported_types else []
 
 
 class ProtocolSemanticGapError(TranspilerError):

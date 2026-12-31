@@ -1,10 +1,30 @@
 {
+  "chamfer": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 1
+  },
+  "circular_pattern": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 9
+  },
   "extrude": {
-    "in_s4_pass_items": 1147,
-    "total_occurrences": 1750
+    "in_s4_pass_items": 1786,
+    "total_occurrences": 1822
+  },
+  "fillet": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 1
+  },
+  "hole": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 1
+  },
+  "revolve": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 9
   },
   "sketch": {
-    "in_s4_pass_items": 1147,
-    "total_occurrences": 1750
+    "in_s4_pass_items": 1786,
+    "total_occurrences": 1831
   }
 }

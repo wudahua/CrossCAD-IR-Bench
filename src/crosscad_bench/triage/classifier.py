@@ -36,6 +36,7 @@ _PROTOCOL_GAP_CODES = frozenset(
 _DIRTY_SOURCE_CODES = frozenset(
     {
         "dead_brep_only",
+        "GAP_BREP_ONLY_NO_FEATURE_TREE",
         "degenerate_primitive",
         "degenerate_frame",
         "empty_sketch",
@@ -78,7 +79,7 @@ def classify_record(record: dict[str, Any]) -> str:
     if code in _DIRTY_SOURCE_CODES:
         return CAT_D
 
-    if code in _PROTOCOL_GAP_CODES:
+    if code in _PROTOCOL_GAP_CODES or code.startswith("fcstd_protocol_gap:"):
         return CAT_A
 
     if stage == "S1_transpile":
@@ -133,6 +134,28 @@ def cluster_a_candidates(records: list[dict[str, Any]], *, top_k: int = 10) -> l
     ]
 
 
+def count_unsupported_feature_types(records: list[dict[str, Any]], *, top_k: int = 20) -> list[dict[str, Any]]:
+    """Aggregate `unsupported_types` reported by `GAP_UNSUPPORTED_FEATURE_TREE` diagnostics."""
+    counts: Counter[str] = Counter()
+    total_flagged = 0
+    for rec in records:
+        utypes = rec.get("unsupported_types") or []
+        if not utypes:
+            continue
+        total_flagged += 1
+        for ut in sorted({str(t) for t in utypes if str(t).strip()}):
+            counts[ut] += 1
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:top_k]
+    return [
+        {
+            "type_id": type_id,
+            "count": count,
+            "share_of_flagged": round(count / total_flagged, 6) if total_flagged > 0 else 0.0,
+        }
+        for type_id, count in ranked
+    ]
+
+
 def cluster_c_subreasons(records: list[dict[str, Any]], *, top_k: int = 15) -> list[dict[str, Any]]:
     """Cluster top-K `C_adapter_or_kernel` failure sub-reasons by `(error_code, dataset)`."""
     counts: Counter[tuple[str, str]] = Counter()
@@ -155,4 +178,26 @@ def cluster_c_subreasons(records: list[dict[str, Any]], *, top_k: int = 15) -> l
             "sample_item_ids": sorted(examples[(code, dataset)])[:5],
         }
         for (code, dataset), count in ranked
+    ]
+
+
+def count_unsupported_feature_types(records: list[dict[str, Any]], *, top_k: int = 20) -> list[dict[str, Any]]:
+    """Aggregate `unsupported_types` reported by `GAP_UNSUPPORTED_FEATURE_TREE` diagnostics."""
+    counts: Counter[str] = Counter()
+    total_flagged = 0
+    for rec in records:
+        utypes = rec.get("unsupported_types") or []
+        if not utypes:
+            continue
+        total_flagged += 1
+        for ut in sorted({str(t) for t in utypes if str(t).strip()}):
+            counts[ut] += 1
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:top_k]
+    return [
+        {
+            "type_id": type_id,
+            "count": count,
+            "share_of_flagged": round(count / total_flagged, 6) if total_flagged > 0 else 0.0,
+        }
+        for type_id, count in ranked
     ]

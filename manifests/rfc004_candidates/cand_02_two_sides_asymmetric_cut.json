@@ -1,0 +1,33 @@
+{
+  "candidate_id": "rfc004_cand_02_two_sides_asymmetric_cut",
+  "title": "Single-node asymmetric two-sided extrusion extent for cut/join/intersect",
+  "license": "MIT",
+  "provenance": "independent_synthetic_zero_external_lineage",
+  "motivation": "DeepCAD and Fusion 360 Gallery schemas include TwoSidesFeatureExtentType with independent extent_one/extent_two depths on boolean cut/join/intersect operations. Initial standalone NewBody bosses can be lowered losslessly into two opposite blind extrudes, but coupled boolean operations cannot always be lowered into a single crosscad-ir/1.4 extrude node.",
+  "synthetic_source_sequence": {
+    "units": "meters",
+    "steps": [
+      {
+        "step": 1,
+        "op": "NewBodyFeatureOperation",
+        "profile": {"kind": "rectangle", "cx": 0.0, "cy": 0.0, "width": 0.05, "height": 0.04},
+        "extent_type": "OneSideFeatureExtentType",
+        "extent_one": 0.03
+      },
+      {
+        "step": 2,
+        "op": "CutFeatureOperation",
+        "plane_z": 0.012,
+        "profile": {"kind": "circle", "cx": 0.0, "cy": 0.0, "radius": 0.008},
+        "extent_type": "TwoSidesFeatureExtentType",
+        "extent_one": 0.007,
+        "extent_two": 0.015
+      }
+    ]
+  },
+  "proposed_rfc004_fields": {
+    "end": "two_sides",
+    "depth": 0.007,
+    "depth_opposite": 0.015
+  }
+}

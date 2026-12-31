@@ -7,27 +7,27 @@
 
 | Stage | Passed | Raw Pass Rate | Clean Pass Rate (excl. `D_dirty_source_data`) |
 | --- | ---: | ---: | ---: |
-| `S1_transpiled` | 208/300 | 69.33% | 208/287 (72.47%) |
-| `S2_l0_valid` | 208/300 | 69.33% | 208/287 (72.47%) |
-| `S3_l2_compiled` | 208/300 | 69.33% | 208/287 (72.47%) |
-| `S4_l3_reloaded_match` | 172/300 | 57.33% | 172/287 (59.93%) |
+| `S1_transpiled` | 222/300 | 74.00% | 222/287 (77.35%) |
+| `S2_l0_valid` | 222/300 | 74.00% | 222/287 (77.35%) |
+| `S3_l2_compiled` | 222/300 | 74.00% | 222/287 (77.35%) |
+| `S4_l3_reloaded_match` | 215/300 | 71.67% | 215/287 (74.91%) |
 
 ## By Dataset
 
 | Dataset | Raw | Clean | S4 Passed | Raw Rate | Clean Rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `deepcad` | 150 | 150 | 134 | 89.33% | 89.33% |
-| `freecad_library` | 90 | 79 | 0 | 0.00% | 0.00% |
-| `fusion360_gallery` | 60 | 58 | 38 | 63.33% | 65.52% |
+| `deepcad` | 150 | 150 | 150 | 100.00% | 100.00% |
+| `freecad_library` | 90 | 79 | 10 | 11.11% | 12.66% |
+| `fusion360_gallery` | 60 | 58 | 55 | 91.67% | 94.83% |
 
 ## Root-Cause Triage Breakdown
 
 | Category | Count | Share (Raw) |
 | --- | ---: | ---: |
-| `PASS` | 172 | 57.33% |
+| `PASS` | 215 | 71.67% |
 | `A_protocol_semantic` | 0 | 0.00% |
-| `B_transpiler_or_exporter` | 79 | 26.33% |
-| `C_adapter_or_kernel` | 36 | 12.00% |
+| `B_transpiler_or_exporter` | 65 | 21.67% |
+| `C_adapter_or_kernel` | 7 | 2.33% |
 | `D_dirty_source_data` | 13 | 4.33% |
 | `INFRA_FETCH_ERROR` | 0 | 0.00% |
 
@@ -40,17 +40,33 @@
 
 | Node Type | Occurrences | In S4-Passed Items |
 | --- | ---: | ---: |
-| `extrude` | 467 | 319 |
-| `sketch` | 467 | 319 |
+| `circular_pattern` | 2 | 0 |
+| `extrude` | 485 | 474 |
+| `revolve` | 2 | 0 |
+| `sketch` | 487 | 474 |
 
 ## `C_adapter_or_kernel` Failure Sub-Reason Breakdown
 
 | Error Code | Dataset | Count | Sample Item IDs |
 | --- | --- | ---: | --- |
-| `OCCT_OTHER_BUILD_ERROR` | `fusion360_gallery` | 17 | `f360_106815_f6580357_0000`, `f360_107055_0500fdd1_0014`, `f360_121027_9ae27724_0000`, `f360_121174_1345e289_0000`, `f360_121264_68fcc38a_0000` |
-| `OCCT_OTHER_BUILD_ERROR` | `deepcad` | 16 | `dc_0014_00144967`, `dc_0015_00152462`, `dc_0025_00256514`, `dc_0029_00293822`, `dc_0030_00304331` |
+| `BASELINE_FAIL` | `freecad_library` | 4 | `fc_028_sprocket_iso606_simp`, `fc_058_sprocket_iso606_simp`, `fc_069_gantry_plate_20mm_v_`, `fc_088_profile_bosh_30x30mm` |
 | `OCCT_WIRE_OR_FACE_FAILED` | `fusion360_gallery` | 2 | `f360_133424_315bcaeb_0001`, `f360_133604_d1452929_0000` |
-| `BASELINE_NEGATIVE_VOLUME` | `fusion360_gallery` | 1 | `f360_55216_d28562a7_0000` |
+| `BASELINE_ZERO_VOLUME` | `fusion360_gallery` | 1 | `f360_55216_d28562a7_0000` |
+
+## Unsupported Feature Tree Types (`FreeCAD-library`)
+
+| FreeCAD `TypeId` | Records Mentioning | Share of Flagged |
+| --- | ---: | ---: |
+| `PartDesign::Pocket` | 16 | 76.19% |
+| `Part::Feature` | 1 | 4.76% |
+| `Part::FeaturePython` | 1 | 4.76% |
+| `PartDesign::Chamfer` | 1 | 4.76% |
+| `PartDesign::LinearPattern` | 1 | 4.76% |
+| `PartDesign::Mirrored:missing_originals` | 1 | 4.76% |
+| `PartDesign::MultiTransform` | 1 | 4.76% |
+| `PartDesign::Pad` | 1 | 4.76% |
+| `PartDesign::PolarPattern:missing_original` | 1 | 4.76% |
+| `PartDesign::Revolution` | 1 | 4.76% |
 
 ## Top `A_protocol_semantic` Candidates (for `RFC-004`)
 

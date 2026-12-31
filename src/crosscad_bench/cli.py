@@ -119,6 +119,7 @@ def _run_one_item(
                 "error_stage": "S1_transpile",
                 "error_code": exc.subcode,
                 "error_detail": exc.message,
+                "unsupported_types": exc.unsupported_types,
             }
             rec["triage_category"] = classify_record(rec)
             return rec

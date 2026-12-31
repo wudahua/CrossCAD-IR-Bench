@@ -2,43 +2,30 @@
   "by_dataset": {
     "deepcad": {
       "clean": 150,
-      "passed": 134,
+      "passed": 150,
       "raw": 150
     },
     "freecad_library": {
       "clean": 79,
-      "passed": 0,
+      "passed": 10,
       "raw": 90
     },
     "fusion360_gallery": {
       "clean": 58,
-      "passed": 38,
+      "passed": 55,
       "raw": 60
     }
   },
   "c_adapter_subreasons": [
     {
-      "count": 17,
-      "dataset": "fusion360_gallery",
-      "error_code": "OCCT_OTHER_BUILD_ERROR",
+      "count": 4,
+      "dataset": "freecad_library",
+      "error_code": "BASELINE_FAIL",
       "sample_item_ids": [
-        "f360_106815_f6580357_0000",
-        "f360_107055_0500fdd1_0014",
-        "f360_121027_9ae27724_0000",
-        "f360_121174_1345e289_0000",
-        "f360_121264_68fcc38a_0000"
-      ]
-    },
-    {
-      "count": 16,
-      "dataset": "deepcad",
-      "error_code": "OCCT_OTHER_BUILD_ERROR",
-      "sample_item_ids": [
-        "dc_0014_00144967",
-        "dc_0015_00152462",
-        "dc_0025_00256514",
-        "dc_0029_00293822",
-        "dc_0030_00304331"
+        "fc_028_sprocket_iso606_simp",
+        "fc_058_sprocket_iso606_simp",
+        "fc_069_gantry_plate_20mm_v_",
+        "fc_088_profile_bosh_30x30mm"
       ]
     },
     {
@@ -53,7 +40,7 @@
     {
       "count": 1,
       "dataset": "fusion360_gallery",
-      "error_code": "BASELINE_NEGATIVE_VOLUME",
+      "error_code": "BASELINE_ZERO_VOLUME",
       "sample_item_ids": [
         "f360_55216_d28562a7_0000"
       ]
@@ -61,54 +48,62 @@
   ],
   "categories": {
     "A_protocol_semantic": 0,
-    "B_transpiler_or_exporter": 79,
-    "C_adapter_or_kernel": 36,
+    "B_transpiler_or_exporter": 65,
+    "C_adapter_or_kernel": 7,
     "D_dirty_source_data": 13,
     "INFRA_FETCH_ERROR": 0,
-    "PASS": 172
+    "PASS": 215
   },
   "funnel": {
     "s1_transpiled": {
-      "clean_passed": 208,
-      "clean_rate": 0.724739,
+      "clean_passed": 222,
+      "clean_rate": 0.773519,
       "clean_total": 287,
-      "passed": 208,
-      "raw_rate": 0.693333,
+      "passed": 222,
+      "raw_rate": 0.74,
       "raw_total": 300
     },
     "s2_l0_valid": {
-      "clean_passed": 208,
-      "clean_rate": 0.724739,
+      "clean_passed": 222,
+      "clean_rate": 0.773519,
       "clean_total": 287,
-      "passed": 208,
-      "raw_rate": 0.693333,
+      "passed": 222,
+      "raw_rate": 0.74,
       "raw_total": 300
     },
     "s3_l2_compiled": {
-      "clean_passed": 208,
-      "clean_rate": 0.724739,
+      "clean_passed": 222,
+      "clean_rate": 0.773519,
       "clean_total": 287,
-      "passed": 208,
-      "raw_rate": 0.693333,
+      "passed": 222,
+      "raw_rate": 0.74,
       "raw_total": 300
     },
     "s4_l3_reloaded_match": {
-      "clean_passed": 172,
-      "clean_rate": 0.599303,
+      "clean_passed": 215,
+      "clean_rate": 0.749129,
       "clean_total": 287,
-      "passed": 172,
-      "raw_rate": 0.573333,
+      "passed": 215,
+      "raw_rate": 0.716667,
       "raw_total": 300
     }
   },
   "node_coverage": {
+    "circular_pattern": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 2
+    },
     "extrude": {
-      "in_s4_pass_items": 319,
-      "total_occurrences": 467
+      "in_s4_pass_items": 474,
+      "total_occurrences": 485
+    },
+    "revolve": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 2
     },
     "sketch": {
-      "in_s4_pass_items": 319,
-      "total_occurrences": 467
+      "in_s4_pass_items": 474,
+      "total_occurrences": 487
     }
   },
   "occt_referee": {
@@ -122,5 +117,57 @@
     "dirty_excluded": 13,
     "raw_total": 300
   },
-  "triage_A_candidates": []
+  "triage_A_candidates": [],
+  "unsupported_feature_types": [
+    {
+      "count": 16,
+      "share_of_flagged": 0.761905,
+      "type_id": "PartDesign::Pocket"
+    },
+    {
+      "count": 1,
+      "share_of_flagged": 0.047619,
+      "type_id": "Part::Feature"
+    },
+    {
+      "count": 1,
+      "share_of_flagged": 0.047619,
+      "type_id": "Part::FeaturePython"
+    },
+    {
+      "count": 1,
+      "share_of_flagged": 0.047619,
+      "type_id": "PartDesign::Chamfer"
+    },
+    {
+      "count": 1,
+      "share_of_flagged": 0.047619,
+      "type_id": "PartDesign::LinearPattern"
+    },
+    {
+      "count": 1,
+      "share_of_flagged": 0.047619,
+      "type_id": "PartDesign::Mirrored:missing_originals"
+    },
+    {
+      "count": 1,
+      "share_of_flagged": 0.047619,
+      "type_id": "PartDesign::MultiTransform"
+    },
+    {
+      "count": 1,
+      "share_of_flagged": 0.047619,
+      "type_id": "PartDesign::Pad"
+    },
+    {
+      "count": 1,
+      "share_of_flagged": 0.047619,
+      "type_id": "PartDesign::PolarPattern:missing_original"
+    },
+    {
+      "count": 1,
+      "share_of_flagged": 0.047619,
+      "type_id": "PartDesign::Revolution"
+    }
+  ]
 }

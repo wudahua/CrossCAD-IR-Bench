@@ -14,6 +14,7 @@ from .classifier import (
     classify_record,
     cluster_a_candidates,
     cluster_c_subreasons,
+    count_unsupported_feature_types,
 )
 from .report_builder import build_summary, render_summary_markdown, write_report_bundle
 
@@ -30,6 +31,7 @@ __all__ = [
     "classify_record",
     "cluster_a_candidates",
     "cluster_c_subreasons",
+    "count_unsupported_feature_types",
     "render_summary_markdown",
     "write_report_bundle",
 ]

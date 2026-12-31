@@ -11,8 +11,20 @@ from typing import Any
 import crosscad_ir as cx
 import crosscad_ir.baseline as cx_baseline
 
-from ..runners.headless_freecad_l3 import resolve_freecadcmd
-from .errors import DirtySourceDataError, TranspilerGapError
+from ..runners.headless_freecad_l3 import _classify_l3_error, resolve_freecadcmd
+from .errors import DirtySourceDataError, ProtocolSemanticGapError, TranspilerGapError
+
+PROTOCOL_GAP_FC_TYPES = frozenset(
+    {
+        "Part::Ellipsoid",
+        "PartDesign::AdditiveEllipsoid",
+        "PartDesign::SubtractiveEllipsoid",
+        "PartDesign::Scaled",
+        "Part::Spiral",
+        "PartDesign::SubShapeBinder",
+        "PartDesign::ShapeBinder",
+    }
+)
 
 _PROBE_SCRIPT = r"""
 import json, sys
@@ -63,6 +75,21 @@ try:
             area_mm2 = float(compound.Area)
             com = compound.CenterOfMass if hasattr(compound, "CenterOfMass") else FreeCAD.Vector(0, 0, 0)
             cx_m, cy_m, cz_m = com.x * 1e-3, com.y * 1e-3, com.z * 1e-3
+            # Compute accurate area-weighted centroid across faces for open_sheet comparison.
+            total_area = 0.0
+            wx = wy = wz = 0.0
+            for f in compound.Faces:
+                fa = float(f.Area)
+                if fa > 1e-12:
+                    fc = f.CenterOfMass
+                    wx += fc.x * fa
+                    wy += fc.y * fa
+                    wz += fc.z * fa
+                    total_area += fa
+            if total_area > 0.0:
+                cx_m = wx / total_area * 1e-3
+                cy_m = wy / total_area * 1e-3
+                cz_m = wz / total_area * 1e-3
         bb = compound.optimalBoundingBox()
         baseline = {
             "units": "meters",
@@ -70,6 +97,7 @@ try:
             "volume_m3": vol_mm3 * 1e-9,
             "surface_area_m2": area_mm2 * 1e-6,
             "center_of_mass_m": [cx_m, cy_m, cz_m],
+            "area_centroid_m": [cx_m, cy_m, cz_m],
             "tight_bbox_m": {
                 "min": [bb.XMin * 1e-3, bb.YMin * 1e-3, bb.ZMin * 1e-3],
                 "max": [bb.XMax * 1e-3, bb.YMax * 1e-3, bb.ZMax * 1e-3],
@@ -157,10 +185,25 @@ def run_fcstd_roundtrip(
         raise TranspilerGapError("fcstd_export_failed", str(exc)[:300]) from exc
 
     if not exported.get("ok"):
-        raise TranspilerGapError(
-            "fcstd_export_failed",
-            str(exported.get("error") or "exporter.py failed to produce valid crosscad-ir/1.4")[:300],
-        )
+        exp_code = str(exported.get("code") or "fcstd_export_failed")
+        exp_msg = str(exported.get("error") or "exporter.py failed to produce valid crosscad-ir/1.4")[:300]
+        unsupported = [str(x) for x in (exported.get("unsupported_types") or []) if str(x).strip()]
+        if exp_code == "GAP_BREP_ONLY_NO_FEATURE_TREE":
+            raise DirtySourceDataError("GAP_BREP_ONLY_NO_FEATURE_TREE", exp_msg)
+        if exp_code == "GAP_UNSUPPORTED_FEATURE_TREE":
+            proto_hits = sorted(t for t in unsupported if t in PROTOCOL_GAP_FC_TYPES)
+            if proto_hits:
+                raise ProtocolSemanticGapError(
+                    f"fcstd_protocol_gap:{proto_hits[0]}",
+                    exp_msg,
+                    unsupported_types=unsupported,
+                )
+            raise TranspilerGapError(
+                "GAP_UNSUPPORTED_FEATURE_TREE",
+                exp_msg,
+                unsupported_types=unsupported,
+            )
+        raise TranspilerGapError(exp_code, exp_msg, unsupported_types=unsupported)
     graph = exported["ir"]
     l0 = cx.validate(graph, profile="1.4").to_dict()
     nodes = [n for n in (graph.get("nodes") or []) if isinstance(n, dict)]
@@ -228,16 +271,7 @@ def run_fcstd_roundtrip(
     error_detail = None
     if not compiled.get("ok"):
         error_stage = "S4_l3"
-        if compiled.get("timed_out"):
-            error_code = "TIMEOUT"
-        elif compiled.get("crashed") or (
-            isinstance(compiled.get("returncode"), int)
-            and (compiled["returncode"] < 0 or compiled["returncode"] == 139)
-        ):
-            error_code = "KERNEL_CRASH"
-        else:
-            error_code = "L3_BUILD_FAILED"
-        error_detail = str(compiled.get("error") or compiled.get("output") or "")[:300]
+        error_code, error_detail = _classify_l3_error(compiled)
     elif cmp_result and not str(cmp_result.get("verdict", "")).startswith("PASS"):
         error_stage = "S4_l3"
         error_code = f"BASELINE_{cmp_result.get('verdict', 'UNKNOWN')}"
