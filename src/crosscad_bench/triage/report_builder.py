@@ -1,0 +1,253 @@
+"""Deterministic zero-clock-drift report generator (SUMMARY.md & JSON sidecars)."""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+from .classifier import (
+    ALL_CATEGORIES,
+    CAT_A,
+    CAT_D,
+    annotate_records,
+    cluster_a_candidates,
+)
+
+
+def _pct(num: int, den: int) -> str:
+    if den <= 0:
+        return "0.00%"
+    return f"{(100.0 * num / den):.2f}%"
+
+
+def _rate(num: int, den: int) -> float:
+    if den <= 0:
+        return 0.0
+    return round(num / den, 6)
+
+
+def build_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compute deterministic 4-stage funnel metrics, dual denominators, and coverage."""
+    annotated = sorted(
+        annotate_records(records),
+        key=lambda r: (str(r.get("dataset", "")), str(r.get("item_id", ""))),
+    )
+    total_raw = len(annotated)
+    dirty_count = sum(1 for r in annotated if r["triage_category"] == CAT_D)
+    total_clean = total_raw - dirty_count
+
+    clean_records = [r for r in annotated if r["triage_category"] != CAT_D]
+    stages = ("s1_transpiled", "s2_l0_valid", "s3_l2_compiled", "s4_l3_reloaded_match")
+    funnel: dict[str, dict[str, Any]] = {}
+    for st in stages:
+        raw_pass = sum(1 for r in annotated if r.get(st))
+        clean_pass = sum(1 for r in clean_records if r.get(st))
+        funnel[st] = {
+            "passed": raw_pass,
+            "raw_total": total_raw,
+            "raw_rate": _rate(raw_pass, total_raw),
+            "clean_passed": clean_pass,
+            "clean_total": total_clean,
+            "clean_rate": _rate(clean_pass, total_clean),
+        }
+
+    cat_counter = Counter(r["triage_category"] for r in annotated)
+    categories = {cat: int(cat_counter.get(cat, 0)) for cat in ALL_CATEGORIES}
+
+    ds_counter: dict[str, dict[str, int]] = {}
+    for r in annotated:
+        ds = str(r.get("dataset") or "unknown")
+        bucket = ds_counter.setdefault(ds, {"raw": 0, "clean": 0, "passed": 0})
+        bucket["raw"] += 1
+        if r["triage_category"] != CAT_D:
+            bucket["clean"] += 1
+        if r.get("s4_l3_reloaded_match"):
+            bucket["passed"] += 1
+    by_dataset = {k: ds_counter[k] for k in sorted(ds_counter)}
+
+    node_totals: Counter[str] = Counter()
+    node_pass: Counter[str] = Counter()
+    self_heal_totals: Counter[str] = Counter()
+    for r in annotated:
+        nt = r.get("node_types") or {}
+        if isinstance(nt, dict):
+            for ntype, cnt in nt.items():
+                node_totals[str(ntype)] += int(cnt)
+                if r.get("s4_l3_reloaded_match"):
+                    node_pass[str(ntype)] += int(cnt)
+        for code in r.get("self_heal_warnings") or []:
+            self_heal_totals[str(code)] += 1
+
+    node_coverage = {
+        ntype: {"total_occurrences": node_totals[ntype], "in_s4_pass_items": node_pass[ntype]}
+        for ntype in sorted(node_totals)
+    }
+    self_heal = {k: self_heal_totals[k] for k in sorted(self_heal_totals)}
+
+    referee_max_vals = [
+        float(r["referee_max_mm"]) for r in annotated if r.get("referee_max_mm") is not None
+    ]
+    referee_stats = {
+        "checked_items": len(referee_max_vals),
+        "worst_symmetric_max_mm": round(max(referee_max_vals), 6) if referee_max_vals else None,
+    }
+
+    return {
+        "report_schema": "crosscad-bench-summary/1",
+        "totals": {
+            "raw_total": total_raw,
+            "dirty_excluded": dirty_count,
+            "clean_total": total_clean,
+        },
+        "funnel": funnel,
+        "categories": categories,
+        "by_dataset": by_dataset,
+        "node_coverage": node_coverage,
+        "self_heal_warnings": self_heal,
+        "occt_referee": referee_stats,
+        "triage_A_candidates": cluster_a_candidates(annotated, top_k=10),
+    }
+
+
+def render_summary_markdown(summary: dict[str, Any]) -> str:
+    """Render deterministic, zero-clock-drift Markdown report."""
+    totals = summary["totals"]
+    funnel = summary["funnel"]
+    raw_t = totals["raw_total"]
+    clean_t = totals["clean_total"]
+    dirty_t = totals["dirty_excluded"]
+
+    lines: list[str] = [
+        "# CrossCAD-IR-Bench Summary Report",
+        "",
+        f"- **Schema**: `{summary['report_schema']}`",
+        f"- **Total raw samples**: `{raw_t}` | **Excluded `D_dirty_source_data`**: `{dirty_t}` | **Effective clean denominator**: `{clean_t}`",
+        "",
+        "## Four-Stage Conversion Funnel",
+        "",
+        "| Stage | Passed | Raw Pass Rate | Clean Pass Rate (excl. `D_dirty_source_data`) |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    stage_labels = (
+        ("s1_transpiled", "`S1_transpiled`"),
+        ("s2_l0_valid", "`S2_l0_valid`"),
+        ("s3_l2_compiled", "`S3_l2_compiled`"),
+        ("s4_l3_reloaded_match", "`S4_l3_reloaded_match`"),
+    )
+    for key, label in stage_labels:
+        st = funnel[key]
+        lines.append(
+            f"| {label} | {st['passed']}/{raw_t} | {_pct(st['passed'], raw_t)} | "
+            f"{st['clean_passed']}/{clean_t} ({_pct(st['clean_passed'], clean_t)}) |"
+        )
+
+    lines.extend([
+        "",
+        "## By Dataset",
+        "",
+        "| Dataset | Raw | Clean | S4 Passed | Raw Rate | Clean Rate |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    for ds, info in summary["by_dataset"].items():
+        lines.append(
+            f"| `{ds}` | {info['raw']} | {info['clean']} | {info['passed']} | "
+            f"{_pct(info['passed'], info['raw'])} | {_pct(info['passed'], info['clean'])} |"
+        )
+
+    lines.extend([
+        "",
+        "## Root-Cause Triage Breakdown",
+        "",
+        "| Category | Count | Share (Raw) |",
+        "| --- | ---: | ---: |",
+    ])
+    for cat in ALL_CATEGORIES:
+        cnt = summary["categories"][cat]
+        lines.append(f"| `{cat}` | {cnt} | {_pct(cnt, raw_t)} |")
+
+    ref = summary["occt_referee"]
+    raw_worst = ref["worst_symmetric_max_mm"]
+    if raw_worst is None:
+        worst_mm = "N/A"
+    elif raw_worst <= 1e-4:
+        worst_mm = "< 0.0001 mm"
+    elif raw_worst <= 1e-2:
+        worst_mm = "< 0.01 mm"
+    else:
+        worst_mm = f"{raw_worst:.4f} mm"
+    lines.extend([
+        "",
+        "## OCCT Neutral Referee Cross-Check",
+        "",
+        f"- **Checked items**: `{ref['checked_items']}`",
+        f"- **Worst `symmetric_max_mm`**: `{worst_mm}`",
+    ])
+
+    lines.extend([
+        "",
+        "## Node Coverage",
+        "",
+        "| Node Type | Occurrences | In S4-Passed Items |",
+        "| --- | ---: | ---: |",
+    ])
+    if summary["node_coverage"]:
+        for ntype, info in summary["node_coverage"].items():
+            lines.append(f"| `{ntype}` | {info['total_occurrences']} | {info['in_s4_pass_items']} |")
+    else:
+        lines.append("| *(none)* | 0 | 0 |")
+
+    if summary["self_heal_warnings"]:
+        lines.extend(["", "## `self_heal_check` Warnings", ""])
+        for code, cnt in summary["self_heal_warnings"].items():
+            lines.append(f"- `{code}`: `{cnt}`")
+
+    lines.extend(["", f"## Top `{CAT_A}` Candidates (for `RFC-004`)", ""])
+    cands = summary["triage_A_candidates"]
+    if cands:
+        lines.append("| Error Code | Dataset | Count | Sample Item IDs |")
+        lines.append("| --- | --- | ---: | --- |")
+        for c in cands:
+            ids = ", ".join(f"`{i}`" for i in c["sample_item_ids"])
+            lines.append(f"| `{c['error_code']}` | `{c['dataset']}` | {c['count']} | {ids} |")
+    else:
+        lines.append("No `A_protocol_semantic` gaps recorded in this run.")
+
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_report_bundle(
+    records: list[dict[str, Any]],
+    *,
+    out_md: Path | None = None,
+    out_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Write deterministic Markdown and optional JSON sidecar artifacts (UTF-8, LF)."""
+    summary = build_summary(records)
+    md = render_summary_markdown(summary)
+    if out_md is not None:
+        md_p = Path(out_md)
+        md_p.parent.mkdir(parents=True, exist_ok=True)
+        md_p.write_text(md, encoding="utf-8", newline="\n")
+    if out_dir is not None:
+        d = Path(out_dir)
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "SUMMARY.md").write_text(md, encoding="utf-8", newline="\n")
+        (d / "summary.json").write_text(
+            json.dumps(summary, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        (d / "node_coverage.json").write_text(
+            json.dumps(summary["node_coverage"], indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        (d / "triage_A_candidates.json").write_text(
+            json.dumps(summary["triage_A_candidates"], indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+    return summary

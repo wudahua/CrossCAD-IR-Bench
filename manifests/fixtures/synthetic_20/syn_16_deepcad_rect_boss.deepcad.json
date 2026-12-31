@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "sk1": {
+      "type": "Sketch",
+      "transform": {
+        "origin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "theta": 0.0,
+        "phi": 0.0,
+        "gamma": 0.0
+      },
+      "profiles": {
+        "p1": {
+          "loops": [
+            {
+              "profile_curves": [
+                {
+                  "type": "Line3D",
+                  "start_point": {
+                    "x": -0.3,
+                    "y": -0.2
+                  },
+                  "end_point": {
+                    "x": 0.3,
+                    "y": -0.2
+                  }
+                },
+                {
+                  "type": "Line3D",
+                  "start_point": {
+                    "x": 0.3,
+                    "y": -0.2
+                  },
+                  "end_point": {
+                    "x": 0.3,
+                    "y": 0.2
+                  }
+                },
+                {
+                  "type": "Line3D",
+                  "start_point": {
+                    "x": 0.3,
+                    "y": 0.2
+                  },
+                  "end_point": {
+                    "x": -0.3,
+                    "y": 0.2
+                  }
+                },
+                {
+                  "type": "Line3D",
+                  "start_point": {
+                    "x": -0.3,
+                    "y": 0.2
+                  },
+                  "end_point": {
+                    "x": -0.3,
+                    "y": -0.2
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "ex1": {
+      "type": "ExtrudeFeature",
+      "profiles": [
+        {
+          "sketch": "sk1",
+          "profile": "p1"
+        }
+      ],
+      "operation": "NewBodyFeatureOperation",
+      "extent_type": "OneSideFeatureExtentType",
+      "extent_one": {
+        "distance": {
+          "value": 0.15
+        }
+      }
+    }
+  },
+  "sequence": [
+    {
+      "entity": "sk1",
+      "type": "Sketch"
+    },
+    {
+      "entity": "ex1",
+      "type": "ExtrudeFeature"
+    }
+  ]
+}

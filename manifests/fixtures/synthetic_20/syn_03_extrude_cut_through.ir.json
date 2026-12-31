@@ -1,0 +1,89 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_base",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.08,
+          "height": 0.06
+        }
+      ]
+    },
+    {
+      "id": "ex_base",
+      "type": "extrude",
+      "sketch": "sk_base",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.02,
+      "reversed": false
+    },
+    {
+      "id": "sk_hole",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "circle",
+          "cx": 0.015,
+          "cy": 0.0,
+          "radius": 0.008
+        }
+      ]
+    },
+    {
+      "id": "ex_cut",
+      "type": "extrude",
+      "sketch": "sk_hole",
+      "operation": "cut",
+      "end": "through_all",
+      "reversed": false
+    }
+  ]
+}

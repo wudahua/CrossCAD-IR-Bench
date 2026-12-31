@@ -1,0 +1,32 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "box_1",
+      "type": "box",
+      "ref": {
+        "datum": "front"
+      },
+      "width": 0.06,
+      "depth": 0.04,
+      "height": 0.02
+    },
+    {
+      "id": "fil_1",
+      "type": "fillet",
+      "radius": 0.003,
+      "edges": [
+        {
+          "near": [
+            0.03,
+            0.02,
+            0.01
+          ],
+          "length": 0.02
+        }
+      ]
+    }
+  ]
+}

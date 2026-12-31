@@ -1,0 +1,188 @@
+{
+  "manifest_schema": "crosscad-bench-manifest/1",
+  "seed": 20261231,
+  "crosscad_ir_target": "1.4.2",
+  "description": "20 self-authored 100% MIT synthetic smoke fixtures (zero external provenance).",
+  "items": [
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_01_box_basic",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_01_box_basic.ir.json",
+      "sha256": "ead819172797e9b84827094e6eaf929979a0c3070321a6859d3e0c6ec4db559b"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_02_extrude_rect",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_02_extrude_rect.ir.json",
+      "sha256": "606773fd7cab31dcb498e407f319415b49d92f901a90aca1a3c4207488675d0f"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_03_extrude_cut_through",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_03_extrude_cut_through.ir.json",
+      "sha256": "858ff2b75b3f152379c6b0e6a2c5b0165cc1623d3e8294b645c1b71972330912"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_04_extrude_midplane",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_04_extrude_midplane.ir.json",
+      "sha256": "c1585b266835add7cdf5b1310592bf512d0265ea3636b727980045eb4d9970a3"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_05_revolve_ring",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_05_revolve_ring.ir.json",
+      "sha256": "669c57a1bcfdf643c8895f1f3df6d1d1357eccb003c1d75b80f0ac8e9e006257"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_06_fillet_block",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_06_fillet_block.ir.json",
+      "sha256": "0b0e73029b83894b3da490287c20f03cd8e285c0e5c5cd50f7581fb9a74c3a51"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_07_chamfer_block",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_07_chamfer_block.ir.json",
+      "sha256": "cc286f26e6b71fdb0158116cf15ed3b3d03d89e80007dbd3887be74d60d6f418"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_08_shell_cup",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_08_shell_cup.ir.json",
+      "sha256": "f5377135c333fcd080b4de7a8a20c10f4f860bd4632cb6ccf1252e27bd8c048e"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_09_combine_common",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_09_combine_common.ir.json",
+      "sha256": "30c944dee313d26aae60d6cd759edb7de2b707cf96718da982609af4f8d3d7f5"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_10_hole_basic",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_10_hole_basic.ir.json",
+      "sha256": "3646ae31defddfef1e58cd0957228790e87a215a20be9f3621e8070edb01ace8"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_11_surface_offset_open",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_11_surface_offset_open.ir.json",
+      "sha256": "48917a348dc3953fd4e2f9ab58eed454ad0299e6fd9d288f379247e49d2317d3"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_12_thicken_sheet",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_12_thicken_sheet.ir.json",
+      "sha256": "dbe892442a6017c604de852da6d175555bf0158897c102f203160958b0975022"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_13_tilted_frame_extrude",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_13_tilted_frame_extrude.ir.json",
+      "sha256": "83d654882f16f66a7c62cb32e0d140ece06411436e070dc9d3cdc7091da3a4dd"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_14_polygon_lines_extrude",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_14_polygon_lines_extrude.ir.json",
+      "sha256": "fb986c65acc712d5be85d3d06a11ee7c6276a5d20669f8b956aed7433de0b7a9"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_15_arc3pt_extrude",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "ir14",
+      "source_ref": "fixtures/synthetic_20/syn_15_arc3pt_extrude.ir.json",
+      "sha256": "aef02941ee87c6a6fd3bbe822d69b16bd8ad8a06692288900b39a8898f92c52c"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_16_deepcad_rect_boss",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "deepcad",
+      "source_ref": "fixtures/synthetic_20/syn_16_deepcad_rect_boss.deepcad.json",
+      "sha256": "6c6b642c7dd5cec388daebd933342b1fd0215dbd5d825b826a30e75e6c291ab9"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_17_deepcad_circle_midplane",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "deepcad",
+      "source_ref": "fixtures/synthetic_20/syn_17_deepcad_circle_midplane.deepcad.json",
+      "sha256": "bd4c42939793461ed06c7ff4f113e97afdfa4a6ce76745ab5c9480ce7a5d9e0f"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_18_deepcad_boss_cut",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "deepcad",
+      "source_ref": "fixtures/synthetic_20/syn_18_deepcad_boss_cut.deepcad.json",
+      "sha256": "c80475e8862dba91d7eb0c15e2c2ffb78df26a662312fca6def752c64ea3d0a3"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_19_fusion_rect_extrude",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "fusion360_gallery",
+      "source_ref": "fixtures/synthetic_20/syn_19_fusion_rect_extrude.fusion.json",
+      "sha256": "13ae495a5c8e5ea00e7ab1a9fb910ebd8ce5678c58438b1125c7db63cf17de02"
+    },
+    {
+      "dataset": "synthetic_mit",
+      "item_id": "syn_20_fusion_cyl_cut",
+      "license": "MIT",
+      "fetch_mode": "local_repo_fixture",
+      "source_format": "fusion360_gallery",
+      "source_ref": "fixtures/synthetic_20/syn_20_fusion_cyl_cut.fusion.json",
+      "sha256": "8b84d4047bdf486ba9417c4d8e0f00fbb33f1f76f0a5f188be8a0567c7bf30ed"
+    }
+  ]
+}

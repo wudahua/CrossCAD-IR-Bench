@@ -1,0 +1,75 @@
+name: ci-smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke-headless:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enforce zero external CAD models in Git
+        shell: bash
+        run: |
+          BAD="$(git ls-files | grep -iE '\.(fcstd|fcstd1|step|stp|brep|igs|iges|stl|smt|sat|7z|tar\.gz|tgz|zip)$' || true)"
+          if [[ -n "$BAD" ]]; then
+            echo "ERROR: Forbidden external CAD/archive files tracked in Git:"
+            echo "$BAD"
+            exit 1
+          fi
+          echo "OK: zero forbidden CAD/archive files tracked."
+
+      - name: Install headless FreeCAD via micromamba
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: freecad
+          create-args: >-
+            -c conda-forge
+            freecad
+          cache-downloads: true
+          cache-environment: true
+
+      - name: Locate FreeCADCmd binary
+        run: |
+          FC_BIN="$(command -v freecadcmd || command -v FreeCADCmd || find "$CONDA_PREFIX/bin" -maxdepth 1 -iname 'freecadcmd*' | head -n1)"
+          if [[ -z "$FC_BIN" ]]; then
+            echo "ERROR: freecadcmd not found in conda environment."
+            exit 1
+          fi
+          echo "FREECAD_TEST_COMMAND=[\"$FC_BIN\"]" >> "$GITHUB_ENV"
+          echo "Found FreeCADCmd: $FC_BIN"
+
+      - name: Setup uv with Python 3.12
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install project and optional FreeCAD adapter
+        run: uv sync --python 3.12 --extra freecad --extra dev
+
+      - name: Run full pytest suite (including 20 headless FreeCAD smoke tests)
+        run: uv run pytest -q
+
+      - name: Run 20-fixture CLI pipeline with OCCT referee
+        run: |
+          uv run crosscad-bench run-headless \
+            --manifest manifests/smoke_20_synthetic_mit.json \
+            --out "$RUNNER_TEMP/smoke_20.jsonl" \
+            --with-referee
+
+      - name: Verify deterministic zero-clock-drift smoke report
+        run: |
+          uv run crosscad-bench report \
+            --input "$RUNNER_TEMP/smoke_20.jsonl" \
+            --out-md "$RUNNER_TEMP/smoke_20.md"
+          diff -u reports/latest_smoke_20.md "$RUNNER_TEMP/smoke_20.md"

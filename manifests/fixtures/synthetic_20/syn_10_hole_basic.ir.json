@@ -1,0 +1,33 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "box_1",
+      "type": "box",
+      "ref": {
+        "datum": "front"
+      },
+      "width": 0.06,
+      "depth": 0.04,
+      "height": 0.02
+    },
+    {
+      "id": "hole_1",
+      "type": "hole",
+      "point": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "diameter": 0.01,
+      "through": true
+    }
+  ]
+}

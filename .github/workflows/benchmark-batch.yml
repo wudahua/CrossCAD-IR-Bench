@@ -1,0 +1,170 @@
+name: benchmark-batch
+
+on:
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: "Sampling tier manifest size"
+        required: true
+        type: choice
+        options: ["300", "1000"]
+        default: "300"
+      dataset:
+        description: "Dataset track filter"
+        required: true
+        type: choice
+        options: ["all", "deepcad", "freecad_library", "fusion360_gallery"]
+        default: "all"
+      shards:
+        description: "Parallel shard count (default 4)"
+        required: false
+        type: string
+        default: "4"
+      timeout_sec:
+        description: "Per-model headless FreeCAD timeout (seconds)"
+        required: false
+        type: string
+        default: "45"
+
+jobs:
+  plan-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      shards_json: ${{ steps.gen.outputs.shards_json }}
+      shard_total: ${{ steps.gen.outputs.shard_total }}
+      manifest_path: ${{ steps.gen.outputs.manifest_path }}
+    steps:
+      - name: Generate shard matrix JSON
+        id: gen
+        run: |
+          TOTAL="${{ inputs.shards }}"
+          python3 - <<EOF
+          import json
+          total = max(1, int("$TOTAL"))
+          print(f"shards_json={json.dumps(list(range(total)))}")
+          print(f"shard_total={total}")
+          EOF
+          {
+            echo "shards_json=$(python3 -c "import json; print(json.dumps(list(range(max(1, int('$TOTAL'))))))")"
+            echo "shard_total=$(python3 -c "print(max(1, int('$TOTAL')))")"
+            echo "manifest_path=manifests/sample_${{ inputs.tier }}_seed20261231.json"
+          } >> "$GITHUB_OUTPUT"
+
+  run-shard:
+    needs: plan-matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      QT_QPA_PLATFORM: offscreen
+    strategy:
+      fail-fast: false
+      matrix:
+        shard_index: ${{ fromJSON(needs.plan-matrix.outputs.shards_json) }}
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install headless FreeCAD via micromamba
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: freecad
+          create-args: >-
+            -c conda-forge
+            freecad
+          cache-downloads: true
+          cache-environment: true
+
+      - name: Locate FreeCADCmd binary
+        run: |
+          FC_BIN="$(command -v freecadcmd || command -v FreeCADCmd || find "$CONDA_PREFIX/bin" -maxdepth 1 -iname 'freecadcmd*' | head -n1)"
+          if [[ -z "$FC_BIN" ]]; then
+            echo "ERROR: freecadcmd not found."
+            exit 1
+          fi
+          echo "FREECAD_TEST_COMMAND=[\"$FC_BIN\"]" >> "$GITHUB_ENV"
+
+      - name: Setup uv with Python 3.12
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install project dependencies
+        run: uv sync --python 3.12 --extra freecad --extra hf --extra dev
+
+      - name: Restore extracted dataset cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/datasets
+          key: crosscad-bench-${{ inputs.tier }}-${{ inputs.dataset }}-shard-${{ matrix.shard_index }}-${{ hashFiles('manifests/sample_*_seed20261231.json') }}
+          restore-keys: |
+            crosscad-bench-${{ inputs.tier }}-${{ inputs.dataset }}-
+
+      - name: Fetch and execute headless shard
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          BENCH_DATA_MIRROR_URL: ${{ vars.BENCH_DATA_MIRROR_URL }}
+        run: |
+          MANIFEST="${{ needs.plan-matrix.outputs.manifest_path }}"
+          if [[ ! -f "$MANIFEST" ]]; then
+            echo "ERROR: Manifest $MANIFEST does not exist yet (expected in M2/M3)."
+            exit 1
+          fi
+          uv run crosscad-bench run-headless \
+            --manifest "$MANIFEST" \
+            --dataset "${{ inputs.dataset }}" \
+            --shard-index "${{ matrix.shard_index }}" \
+            --shard-total "${{ needs.plan-matrix.outputs.shard_total }}" \
+            --timeout "${{ inputs.timeout_sec }}" \
+            --out "$RUNNER_TEMP/shard_${{ matrix.shard_index }}.jsonl"
+
+      - name: Upload shard JSONL artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-shard-${{ inputs.tier }}-${{ matrix.shard_index }}
+          path: ${{ runner.temp }}/shard_*.jsonl
+          if-no-files-found: warn
+
+  merge-report:
+    needs: run-shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup uv with Python 3.12
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install package (offline report builder)
+        run: uv sync --python 3.12 --extra dev
+
+      - name: Download shard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: bench-shard-${{ inputs.tier }}-*
+          path: ${{ runner.temp }}/shards
+          merge-multiple: true
+
+      - name: Merge shards into deterministic report bundle
+        run: |
+          shopt -s nullglob
+          FILES=("$RUNNER_TEMP"/shards/shard_*.jsonl)
+          if [[ ${#FILES[@]} -eq 0 ]]; then
+            echo "No shard JSONL artifacts found."
+            exit 1
+          fi
+          uv run crosscad-bench report \
+            --input "${FILES[@]}" \
+            --out-dir "$RUNNER_TEMP/report_bundle"
+
+      - name: Upload merged report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-report-${{ inputs.tier }}-${{ inputs.dataset }}
+          path: ${{ runner.temp }}/report_bundle/

@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "sk1": {
+      "type": "Sketch",
+      "transform": {
+        "origin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "x_axis": {
+          "x": 1.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "y_axis": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0
+        }
+      },
+      "curves": {
+        "c1": {
+          "type": "SketchCircle",
+          "center_point": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "radius": 2.5
+        }
+      }
+    },
+    "ex1": {
+      "type": "ExtrudeFeature",
+      "profiles": [
+        {
+          "sketch": "sk1",
+          "profile": "p1"
+        }
+      ],
+      "operation": "NewBodyFeatureOperation",
+      "extent_type": "OneSideFeatureExtentType",
+      "extent_one": {
+        "distance": {
+          "value": 2.0
+        }
+      }
+    },
+    "sk2": {
+      "type": "Sketch",
+      "transform": {
+        "origin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.0
+        },
+        "x_axis": {
+          "x": 1.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "y_axis": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0
+        }
+      },
+      "curves": {
+        "c1": {
+          "type": "SketchCircle",
+          "center_point": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "radius": 0.8
+        }
+      }
+    },
+    "ex2": {
+      "type": "ExtrudeFeature",
+      "profiles": [
+        {
+          "sketch": "sk2",
+          "profile": "p1"
+        }
+      ],
+      "operation": "CutFeatureOperation",
+      "extent_type": "OneSideFeatureExtentType",
+      "extent_one": {
+        "distance": {
+          "value": -2.0
+        }
+      }
+    }
+  },
+  "timeline": [
+    {
+      "entity": "sk1"
+    },
+    {
+      "entity": "ex1"
+    },
+    {
+      "entity": "sk2"
+    },
+    {
+      "entity": "ex2"
+    }
+  ]
+}

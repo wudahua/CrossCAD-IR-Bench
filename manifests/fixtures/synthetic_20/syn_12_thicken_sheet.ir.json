@@ -1,0 +1,52 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_sp",
+      "type": "sketch",
+      "ref": {
+        "datum": "front"
+      },
+      "frame": {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.05,
+          "height": 0.04
+        }
+      ]
+    },
+    {
+      "id": "sf_1",
+      "type": "surface_planar",
+      "sketch": "sk_sp"
+    },
+    {
+      "id": "thk_1",
+      "type": "thicken",
+      "surface": "sf_1",
+      "thickness": 0.004,
+      "side": "side1"
+    }
+  ]
+}

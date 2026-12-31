@@ -1,0 +1,60 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "sk_t",
+      "type": "sketch",
+      "ref": {
+        "plane": {
+          "origin": [
+            0.01,
+            0.0,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            -0.707106781,
+            0.707106781
+          ]
+        }
+      },
+      "frame": {
+        "origin": [
+          0.01,
+          0.0,
+          0.0
+        ],
+        "xdir": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "ydir": [
+          0.0,
+          0.707106781,
+          0.707106781
+        ]
+      },
+      "profile": [
+        {
+          "kind": "rectangle",
+          "cx": 0.0,
+          "cy": 0.0,
+          "width": 0.04,
+          "height": 0.03
+        }
+      ]
+    },
+    {
+      "id": "ex_t",
+      "type": "extrude",
+      "sketch": "sk_t",
+      "operation": "boss",
+      "end": "blind",
+      "depth": 0.012,
+      "reversed": false
+    }
+  ]
+}

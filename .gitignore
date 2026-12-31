@@ -1,0 +1,40 @@
+# Runtime dataset cache (zero external models committed to Git)
+.cache/
+
+# Build & Python artifacts
+build/
+dist/
+*.egg-info/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# CAD binaries & intermediate geometry artifacts
+*.FCStd
+*.FCStd1
+*.FCStd.bak
+*.step
+*.stp
+*.brep
+*.igs
+*.iges
+*.stl
+*.smt
+*.sat
+
+# Archives
+*.7z
+*.tar.gz
+*.tgz
+*.zip
+*.tar
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+.env

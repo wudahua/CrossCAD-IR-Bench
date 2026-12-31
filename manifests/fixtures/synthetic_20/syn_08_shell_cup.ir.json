@@ -1,0 +1,36 @@
+{
+  "schema_version": "crosscad-ir/1.4",
+  "units": "meters",
+  "extrude_direction_basis": "sketch_frame",
+  "nodes": [
+    {
+      "id": "box_1",
+      "type": "box",
+      "ref": {
+        "datum": "front"
+      },
+      "width": 0.06,
+      "depth": 0.06,
+      "height": 0.03
+    },
+    {
+      "id": "shl_1",
+      "type": "shell",
+      "thickness": 0.004,
+      "remove_faces": [
+        {
+          "near": [
+            0.0,
+            0.0,
+            0.03
+          ],
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ]
+}

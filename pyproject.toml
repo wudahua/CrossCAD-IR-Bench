@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crosscad-bench"
+version = "0.1.0"
+description = "Headless 300-1,000 model benchmark harness and neutral OCCT geometric referee for CrossCAD-IR (MIT)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "MechDog Project Contributors" },
+]
+keywords = ["cad", "benchmark", "crosscad-ir", "freecad", "occt", "interoperability"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.2",
+  "jsonschema>=4.20,<5",
+]
+
+[project.optional-dependencies]
+freecad = [
+  "freecad-mcp @ git+https://github.com/wudahua/MCP_FreeCAD_MechDog@97ade746d1b2f260401042ac41cd7397341d1146 ; python_version >= '3.12'",
+]
+hf = [
+  "huggingface_hub>=0.24",
+]
+dev = [
+  "pytest>=8,<10",
+]
+
+[project.scripts]
+crosscad-bench = "crosscad_bench.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/wudahua/CrossCAD-IR-Bench"
+Protocol = "https://github.com/wudahua/CrossCAD-IR"
+Issues = "https://github.com/wudahua/CrossCAD-IR-Bench/issues"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crosscad_bench"]
+
+[tool.uv]
+override-dependencies = [
+  "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
