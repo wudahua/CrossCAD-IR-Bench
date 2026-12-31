@@ -52,13 +52,18 @@ uv run crosscad-bench report \
 - `crosscad-bench triage` — Apply 4-bucket root-cause classifier (`A_protocol_semantic` / `B_transpiler_or_exporter` / `C_adapter_or_kernel` / `D_dirty_source_data`).
 - `crosscad-bench report` — Generate deterministic, zero-clock-drift `SUMMARY.md`, `summary.json`, `node_coverage.json`, and `triage_A_candidates.json`.
 
-## Latest Smoke Report
+## Latest Results
 
-See [reports/latest_smoke_20.md](reports/latest_smoke_20.md) for the deterministic 20-fixture MIT smoke results (`20/20` passed across `S1`–`S4` + OCCT referee `< 0.01 mm`).
+- **20-fixture MIT smoke**: [reports/latest_smoke_20.md](reports/latest_smoke_20.md) — `20/20` passed across `S1`–`S4` + OCCT referee `< 0.01 mm`.
+- **300-model stratified batch (`seed=20261231`)**: [reports/batch_300_v142/SUMMARY.md](reports/batch_300_v142/SUMMARY.md) — `300/300` completed in `2m34s` across 4 shards (zero crashes, `0 INFRA_FETCH_ERROR`), `144/300` raw (`144/289 = 49.83%` clean) S4 pass:
+  - `deepcad` (150): `112/150` (`74.67%`) S4 pass; `34` `A_protocol_semantic` (`multi_region_subloop`)
+  - `fusion360_gallery` (60, CC-BY-NC-4.0): `32/60` (`53.33%`) S4 pass; `16` `A_protocol_semantic` (`multi_region_subloop`)
+  - `freecad_library` (90 @ `398e284626`): `0/79` clean (`11 D_dirty_source_data`; `79 B_transpiler_or_exporter` — `exporter.py` requires `crosscad_parametric_mode` tag not present on native community `.FCStd` files)
+- **`S12` 3-kernel OCCT referee**: [reports/s12_occt_referee_v142.md](reports/s12_occt_referee_v142.md) — CATIA CGM vs SW Parasolid vs FreeCAD OCCT (`no_window` & `circular_window` agree to sub-0.02 mm³; 6-point periodic cubic spline diverges `16,855.92 < 16,868.18 < 16,873.11 mm³`).
 
 ## Milestones
 
-- **M1 (Current)**: Repository scaffold, governance, 3-tier fetchers, transpilers, isolated L3 runner, OCCT referee, triage/report engine, 20 MIT synthetic smoke fixtures, and CI workflows.
-- **M2**: 300-model stratified manifest (`DeepCAD 150` / `FreeCAD-library 90` / `Fusion 60`) baseline run & `S12` visor OCCT attribution.
+- **M1 (Done)**: Repository scaffold, governance, 3-tier fetchers, transpilers, isolated L3 runner, OCCT referee, triage/report engine, 20 MIT synthetic smoke fixtures, and CI workflows.
+- **M2 (Done)**: 300-model stratified manifest (`DeepCAD 150` / `FreeCAD-library 90` / `Fusion 60`), 4-shard baseline report, streaming archive hardening, and `S12` visor 3-kernel OCCT attribution.
 - **M3**: 1,000-model 4-shard matrix batch stress run.
-- **M4**: Distill top `A_protocol_semantic` gaps into clean-room MIT reproducers to feed `CrossCAD-IR` `RFC-004`.
+- **M4**: Distill top `A_protocol_semantic` gaps (`multi_region_subloop`, periodic cubic spline parameterization) into clean-room MIT reproducers to feed `CrossCAD-IR` `RFC-004`.

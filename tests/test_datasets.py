@@ -77,6 +77,7 @@ def test_deepcad_raises_fetch_rate_limited_on_html_fallback(tmp_path: Path) -> N
         "fetch_mode": "mirror_or_hf_tar_member",
         "source_ref": "AI4Manufacturing/deepcad",
         "archive_member": "cad_json/0001/00019999.json",
+        "fallback_url": "https://example.invalid/cad_json/00019999.json",
         "sha256": "f" * 64,
     }
     html = b"<html><title>Too many requests</title>quota exceeded</html>"
@@ -101,6 +102,10 @@ def test_fusion360_deletes_temp_7z_after_extract(tmp_path: Path) -> None:
     fake_7z = b"7z\xbc\xaf\x27\x1c" + b"\x00" * 64
     seen_archive_paths: list[Path] = []
 
+    def fake_download(url: str, dest_path: Path, **kwargs: object) -> Path:
+        dest_path.write_bytes(fake_7z)
+        return dest_path
+
     def fake_extract(archive_path: Path, members: list[str], dest_dir: Path) -> None:
         seen_archive_paths.append(archive_path)
         target = dest_dir / members[0]
@@ -108,8 +113,8 @@ def test_fusion360_deletes_temp_7z_after_extract(tmp_path: Path) -> None:
         target.write_bytes(payload)
 
     with (
-        patch("crosscad_bench.datasets.fusion360_gallery.download_bytes", return_value=fake_7z),
-        patch("crosscad_bench.datasets.fusion360_gallery._extract_7z_members", side_effect=fake_extract),
+        patch("crosscad_bench.datasets.fusion360_gallery.download_to_file", side_effect=fake_download),
+        patch("crosscad_bench.datasets.fusion360_gallery._extract_archive_members", side_effect=fake_extract),
     ):
         res = fetch_fusion360_items([item], tmp_path / "cache")
 

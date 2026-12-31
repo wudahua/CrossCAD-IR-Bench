@@ -232,9 +232,13 @@ def transpile_deepcad(
     *,
     scale_to_m: float = DEFAULT_SCALE_TO_M,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Convert a DeepCAD `cad_json` dict into `(ir_graph_1_4, metadata)`."""
+    """Convert a DeepCAD `cad_json` (or normalized `parts` JSON) dict into `(ir_graph_1_4, metadata)`."""
     if not isinstance(cad_json, dict):
         raise DirtySourceDataError("invalid_json_root", "DeepCAD payload must be a JSON object.")
+    if "parts" in cad_json and "sequence" not in cad_json:
+        from .parts_json_to_ir14 import transpile_parts_json
+
+        return transpile_parts_json(cad_json, source_format="deepcad", scale_to_m=scale_to_m)
     entities = cad_json.get("entities")
     sequence = cad_json.get("sequence")
     if not isinstance(entities, dict) or not isinstance(sequence, list) or not sequence:

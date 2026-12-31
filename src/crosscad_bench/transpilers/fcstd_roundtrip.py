@@ -131,28 +131,90 @@ def run_fcstd_roundtrip(
 ) -> dict[str, Any]:
     """Execute `.FCStd` -> source baseline -> exporter.py -> IR 1.4 -> compiler.py -> compare."""
     cmd = resolve_freecadcmd(freecadcmd)
-    probe = probe_fcstd_source(fcstd_path, freecadcmd=cmd, timeout=timeout)
+    try:
+        probe = probe_fcstd_source(fcstd_path, freecadcmd=cmd, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise DirtySourceDataError(
+            "fcstd_open_failed",
+            f"Probe timed out after {timeout:g}s for {Path(fcstd_path).name}",
+        ) from exc
     if probe.get("dead_brep_only"):
         raise DirtySourceDataError("dead_brep_only", "Source .FCStd contains only dead imported Part::Feature B-Rep.")
     if not probe.get("object_count"):
         raise DirtySourceDataError("empty_fcstd", "Source .FCStd has no valid B-Rep shapes.")
 
+    from collections import Counter
+
+    from freecad_mcp.crosscad.adapter import evaluate
     from freecad_mcp.crosscad.compiler import compile_ir_graph
     from freecad_mcp.crosscad.exporter import export_fcstd_to_ir
 
-    exported = export_fcstd_to_ir(Path(fcstd_path), freecadcmd=cmd, timeout=timeout)
+    try:
+        exported = export_fcstd_to_ir(Path(fcstd_path), freecadcmd=cmd, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise TranspilerGapError("fcstd_export_timeout", f"exporter.py timed out after {timeout:g}s") from exc
+    except Exception as exc:  # noqa: BLE001
+        raise TranspilerGapError("fcstd_export_failed", str(exc)[:300]) from exc
+
     if not exported.get("ok"):
         raise TranspilerGapError(
             "fcstd_export_failed",
-            str(exported.get("error") or "exporter.py failed to produce valid crosscad-ir/1.4"),
+            str(exported.get("error") or "exporter.py failed to produce valid crosscad-ir/1.4")[:300],
         )
     graph = exported["ir"]
-    l0 = cx.validate(graph, profile="1.4")
+    l0 = cx.validate(graph, profile="1.4").to_dict()
+    nodes = [n for n in (graph.get("nodes") or []) if isinstance(n, dict)]
+    node_types = dict(sorted(Counter(str(n.get("type", "unknown")) for n in nodes).items()))
     output_kind = probe.get("output_kind") or cx_baseline.infer_graph_output_kind(graph)
+
+    if not l0.get("ok"):
+        first_err = (l0.get("errors") or [{}])[0]
+        return {
+            "probe": probe,
+            "output_kind": output_kind,
+            "node_types": node_types,
+            "ir": graph,
+            "l0": l0,
+            "l2": {"ok": False},
+            "compiled": {"ok": False},
+            "compare": None,
+            "error_stage": "S2_l0",
+            "error_code": str(first_err.get("code") or "L0_INVALID"),
+            "error_detail": str(first_err.get("message") or "")[:300],
+        }
+
+    l2 = evaluate(graph, level="L2")
+    l2_ok = bool(l2.get("accepted") and l2.get("compiled"))
+    if not l2_ok:
+        gaps = l2.get("gaps") or []
+        gcode = (
+            str(gaps[0].get("code", "L2_GAP"))
+            if gaps and isinstance(gaps[0], dict)
+            else str((l2.get("codes") or ["L2_REJECTED"])[0])
+        )
+        return {
+            "probe": probe,
+            "output_kind": output_kind,
+            "node_types": node_types,
+            "ir": graph,
+            "l0": l0,
+            "l2": {"ok": False},
+            "compiled": {"ok": False},
+            "compare": None,
+            "error_stage": "S3_l2",
+            "error_code": gcode,
+            "error_detail": str(gaps[0].get("message", "") if gaps and isinstance(gaps[0], dict) else "")[:300],
+        }
 
     with tempfile.TemporaryDirectory(prefix="fc_rt_") as td:
         rebuilt_fcstd = Path(td) / "rebuilt.FCStd"
-        compiled = compile_ir_graph(graph, rebuilt_fcstd, freecadcmd=cmd, timeout=timeout)
+        try:
+            compiled = compile_ir_graph(graph, rebuilt_fcstd, freecadcmd=cmd, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            compiled = {"ok": False, "timed_out": True, "error": f"compile timed out after {timeout:g}s"}
+        except Exception as exc:  # noqa: BLE001
+            compiled = {"ok": False, "error": str(exc)[:300]}
+
         cmp_result = None
         if compiled.get("ok") and probe.get("baseline") and compiled.get("baseline"):
             cmp_result = cx_baseline.compare(
@@ -160,11 +222,37 @@ def run_fcstd_roundtrip(
                 compiled["baseline"],
                 output_kind=output_kind,
             )
+
+    error_stage = None
+    error_code = None
+    error_detail = None
+    if not compiled.get("ok"):
+        error_stage = "S4_l3"
+        if compiled.get("timed_out"):
+            error_code = "TIMEOUT"
+        elif compiled.get("crashed") or (
+            isinstance(compiled.get("returncode"), int)
+            and (compiled["returncode"] < 0 or compiled["returncode"] == 139)
+        ):
+            error_code = "KERNEL_CRASH"
+        else:
+            error_code = "L3_BUILD_FAILED"
+        error_detail = str(compiled.get("error") or compiled.get("output") or "")[:300]
+    elif cmp_result and not str(cmp_result.get("verdict", "")).startswith("PASS"):
+        error_stage = "S4_l3"
+        error_code = f"BASELINE_{cmp_result.get('verdict', 'UNKNOWN')}"
+        error_detail = "; ".join(cmp_result.get("failures") or cmp_result.get("unknowns") or [])[:300]
+
     return {
         "probe": probe,
         "output_kind": output_kind,
+        "node_types": node_types,
         "ir": graph,
-        "l0": l0.to_dict(),
+        "l0": l0,
+        "l2": {"ok": True},
         "compiled": compiled,
         "compare": cmp_result,
+        "error_stage": error_stage,
+        "error_code": error_code,
+        "error_detail": error_detail,
     }

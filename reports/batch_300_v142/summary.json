@@ -1,0 +1,108 @@
+{
+  "by_dataset": {
+    "deepcad": {
+      "clean": 150,
+      "passed": 112,
+      "raw": 150
+    },
+    "freecad_library": {
+      "clean": 79,
+      "passed": 0,
+      "raw": 90
+    },
+    "fusion360_gallery": {
+      "clean": 60,
+      "passed": 32,
+      "raw": 60
+    }
+  },
+  "categories": {
+    "A_protocol_semantic": 50,
+    "B_transpiler_or_exporter": 79,
+    "C_adapter_or_kernel": 16,
+    "D_dirty_source_data": 11,
+    "INFRA_FETCH_ERROR": 0,
+    "PASS": 144
+  },
+  "funnel": {
+    "s1_transpiled": {
+      "clean_passed": 160,
+      "clean_rate": 0.553633,
+      "clean_total": 289,
+      "passed": 160,
+      "raw_rate": 0.533333,
+      "raw_total": 300
+    },
+    "s2_l0_valid": {
+      "clean_passed": 160,
+      "clean_rate": 0.553633,
+      "clean_total": 289,
+      "passed": 160,
+      "raw_rate": 0.533333,
+      "raw_total": 300
+    },
+    "s3_l2_compiled": {
+      "clean_passed": 160,
+      "clean_rate": 0.553633,
+      "clean_total": 289,
+      "passed": 160,
+      "raw_rate": 0.533333,
+      "raw_total": 300
+    },
+    "s4_l3_reloaded_match": {
+      "clean_passed": 144,
+      "clean_rate": 0.49827,
+      "clean_total": 289,
+      "passed": 144,
+      "raw_rate": 0.48,
+      "raw_total": 300
+    }
+  },
+  "node_coverage": {
+    "extrude": {
+      "in_s4_pass_items": 185,
+      "total_occurrences": 222
+    },
+    "sketch": {
+      "in_s4_pass_items": 185,
+      "total_occurrences": 222
+    }
+  },
+  "occt_referee": {
+    "checked_items": 0,
+    "worst_symmetric_max_mm": null
+  },
+  "report_schema": "crosscad-bench-summary/1",
+  "self_heal_warnings": {},
+  "totals": {
+    "clean_total": 289,
+    "dirty_excluded": 11,
+    "raw_total": 300
+  },
+  "triage_A_candidates": [
+    {
+      "count": 34,
+      "dataset": "deepcad",
+      "error_code": "multi_region_subloop",
+      "sample_item_ids": [
+        "dc_0002_00024399",
+        "dc_0006_00067561",
+        "dc_0008_00081523",
+        "dc_0015_00153050",
+        "dc_0019_00199650"
+      ]
+    },
+    {
+      "count": 16,
+      "dataset": "fusion360_gallery",
+      "error_code": "multi_region_subloop",
+      "sample_item_ids": [
+        "f360_120800_6ee246cf_0001",
+        "f360_120872_5a39c4ca_0000",
+        "f360_120963_e17cdfa1_0000",
+        "f360_121027_9ae27724_0000",
+        "f360_121174_1345e289_0000"
+      ]
+    }
+  ]
+}
