@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import tarfile
 import zipfile
@@ -13,12 +14,15 @@ from .common import (
     FetchRateLimitedError,
     atomic_write_bytes,
     download_bytes,
+    download_to_file,
     sniff_payload_bytes,
     sniff_payload_header,
     verify_sha256,
 )
 
-DEFAULT_HYPERAI_FALLBACK = "https://hyper.ai/datasets/5911"
+DEFAULT_HF_JSONL_URL = (
+    "https://huggingface.co/datasets/TruongSinhAI/deepcad_prompt_json/resolve/main/test_cleaned.jsonl"
+)
 
 
 def _extract_from_local_dir(local_dir: Path, member: str) -> bytes | None:
@@ -84,11 +88,74 @@ def _try_tier2_huggingface(item: dict[str, Any], *, hf_token: str | None) -> byt
     return Path(path).read_bytes()
 
 
-def _try_tier3_official_fallback(item: dict[str, Any], *, timeout: float) -> bytes:
-    fallback_url = item.get("fallback_url") or DEFAULT_HYPERAI_FALLBACK
-    data = download_bytes(fallback_url, timeout=timeout)
-    sniff_payload_bytes(data, "json", source_label=fallback_url)
+def _try_tier3_explicit_fallback(item: dict[str, Any], *, timeout: float) -> bytes | None:
+    fallback_url = item.get("fallback_url")
+    if not fallback_url:
+        return None
+    data = download_bytes(str(fallback_url), timeout=timeout)
+    sniff_payload_bytes(data, "json", source_label=str(fallback_url))
     return data
+
+
+def _fetch_hf_jsonl_batch(
+    items: list[dict[str, Any]],
+    out_dir: Path,
+    *,
+    hf_token: str | None = None,
+    timeout: float = 300.0,
+) -> dict[str, Path]:
+    """Stream `test_cleaned.jsonl` once into `.cache/datasets/deepcad/_source/` and extract targets."""
+    source_jsonl = out_dir / "_source" / "test_cleaned.jsonl"
+    if not source_jsonl.is_file() or source_jsonl.stat().st_size == 0:
+        headers: dict[str, str] = {}
+        if hf_token:
+            headers["Authorization"] = f"Bearer {hf_token}"
+        url = str(items[0].get("source_url") or DEFAULT_HF_JSONL_URL)
+        download_to_file(
+            url,
+            source_jsonl,
+            expected_kind="json",
+            timeout=max(timeout, 300.0),
+            headers=headers,
+        )
+
+    needed_by_uid: dict[str, dict[str, Any]] = {}
+    for it in items:
+        uid = str(it.get("archive_member") or it["item_id"]).replace("\\", "/")
+        needed_by_uid[uid] = it
+
+    resolved: dict[str, Path] = {}
+    with source_jsonl.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            if not needed_by_uid:
+                break
+            line = line.strip()
+            if not line:
+                continue
+            row = json.loads(line)
+            uid = str(row.get("uid") or "").replace("\\", "/")
+            if uid not in needed_by_uid:
+                continue
+            item = needed_by_uid.pop(uid)
+            raw_out = row.get("output")
+            parsed = json.loads(raw_out) if isinstance(raw_out, str) else raw_out
+            if not isinstance(parsed, dict):
+                raise FetchError(f"Invalid DeepCAD JSONL output for uid={uid!r}")
+            data = (json.dumps(parsed, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+            sniff_payload_bytes(data, "json", source_label=f"hf_jsonl:{uid}")
+            dest = out_dir / f"{uid}.json"
+            atomic_write_bytes(dest, data)
+            try:
+                verify_sha256(dest, item["sha256"], normalize_lf=True)
+            except Exception:
+                dest.unlink(missing_ok=True)
+                raise
+            resolved[item["item_id"]] = dest
+
+    if needed_by_uid:
+        missing = sorted(needed_by_uid)[:5]
+        raise FetchError(f"Missing DeepCAD UIDs in {source_jsonl.name}: {missing}")
+    return resolved
 
 
 def fetch_deepcad_items(
@@ -100,16 +167,19 @@ def fetch_deepcad_items(
     hf_token: str | None = None,
     timeout: float = 60.0,
 ) -> dict[str, Path]:
-    """Fetch DeepCAD `cad_json` items via 3-tier anti-rate-limit fallback chain."""
+    """Fetch DeepCAD JSON items via 3-tier anti-rate-limit fallback chain."""
     out_dir = Path(cache_dir) / "deepcad"
     out_dir.mkdir(parents=True, exist_ok=True)
     effective_mirror = mirror_url or os.environ.get("BENCH_DATA_MIRROR_URL")
     effective_hf_token = hf_token or os.environ.get("HF_TOKEN")
     resolved: dict[str, Path] = {}
+    pending_jsonl: list[dict[str, Any]] = []
+    pending_single: list[dict[str, Any]] = []
 
     for item in items:
         member = item.get("archive_member") or f"{item['item_id']}.json"
-        dest = out_dir / member.lstrip("/")
+        dest_name = member if member.endswith(".json") else f"{member}.json"
+        dest = out_dir / dest_name.lstrip("/")
         if dest.is_file():
             try:
                 sniff_payload_header(dest, "json")
@@ -118,7 +188,25 @@ def fetch_deepcad_items(
                 continue
             except FetchError:
                 dest.unlink(missing_ok=True)
+        if item.get("fetch_mode") == "hf_jsonl_uid" and not local_archive_dir and not effective_mirror:
+            pending_jsonl.append(item)
+        else:
+            pending_single.append(item)
 
+    if pending_jsonl:
+        resolved.update(
+            _fetch_hf_jsonl_batch(
+                pending_jsonl,
+                out_dir,
+                hf_token=effective_hf_token,
+                timeout=max(timeout, 300.0),
+            )
+        )
+
+    for item in pending_single:
+        member = item.get("archive_member") or f"{item['item_id']}.json"
+        dest_name = member if member.endswith(".json") else f"{member}.json"
+        dest = out_dir / dest_name.lstrip("/")
         errors: list[str] = []
         payload: bytes | None = None
         rate_limited = False
@@ -155,10 +243,10 @@ def fetch_deepcad_items(
                 errors.append(f"tier2: {exc}")
                 payload = None
 
-        # Tier 3: Official / HyperAI fallback URL
+        # Tier 3: Optional explicit fallback URL (must serve JSON, never HTML page)
         if payload is None:
             try:
-                payload = _try_tier3_official_fallback(item, timeout=timeout)
+                payload = _try_tier3_explicit_fallback(item, timeout=timeout)
             except FetchRateLimitedError as exc:
                 rate_limited = True
                 errors.append(f"tier3: {exc}")

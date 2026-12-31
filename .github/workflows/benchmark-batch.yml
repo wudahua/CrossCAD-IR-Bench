@@ -85,6 +85,13 @@ jobs:
           fi
           echo "FREECAD_TEST_COMMAND=[\"$FC_BIN\"]" >> "$GITHUB_ENV"
 
+      - name: Ensure p7zip-full is available for archive extraction
+        run: |
+          if ! command -v 7z >/dev/null 2>&1 && ! command -v 7zz >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq p7zip-full
+          fi
+
       - name: Setup uv with Python 3.12
         uses: astral-sh/setup-uv@v6
         with:

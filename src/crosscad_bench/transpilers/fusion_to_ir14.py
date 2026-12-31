@@ -113,9 +113,15 @@ def transpile_fusion360(
     *,
     scale_to_m: float = DEFAULT_SCALE_TO_M,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Convert a Fusion 360 Gallery Reconstruction JSON dict into `(ir_graph_1_4, metadata)`."""
+    """Convert a Fusion 360 Gallery JSON (or normalized `parts` JSON) dict into `(ir_graph_1_4, metadata)`."""
     if not isinstance(fusion_json, dict):
         raise DirtySourceDataError("invalid_json_root", "Fusion 360 payload must be a JSON object.")
+    if "parts" in fusion_json and "timeline" not in fusion_json:
+        from .parts_json_to_ir14 import transpile_parts_json
+
+        # `chandar-lab/Fusion360-ds` stores normalized [0, 1] box coordinates -> default 0.1 m scale.
+        eff_scale = 0.1 if scale_to_m == DEFAULT_SCALE_TO_M else scale_to_m
+        return transpile_parts_json(fusion_json, source_format="fusion360_gallery", scale_to_m=eff_scale)
     entities = fusion_json.get("entities")
     timeline = fusion_json.get("timeline")
     if not isinstance(entities, dict) or not isinstance(timeline, list) or not timeline:

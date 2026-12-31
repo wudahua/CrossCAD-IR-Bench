@@ -94,7 +94,16 @@ def _run_one_item(
 ) -> dict[str, Any]:
     item_id = item["item_id"]
     dataset = item["dataset"]
-    source_format = item.get("source_format", "ir14")
+    default_fmt = (
+        "deepcad"
+        if dataset == "deepcad"
+        else "fusion360_gallery"
+        if dataset == "fusion360_gallery"
+        else "fcstd"
+        if dataset == "freecad_library"
+        else "ir14"
+    )
+    source_format = item.get("source_format") or default_fmt
 
     if dataset == "freecad_library" or source_format == "fcstd":
         try:
@@ -113,6 +122,20 @@ def _run_one_item(
             }
             rec["triage_category"] = classify_record(rec)
             return rec
+        except Exception as exc:  # noqa: BLE001
+            rec = {
+                "item_id": item_id,
+                "dataset": dataset,
+                "s1_transpiled": False,
+                "s2_l0_valid": False,
+                "s3_l2_compiled": False,
+                "s4_l3_reloaded_match": False,
+                "error_stage": "S1_transpile",
+                "error_code": "fcstd_roundtrip_exception",
+                "error_detail": str(exc)[:300],
+            }
+            rec["triage_category"] = classify_record(rec)
+            return rec
         cmp_v = (rt.get("compare") or {}).get("verdict")
         ok_s4 = bool(cmp_v and str(cmp_v).startswith("PASS"))
         rec = {
@@ -120,10 +143,14 @@ def _run_one_item(
             "dataset": dataset,
             "s1_transpiled": True,
             "s2_l0_valid": bool(rt["l0"].get("ok")),
-            "s3_l2_compiled": bool(rt["compiled"].get("ok")),
+            "s3_l2_compiled": bool((rt.get("l2") or {}).get("ok")),
             "s4_l3_reloaded_match": ok_s4,
             "output_kind": rt.get("output_kind"),
+            "node_types": rt.get("node_types") or {},
             "l3_verdict": cmp_v,
+            "error_stage": rt.get("error_stage"),
+            "error_code": rt.get("error_code"),
+            "error_detail": rt.get("error_detail"),
         }
         rec["triage_category"] = classify_record(rec)
         return rec
@@ -147,6 +174,20 @@ def _run_one_item(
             "error_stage": "S1_transpile",
             "error_code": exc.subcode,
             "error_detail": exc.message,
+        }
+        rec["triage_category"] = classify_record(rec)
+        return rec
+    except Exception as exc:  # noqa: BLE001
+        rec = {
+            "item_id": item_id,
+            "dataset": dataset,
+            "s1_transpiled": False,
+            "s2_l0_valid": False,
+            "s3_l2_compiled": False,
+            "s4_l3_reloaded_match": False,
+            "error_stage": "S1_transpile",
+            "error_code": "transpile_exception",
+            "error_detail": str(exc)[:300],
         }
         rec["triage_category"] = classify_record(rec)
         return rec

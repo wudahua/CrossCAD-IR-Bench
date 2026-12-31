@@ -1,0 +1,2978 @@
+{
+  "manifest_schema": "crosscad-bench-manifest/1",
+  "seed": 20261231,
+  "crosscad_ir_target": "1.4.2",
+  "description": "Stratified 300-model open-source benchmark manifest (seed=20261231): DeepCAD 150 + FreeCAD-library 90 (pinned commit) + Fusion 360 Gallery 60 (CC-BY-NC-4.0).",
+  "items": [
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0000_00004596",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0000/00004596",
+      "row_index": 1530,
+      "sha256": "8e183646d94dfd52aaf53cfef3fd2c94b6a2a30418506c7f539c7a89888b5f17"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0001_00015455",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0001/00015455",
+      "row_index": 2360,
+      "sha256": "e21e56db0ea633a58daeefca3935c990dde28566994c618c0421034b702e66a4"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0001_00017284",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0001/00017284",
+      "row_index": 2298,
+      "sha256": "ccb30cef8a2e715d99edca4ed98c4cdfe0ae2784efe8b1c334779d4af1a6cf01"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0002_00020904",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0002/00020904",
+      "row_index": 3806,
+      "sha256": "5b8e0838c238dd2a999572dae6d03c713690a7ff9be4052a6746046879886d2e"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0002_00021992",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0002/00021992",
+      "row_index": 3834,
+      "sha256": "47915e9ffaa5807705f64f10bd97559cf4d362be00c0d447b164aab5756f74dd"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0002_00024399",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0002/00024399",
+      "row_index": 3800,
+      "sha256": "541972477b8cf5661f16f2b8328631bba73a8f89aa58aedb4910d88de6c73cd5"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0002_00026284",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0002/00026284",
+      "row_index": 3777,
+      "sha256": "d260c63ecaca6d4c17253c6940918db23532bed1b64482177e88a80f9084e874"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0002_00029675",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0002/00029675",
+      "row_index": 3813,
+      "sha256": "afced6a782f9f93f6e101c07f960a53af1645ae5407ffa86d9ea40863cff46c9"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0003_00033815",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0003/00033815",
+      "row_index": 6788,
+      "sha256": "a4d866c66e4341707888d68991a210bf3a811910ffd0da6b0ee10d15e5fd3da1"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0003_00035978",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0003/00035978",
+      "row_index": 6842,
+      "sha256": "a69277015d30d3e883447868ab715c7273bc1dbfa6db5834474693f30dc09c51"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0005_00055695",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0005/00055695",
+      "row_index": 3568,
+      "sha256": "ce99ef8726042aa198295c083b8fa4861073bbf06c69dd0676eae4224df36d24"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0005_00058704",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0005/00058704",
+      "row_index": 3549,
+      "sha256": "fbc9f70ef0bfeb89e48629a85dbcdad2799ac51ee31723454e9c1f2b3517eaa8"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0006_00061702",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0006/00061702",
+      "row_index": 5715,
+      "sha256": "55241f7cead00ea767d7683c3d106821af7b19b4a423d381b3a8020c7099cf5e"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0006_00063379",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0006/00063379",
+      "row_index": 5748,
+      "sha256": "f39cc880e18df1158d83da4c89c6b4d40b4c38f2b63a219aa5768168ea43dddb"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0006_00067561",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0006/00067561",
+      "row_index": 5718,
+      "sha256": "64cee25607041f5335fff575f35aa8cfc6898668fcb2d7617685ea53b3327bdb"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0006_00069306",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0006/00069306",
+      "row_index": 5759,
+      "sha256": "05a401116397f8bf9030f181787f965fde2da010eeef2677126a51bbb30a48b6"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0006_00069662",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0006/00069662",
+      "row_index": 5738,
+      "sha256": "afced6a782f9f93f6e101c07f960a53af1645ae5407ffa86d9ea40863cff46c9"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0008_00081523",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0008/00081523",
+      "row_index": 6488,
+      "sha256": "0f35744219ef346adc9f7ee6c3b58e765e88e9e463b4853f28bf3e3b3b641767"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0010_00102466",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0010/00102466",
+      "row_index": 1315,
+      "sha256": "634f17e8c4011ba2d54a7833883201fd1883805a372ccf09ea453b21179125fa"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0010_00103492",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0010/00103492",
+      "row_index": 1317,
+      "sha256": "c6cfa8e917a0f242ef58d7880641eb840965d9fa4b4befba3db5bbf38060a423"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0012_00125921",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0012/00125921",
+      "row_index": 6891,
+      "sha256": "3cb9d866888dbd39aaa3d7a64b5c0f57a3bd34c6343a350a4080e81ac3f5802b"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0013_00138165",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0013/00138165",
+      "row_index": 1458,
+      "sha256": "d33b7ad8c7a23b7b713d810c9ba21139faa918953e967372296fc91e8497cf66"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0014_00144967",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0014/00144967",
+      "row_index": 5219,
+      "sha256": "45933993f4230f76d7440b96aaa8ab3c83f3a3ab15edb0cda3165e930f6a414f"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0015_00150604",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0015/00150604",
+      "row_index": 1742,
+      "sha256": "64a5647e37911bd4305214bf1e9f2dc357809501a742fb8bc559850c2136395d"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0015_00152462",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0015/00152462",
+      "row_index": 1736,
+      "sha256": "7c3e424a3284ddf3f42d5f88d4dffc423ee16cd827109e362c6f7fc78e68a8b5"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0015_00153050",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0015/00153050",
+      "row_index": 1761,
+      "sha256": "e2a4e58339e07a08341e3354edb27cfbe60cbaa11b21e0ac42facc3354a62584"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0016_00166136",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0016/00166136",
+      "row_index": 7407,
+      "sha256": "5c4089fca4bf7cc4d87c98d28a2eac0e81858cddd6744a328aeebefa2d2a547b"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0017_00172941",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0017/00172941",
+      "row_index": 3208,
+      "sha256": "6f1b52b3eda4408f3b5dd63039630f481dba3d451b3277f8872114b0b3eb1e00"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0017_00175867",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0017/00175867",
+      "row_index": 3199,
+      "sha256": "3f9204746552e391bf061ec3f4674e145190dd2a1af8c1c422c0eadc9a0f2ebf"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0019_00190612",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0019/00190612",
+      "row_index": 5324,
+      "sha256": "b25488767e645dbacc3458a6d5adb962c2327b54bf709f71572843456dfb0a55"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0019_00199650",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0019/00199650",
+      "row_index": 5255,
+      "sha256": "1786000ef22f0a10c7c612af4aba9319abcfe32a80afa1593ade837a20890599"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0021_00210446",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0021/00210446",
+      "row_index": 4624,
+      "sha256": "2e05a371430629493d1346c6244da1a9fcb839c57b8d57e75473878df6cd027d"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0021_00212409",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0021/00212409",
+      "row_index": 4649,
+      "sha256": "9dc403b04cfea68b3852d0d73d4ae801f43e0cce653673f23a76a9d0260b6b1c"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0021_00212594",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0021/00212594",
+      "row_index": 4628,
+      "sha256": "9856b41471321dc6e0f11b314412e873946a823d50bee320c9df1037b49f6b24"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0021_00217029",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0021/00217029",
+      "row_index": 4665,
+      "sha256": "7a7882f9dcdf41f2f5dd14a7cb3caff3a55275574095c9455ba542b5fcdfa6fe"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0021_00217731",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0021/00217731",
+      "row_index": 4615,
+      "sha256": "097897bae73f59ad9a7afda9706544b36f8866a34dd734b810fdfb8081ec3572"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0021_00218344",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0021/00218344",
+      "row_index": 4613,
+      "sha256": "9edc24f69e1acd13a6a02548b10040abe2f7b34bbabcb5578cd165114dc13025"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0022_00222327",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0022/00222327",
+      "row_index": 5995,
+      "sha256": "b24f4fb050d9910eb22ca267903375d8c291d44f97ae82c43364a33583267124"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0023_00232088",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0023/00232088",
+      "row_index": 4011,
+      "sha256": "84c574073c703577afdd24bfab8b6a84da9ceb4923fa7307e9a8ea48cba60a50"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0023_00234013",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0023/00234013",
+      "row_index": 4040,
+      "sha256": "171c0c3c2fb27de72e698c863abf8c432412a84f2bd1cb00c096ed56b886bf2b"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0023_00234195",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0023/00234195",
+      "row_index": 4041,
+      "sha256": "4f81b4a4f7b0de1c9e6770c3d716c42974354bffb1a0ad9919b41874535fa8ca"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0024_00244336",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0024/00244336",
+      "row_index": 6580,
+      "sha256": "37af4ed16169594a29343cdbef63e2119d674897f6d294ff2f4e27a969c1b7f3"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0025_00250487",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0025/00250487",
+      "row_index": 7025,
+      "sha256": "168ac2debf38e644737bc5dc8807b5d4e5a22e54eed186a14d259aec59328156"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0025_00256514",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0025/00256514",
+      "row_index": 7054,
+      "sha256": "d4cd4f8d19d40a76fa02730d670f778b1c157ea618ab087e2dfc5b7dc4dc1cbc"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0026_00267910",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0026/00267910",
+      "row_index": 4404,
+      "sha256": "168ac2debf38e644737bc5dc8807b5d4e5a22e54eed186a14d259aec59328156"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0028_00280146",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0028/00280146",
+      "row_index": 2120,
+      "sha256": "794a51661810040646b58713312a7140a0147c3cf650ad37485fa0d1ca6597cd"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0028_00280418",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0028/00280418",
+      "row_index": 2113,
+      "sha256": "d1dc01e91b7312b5c06de260f33316df17ceb7179d559ae455f7b91b9090bac7"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0028_00283983",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0028/00283983",
+      "row_index": 2091,
+      "sha256": "fe47d56e5ac39ee741b3d8996ccdfbadc054f687b904a85f1e43ec7468da6783"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0028_00284593",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0028/00284593",
+      "row_index": 2061,
+      "sha256": "f9e3576cf4eeb17ffdad40d9f59710b8e4d085f750831ab95d61f81a4df6f0ec"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0028_00285156",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0028/00285156",
+      "row_index": 2126,
+      "sha256": "9cc69e307427577b012bb8d6a6281c219f1252a3d6dd8e3f9bc12ffb392d0e22"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0028_00285864",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0028/00285864",
+      "row_index": 2025,
+      "sha256": "962fab80d9ca3da966ced3d02177112a4688c7629d90fd5de9d393253e260086"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0028_00288122",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0028/00288122",
+      "row_index": 2071,
+      "sha256": "ca0077d8784094a9461a4114cc16171754712bd5e47e9cd8a44e59ca46c9547b"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0029_00291571",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0029/00291571",
+      "row_index": 4860,
+      "sha256": "7a34e586de5fe8538b6e48b8ccd366ae23d722e631141cad5b6f5de19317272a"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0029_00293822",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0029/00293822",
+      "row_index": 4881,
+      "sha256": "572db0b4d7b6280688abeeae035aeee989fa07956c0539eef8b5bdf8a00b1e9d"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0029_00297416",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0029/00297416",
+      "row_index": 4891,
+      "sha256": "b02f14b6b908e6d099f7af702ddd96bb19db238e19b1dac1038c21e85de87ef7"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0030_00304331",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0030/00304331",
+      "row_index": 2463,
+      "sha256": "550e1f5abfe18e477457054851a5d37f51d9a9edcebf10b289719e9d5ed90913"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0030_00305182",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0030/00305182",
+      "row_index": 2430,
+      "sha256": "7118018fa0ba145a6923708238e3d125f222de481ef5c5bcc423bb1b8e8e810d"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0031_00314152",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0031/00314152",
+      "row_index": 2713,
+      "sha256": "478e4ec909799a3f0e72ce2cf67e40002aa42bbab80155baa127ea1fa6339f27"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0031_00314630",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0031/00314630",
+      "row_index": 2731,
+      "sha256": "a7075f0178407906c342b025f0d30ae8d5e349e6a1f2f8002accc246db0274c7"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0032_00320804",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0032/00320804",
+      "row_index": 4486,
+      "sha256": "2512402da58f64b94d814c87fa0692238218e3146213959d8fb8f8ce7b72d535"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0032_00322807",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0032/00322807",
+      "row_index": 4477,
+      "sha256": "fe92bda6f2f4870f2598bfb9f90d6d41f41d11e0d12885c758fc576018cb2f7e"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0033_00336446",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0033/00336446",
+      "row_index": 1609,
+      "sha256": "07cb1bb8fa01588054a44cc7525db505bc07ef48bd8cde6e449a8cf6b7d20b8c"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0035_00351484",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0035/00351484",
+      "row_index": 16,
+      "sha256": "34b4b8abc5e720a991b4aed1154a6efb9f4e397973abf31708512e31607e2ffe"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0036_00365529",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0036/00365529",
+      "row_index": 3370,
+      "sha256": "c5baf8cf88af0b493ab16bd90fcfc66fec8f872d28ef4b8424753a982f8fc955"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0036_00366872",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0036/00366872",
+      "row_index": 3356,
+      "sha256": "5b30c5300a9ddb2c526e0816f6a3e6d778f1da067049f9665b5e844efd4f8915"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0036_00366902",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0036/00366902",
+      "row_index": 3327,
+      "sha256": "3d1c4b4c7e8c6ddeb98ed0cd7c61bded01a10b983f24df81c7c47c40b47ab6bf"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0036_00369976",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0036/00369976",
+      "row_index": 3367,
+      "sha256": "9b9ee5a43de2dd39b6c5ac40e3246d7128e3d11abbf5f3e9335795bfd402f9f6"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0037_00379841",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0037/00379841",
+      "row_index": 3236,
+      "sha256": "8ae1c3d595a529f347d496650a3352873479d4d11fee07ff2ce3e4a7a9186055"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0041_00418756",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0041/00418756",
+      "row_index": 652,
+      "sha256": "3855bb43d4b14dbbef7e808407478be9679ff78f79e16edd499e15216ea0e08b"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0041_00419948",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0041/00419948",
+      "row_index": 674,
+      "sha256": "4bc86b45b71732d1a21ed3a98179fd938b68f5e5468f5d9beb834e17cfb448f9"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0045_00456288",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0045/00456288",
+      "row_index": 5564,
+      "sha256": "3c6c18f37bc78cf36e9135cb9b0c50864cde4b81fdc2b07746f3b3bdb96171d6"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0045_00456894",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0045/00456894",
+      "row_index": 5510,
+      "sha256": "8114718c7fa721602226a5dab9de22d2948922a0091d77e159f029f020217bb0"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0046_00461015",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0046/00461015",
+      "row_index": 2482,
+      "sha256": "30fcb8cbe09732c54429e3dbc7551004082f1c0488a33135a7cba2efdb368b51"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0046_00462960",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0046/00462960",
+      "row_index": 2511,
+      "sha256": "42b4229d9f8bfad7c05dd286a8d3a45a14ae8664dd265ef9d5552d65b39138b7"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0046_00466330",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0046/00466330",
+      "row_index": 2484,
+      "sha256": "c80f4de62a3e852fa16100cb32fa3378b6fa43589ca3777a6d8ade6eac8695d0"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0046_00467027",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0046/00467027",
+      "row_index": 2477,
+      "sha256": "a9b37427b5be965881237afc1ae204decabb423133095234d4726781ebbf2bfd"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0047_00471421",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0047/00471421",
+      "row_index": 7100,
+      "sha256": "7289ec56455d647b317e95290bb4b64ac7be01b6db6e4f2fd8f15c35bef7952f"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0047_00476498",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0047/00476498",
+      "row_index": 7109,
+      "sha256": "a656309928598ba26023da88b6a165c750f2f69a14873df56e4df07473e4ee23"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0048_00488860",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0048/00488860",
+      "row_index": 2184,
+      "sha256": "e1f7635766d3fbd88eee8e5565c2774799991a0703f9a6c3dfbc40802f4593aa"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0049_00496379",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0049/00496379",
+      "row_index": 3921,
+      "sha256": "39d4f425179d76dba014023844600b42800e0f1f64264c1a6ff3709625c5843c"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0050_00501744",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0050/00501744",
+      "row_index": 979,
+      "sha256": "c9fcd8874f94ff0a6f5aab6345133e96d5e097be72570a9917b845a86139d850"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0050_00508401",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0050/00508401",
+      "row_index": 939,
+      "sha256": "1bba3efab1e89e758350b1af3f57fff921e06b165f4405a29d0612c969578cdd"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0051_00518802",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0051/00518802",
+      "row_index": 5596,
+      "sha256": "a6b669ee2a4c6c615caf1b15090637f6cb4975d640b8e12167a9099844d934ad"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0051_00519312",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0051/00519312",
+      "row_index": 5628,
+      "sha256": "54e0eedd935a36b6248d0e257c917cef8fd99aec755e71fe43b6c6dc7d967f9d"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0051_00519796",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0051/00519796",
+      "row_index": 5675,
+      "sha256": "023ce21172d95e3dfc4974fac125eb646c21992f63799a37d56b6ec346c531b9"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0052_00521709",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0052/00521709",
+      "row_index": 5468,
+      "sha256": "94e28c14974600ae0f081bf4c10ef975bb5f65d8cebc487c90f286d84260a2b0"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0052_00527376",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0052/00527376",
+      "row_index": 5455,
+      "sha256": "a613881f91ede21841b15760d3b7b7862c6956c73e5c3fb93ec3f52cf2d8b669"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0053_00532570",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0053/00532570",
+      "row_index": 415,
+      "sha256": "bdeeac3ef1acae08cc95b22708c0d86481d87e5a27056cbb4a6b31216a88c487"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0054_00544492",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0054/00544492",
+      "row_index": 4565,
+      "sha256": "0b850eccc8f99cf65bca3cec6381d62af892b8c24bbe0d4a151fdcc251a6e565"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0055_00558967",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0055/00558967",
+      "row_index": 6320,
+      "sha256": "3bb7420a5d1252784b677f166dfef3a9082b728ea3afa2ed6e1471f0dc6dfcaf"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0056_00566160",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0056/00566160",
+      "row_index": 790,
+      "sha256": "7f6c2b3b15409745b51f048823e24321202e7281016709db149b0bbd0047f6d5"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0056_00568719",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0056/00568719",
+      "row_index": 847,
+      "sha256": "354a2fd3a93509a1189eb769281ac926e88e07aa46618b7cb1207fb513b5779e"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0056_00569591",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0056/00569591",
+      "row_index": 828,
+      "sha256": "70c3d40a6de724f15ef24bf5773bbf7fda5e79567e3286fe514c8378ab56576e"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0057_00574088",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0057/00574088",
+      "row_index": 6684,
+      "sha256": "e23dda6586627057a4d5ad3bfbe5008aed32f9c0ad334fc4825506b12e9afa38"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0057_00576879",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0057/00576879",
+      "row_index": 6692,
+      "sha256": "bf25344694df68d5144b7f2b8eef8a885fca14c54b12d70058e3ffeb2f8d6d97"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0057_00578995",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0057/00578995",
+      "row_index": 6685,
+      "sha256": "785f738988882026b91a851e8c741724ca67d13eab02970e44be4de3276698e8"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0058_00580554",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0058/00580554",
+      "row_index": 3424,
+      "sha256": "8eabc7b20ab5bc5405f0f95360fe0ab20587509f0b72272bcc13cad939751ec4"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0059_00599600",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0059/00599600",
+      "row_index": 2245,
+      "sha256": "0b93a876e17fd274f39b39994f84c1423073918527bbc1233a11e1d27cedad2c"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0060_00602299",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0060/00602299",
+      "row_index": 1917,
+      "sha256": "9a13359a070542ac11d889385e0d2fecac678cb95d74e03d53a8a89e17fcfeea"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0061_00619237",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0061/00619237",
+      "row_index": 1085,
+      "sha256": "8b7d394f8a54286b15cffd8cffb56e21b805d0ace3eb9c5fc062541853edbd48"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0062_00623902",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0062/00623902",
+      "row_index": 7483,
+      "sha256": "fd48dbf0a4b91cd9fb01a048eebfcf94359972864a6c088a75367078629ef258"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0063_00630782",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0063/00630782",
+      "row_index": 5041,
+      "sha256": "ac5f93f762538d08446e044c76e703046fa250aa5164f3039e525c4bc3ae9daa"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0064_00649373",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0064/00649373",
+      "row_index": 2592,
+      "sha256": "c2f92ca5db3491099cb72f901d48e3bb9107cc5f15c72b48f2c07a85c483d850"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0066_00661272",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0066/00661272",
+      "row_index": 392,
+      "sha256": "d71dfdffd42be65b306610ce47b3db168f2dfdb25302ed6ffef74a83f2ee0920"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0066_00663119",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0066/00663119",
+      "row_index": 398,
+      "sha256": "1c5e27aed055aafa45ba48a07989750eeb5beeff51027bb67d8362b12abcf369"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0070_00707614",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0070/00707614",
+      "row_index": 3118,
+      "sha256": "e7dc49baa89a498fa3957e3f0a27f6073b45bcb6c513f6c212fe03ec4b35e638"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0071_00716091",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0071/00716091",
+      "row_index": 6047,
+      "sha256": "7cc1483d20f16080fb699f890758b6d3b27c577ce350f55cf1067331e10d9963"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0072_00720699",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0072/00720699",
+      "row_index": 5358,
+      "sha256": "2406851ca36195eb06d95eb313020a969024a9ae846d1d087ef43759067ad1aa"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0072_00721576",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0072/00721576",
+      "row_index": 5341,
+      "sha256": "7c5393bbf9362103a8324c48eed05c3cff9ee1dd0f49ef99ff4881a02a3124fb"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0073_00734912",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0073/00734912",
+      "row_index": 580,
+      "sha256": "5460e0ac9dbb38d9d28706bd87c036cdcabbbb84ff183e4b5779b1c871add6d9"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0074_00746333",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0074/00746333",
+      "row_index": 6239,
+      "sha256": "98f7bad6e64be75d80c72941c88e14927b03eb204634a1733ced52aa95b7f0e1"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0074_00748963",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0074/00748963",
+      "row_index": 6215,
+      "sha256": "1ce316dbbfc4475ce39c9a08c5bab64c94594dc8390ca20d57515b0ed61a05ed"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0074_00749352",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0074/00749352",
+      "row_index": 6188,
+      "sha256": "1a9462083c69abb733ab48a667d0a4bbab41f6bee0bed4ee19ec50ff9eefdec8"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0075_00758986",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0075/00758986",
+      "row_index": 1807,
+      "sha256": "9ca2f1aab8779125be31797fbd968c7a02e5d2eace8e7de3df55db17471b9a49"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0076_00763292",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0076/00763292",
+      "row_index": 2888,
+      "sha256": "0196f1e49b7eb10330435a3a9d0d450b08eae71a2dfb4861871c4ee5fd389d04"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0076_00763620",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0076/00763620",
+      "row_index": 2889,
+      "sha256": "9a0ec48dbcbde33bb70ed24c7cf3185a29612325004201c679034c0d68198124"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0076_00763782",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0076/00763782",
+      "row_index": 2872,
+      "sha256": "09238916c3e198d1cfb6256553c3d6a8ada7d3131da8cc53e2558af42e5193bf"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0076_00764317",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0076/00764317",
+      "row_index": 2847,
+      "sha256": "3c633430a20234b1638482beedb550b20f3f3da466ebfdf4065903335926f916"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0077_00772082",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0077/00772082",
+      "row_index": 163,
+      "sha256": "f9d2c6db9b94f1bf7b9b88e6a9cb75be0e064c413e8c0b09119c580123f52353"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0078_00787725",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0078/00787725",
+      "row_index": 7310,
+      "sha256": "d7138bfcda99ba747433d9b297c25e47d6dc69e18ed0e9342d52f81325e94493"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0079_00790702",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0079/00790702",
+      "row_index": 4079,
+      "sha256": "0f9660a9941eb4198ddb1a54e8f40d1a834dbb5978c433647d1028da4bf4dc81"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0079_00795772",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0079/00795772",
+      "row_index": 4081,
+      "sha256": "684f9ed8568d0e06640ccc737c313ac1d29a6fd825dfb5919ff641f69cdef23e"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0079_00797376",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0079/00797376",
+      "row_index": 4089,
+      "sha256": "f4101d180f8d65f85e976dec13c82a39688e62f21a5b577b0b6356315dc5ce6a"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0081_00817877",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0081/00817877",
+      "row_index": 3727,
+      "sha256": "79e1718729e2d5147b6b07a744d8cef544e221e442f8e7c0c80c66ae4c575aa1"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0082_00820033",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0082/00820033",
+      "row_index": 5846,
+      "sha256": "5bb69eee809d2d939749dd6511f90245800a6119d060548ef1369f6d1239bcc5"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0082_00827066",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0082/00827066",
+      "row_index": 5848,
+      "sha256": "c279f75afc428502877333f6f3ec4e920c6b43c068957fa1927ec24ed777123f"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0082_00829027",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0082/00829027",
+      "row_index": 5790,
+      "sha256": "e3a5e4fe42226421c6c7202371c5cc96bab149a7f2782b36ae485600208de76d"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0083_00831052",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0083/00831052",
+      "row_index": 4957,
+      "sha256": "75093e9f089bb7651a2fb2d42ff60e0486c56a9ba10eb2040f16de42cf575b3d"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0083_00834621",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0083/00834621",
+      "row_index": 4932,
+      "sha256": "cc3383ce65f782ef95d4c44f6eaa4affcb6b1ddfe73475168b8ba40523ec0a63"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0083_00835497",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0083/00835497",
+      "row_index": 4948,
+      "sha256": "3dd501194bf84b730b5cd0f062db6fcd6ada6d980362dd56e328bdb7eb896928"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0084_00841007",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0084/00841007",
+      "row_index": 6420,
+      "sha256": "9a8c871d92966ac4ef7fa1b6a8ee542c95354c00c28cad6faddffa2f07954837"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0084_00842314",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0084/00842314",
+      "row_index": 6417,
+      "sha256": "d74f910e81961bcbb9a626a86918c1157206686b0ed72252cd898e4377b3665d"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0084_00848371",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0084/00848371",
+      "row_index": 6391,
+      "sha256": "347a3070b39b0c29d0f1db5c918ba71993ad4068855a7a9cd310c4214ab55a76"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0084_00849018",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0084/00849018",
+      "row_index": 6389,
+      "sha256": "1335b869cfc732bdbf3a37429fd42c784508d0421478b15a47b9cdd22e19eda0"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0086_00861865",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0086/00861865",
+      "row_index": 7597,
+      "sha256": "1f8df5231f1d2233750b43041a72c42b2eb8fe2f22389532296c5e3b4232b3d5"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0086_00866606",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0086/00866606",
+      "row_index": 7631,
+      "sha256": "ae369acd389921594add637f660427daf4c4634f9bf760b07ff64b6097d4a04b"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0087_00873313",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0087/00873313",
+      "row_index": 7661,
+      "sha256": "c9d15ca5b6e7beed9f896b65a813a6119d8c86c02d9b11b37f3264e8a5dcede5"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0089_00893136",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0089/00893136",
+      "row_index": 7854,
+      "sha256": "4624c4556796982825d0a16090c0d2195caed1320a74373056b5c415f7c90ec5"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0089_00896935",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0089/00896935",
+      "row_index": 7794,
+      "sha256": "ac325a7d1d7e878cb5ba3079e80ab90dc9c3e54eff2e62127b335607d0590ac0"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0091_00911570",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0091/00911570",
+      "row_index": 7144,
+      "sha256": "909b6af4ac7e38d0877af8ce82bd6a88543f9a0075980687edaf83471f5dff9a"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0092_00923121",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0092/00923121",
+      "row_index": 1063,
+      "sha256": "512f11a9e0e50d598b82c4e6d0370a7dd2eca8b9bb0372f8a2256098bde82009"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0093_00933822",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0093/00933822",
+      "row_index": 4240,
+      "sha256": "84493115b0f9a6a27b8d4e5fb35d360ef89947744504623a34fd29f7397eb3d0"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0095_00953922",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0095/00953922",
+      "row_index": 6136,
+      "sha256": "ad68a5727dd4be6d4300e00536cf584d1d59cc79973c6d2168c9243587c8a812"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0096_00963386",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0096/00963386",
+      "row_index": 6724,
+      "sha256": "02504892216456721a3c6efea3ccb7aeb6b0153a9128bc6f0d32c93e5bdbf214"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0097_00979693",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0097/00979693",
+      "row_index": 5926,
+      "sha256": "9771d412dce7ed12d5afa175ce6205c38e20becd696840846e0fe33a06b6fb97"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0098_00981356",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0098/00981356",
+      "row_index": 274,
+      "sha256": "a1d67da122b3fdf5fe7c2d1f5b2df27d2129aa84cc89f1505a3dfdf50e8adf88"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0098_00983914",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0098/00983914",
+      "row_index": 298,
+      "sha256": "070e13fc06713c501ce87e6ac75b9446defe4f4e660a78a43506f2b8cf088bb8"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0098_00986584",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0098/00986584",
+      "row_index": 273,
+      "sha256": "f48a37231c96c7692f2d9eebb18e64995676b2518547b08d6031f02c7331b514"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0099_00996325",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0099/00996325",
+      "row_index": 4184,
+      "sha256": "67c65db56929d144154eac624362661110ff579e7d43d8b01094e7f5a8cce43c"
+    },
+    {
+      "dataset": "deepcad",
+      "item_id": "dc_0099_00998469",
+      "license": "academic-onshape-terms",
+      "fetch_mode": "hf_jsonl_uid",
+      "source_ref": "TruongSinhAI/deepcad_prompt_json",
+      "archive_member": "0099/00998469",
+      "row_index": 4137,
+      "sha256": "3b50dabbb0216552cb7b8dcb116acef60352c78a89c6e8955834aa4bcf94dcad"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_001_square_bar_40_en1005",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10059 Square steel bars/Square Bar 40 EN10059 S235JR.FCStd",
+      "sha256": "7408a5bc0a364860b81cf4595a14a4153ae557a146f8690c8f6c910d7318eb0c"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_002_flat_bar_60x6_en1005",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 60x6 EN10058 S235JR.FCStd",
+      "sha256": "3251a73f2407f2190ac03724770988a20f5c48b8ad3d0c3168fa56580a0fcb56"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_003_upe-profile_200_din1",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/DIN1026-2 UPE-Profiles/UPE-Profile 200 DIN1026-2 S235JR.FCStd",
+      "sha256": "2673812adfaa9e7e52ddc7b74047f7ac3b77fda5df1a9aafb472837972b5a044"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_004_he-m-profile_340_din",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/DIN1025-4 HE-M-Profiles/HE-M-Profile 340 DIN1025-4 S235JR.FCStd",
+      "sha256": "dff325af7212fee7c199e7d608467509bf65275c6c0d6be7b4cd4a75d2c1cc49"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_005_angle_bar_70x50x6_en",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10056 Unequal Angle Bars/Angle Bar 70x50x6 EN10056 S235JR.FCStd",
+      "sha256": "d717a368c584da7942bf11d0e740aa711bc5c57c243787b141f5014e538928bd"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_006_flat_bar_50x8_en1005",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 50x8 EN10058 S235JR.FCStd",
+      "sha256": "49abf3921edc5a61fbf7039523bbf245a6452a786c0022a24399404168a082fb"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_007_sprocket_ansi_simple",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex ½x⅛/Sprocket ANSI simplex ½x⅛ z16.FCStd",
+      "sha256": "d1eef46b71173bbbe643069b16f7548607a598ac9043e6590dc6313607689360"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_008_angle_bar_160x100x14",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10056 Unequal Angle Bars/Angle Bar 160x100x14 EN10056 S235JR.FCStd",
+      "sha256": "7d50b88fab3880be5acdf1a95032f616bae971aa1d568f0d2556c7d3a37ecfc9"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_009_flat_bar_80x10_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 80x10 EN10058 S235JR.FCStd",
+      "sha256": "44bbc9a01ed25de1a9c6d89a2c04d10192dab63c2e75ae6f64fa0465bbc4e75d"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_010_rectangular_hollow_s",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10219 Rectangular Hollow Sections/Rectangular hollow section 50x30x3.2 EN10219 S235JRH.FCStd",
+      "sha256": "7d8d7111ae94d81831b7e154b113e77f778fc4d9e22876c2611a62a596774875"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_011_round_bar_6_en10060_",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10060 Round steel bars/Round Bar 6 EN10060 S235JR.FCStd",
+      "sha256": "e3b285672ea5bdcedc90a536f20329d2d4c766d42332ce4b3cb1f88e0a08b757"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_012_screw_m5x22_iso4762_",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M5x22 ISO4762 8,8 A2K.FCStd",
+      "sha256": "94c673096640b048277e3d8420c21bab37ed6458e75dc1ad58d64ec68a1130aa"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_013_ipe-profile_120_din1",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/DIN1025-5 IPE-Profiles/IPE-Profile 120 DIN1025-5 S235JR.FCStd",
+      "sha256": "a4e199d8292473ff3642d1121de4fb9dd394bbab81697ee4e6e99eda0a5cd1ce"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_014_screw_m2x8_iso4762_8",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M2x8 ISO4762 8,8 A2K.FCStd",
+      "sha256": "55707284f60a6b4cc2f5e31539785d76ab450531995b31eda03054c28c48016b"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_015_led_holder",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Enclosures/PL5/LED_holder.FCStd",
+      "sha256": "f6fba22935da24aebb225a45b995a12f997541353aa986bf49d6493caa2346e7"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_016_screw_m5x65_iso4762_",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M5x65 ISO4762 8,8 A2K.FCStd",
+      "sha256": "fe0ddafa75765e2ca994afe97b3d5edad3546ffe4273cfc37fdf48b3d88d00df"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_017_sprocket_ansi_simple",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex ½x⅛/Sprocket ANSI simplex ½x⅛ z19.FCStd",
+      "sha256": "160c36f9150e38cd0333cba67e016631f1beaf81c0b3f0de04aa5eb7912230e0"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_018_sprocket_ansi_simple",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex ⅝x⅜/Sprocket ANSI simplex ⅝x⅜ z24.FCStd",
+      "sha256": "d204236244a824af8583fadc24f56ef11986e0526ad117b791ccd0ab5cfdb592"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_019_screw_m5x35_iso4762_",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M5x35 ISO4762 8,8 A2K.FCStd",
+      "sha256": "d722ad92cf6c5629ce554c40f515d763f2aba8af62e1dd756c0f592cef378459"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_020_rectangular_hollow_s",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10219 Rectangular Hollow Sections/Rectangular hollow section 120x60x6.3 EN10219 S235JRH.FCStd",
+      "sha256": "3853cceb239710033209f68e7646e7097e98e7a224baadcb31079295aa1f5c4f"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_021_sprocket_ansi_simple",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 2x1¼/Sprocket ANSI simplex 2x1¼ z20.FCStd",
+      "sha256": "eae9a7d6ad13a0bce6df402285f8c552dbb64feed67cbdda03eb0ce5b4af01ea"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_022_u_number_5closemean",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Unified/Close/U_Number_5/U_Number_5CloseMean.FCStd",
+      "sha256": "ad0c12f059365bfe4fd009469caa26ff2905388a51143e8af69c0856143b0faf"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_023_screw_m6x50_iso4762_",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M6x50 ISO4762 8,8 A2K.FCStd",
+      "sha256": "5c7338b99a3a3a9b845f596b35a0eeca20404349d0a8662d0492df0b176a311c"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_024_flat_bar_140x12_en10",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 140x12 EN10058 S235JR.FCStd",
+      "sha256": "45f534c3d26b17d0f21ee5b94efda474cf3eefd0467655dfed38e66816f1ff4c"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_025_he-m-profile_320x305",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/DIN1025-4 HE-M-Profiles/HE-M-Profile 320x305 DIN1025-4 S235JR.FCStd",
+      "sha256": "567e13eab809f87dc723f40e1ef44279d5d2131b8082eaea24783fe93996bcaa"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_026_screw_m12x16_iso4762",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M12x16 ISO4762 8,8 A2K.FCStd",
+      "sha256": "e08f78cf9212eef0c33a1537e7f46b01d81b052c557594a3a7cf445e7440b7dc"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_027_screw_m8x90_iso4762_",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M8x90 ISO4762 8,8 A2K.FCStd",
+      "sha256": "645566594db90fb56707b2938d0cca40b6251c3d8921489bf8bd86d414f2b0bb"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_028_sprocket_iso606_simp",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 5x2,5/Sprocket ISO606 simplex 5x2,5 z19.FCStd",
+      "sha256": "691a1cea50f3d2c72635b1bc4cd4fdbb993e131dbdfca6bd75f08c884e3f7ece"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_029_profile-20x40-b-type",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/Generic/Profile-20x40-B-Type_Slot6.fcstd",
+      "sha256": "ef698a77949133d9570d348989928df45c6a4cfe43a441789639296d1362edd8"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_030_iso7092din433_m1flat",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Washers/Metric/ISO7092DIN433_M1FlatWasher.fcstd",
+      "sha256": "2ef39612a083958f6fff690bdf051fa5a96c49186a9780aa75b3db99dac814e6"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_031_flat_bar_30x3_en1005",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 30x3 EN10058 S235JR.FCStd",
+      "sha256": "57ec604c14eac1785c5e8145633928dafdc768da131d5e09b8c4c834150af4b0"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_032_rectangular_hollow_s",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10219 Rectangular Hollow Sections/Rectangular hollow section 450x250x8 EN10219 S235JRH.FCStd",
+      "sha256": "f5f3f5afbb6cca35d6ca6f04842211c71c52de41f45ab7285333b8dd44ca9654"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_033_screw_m5x14_iso4762_",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M5x14 ISO4762 8,8 A2K.FCStd",
+      "sha256": "cc56703baca7bed84145f69b80b2b5e5d17911e1234f3926a71edcf2fb5aa178"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_034_round_bar_140_en1006",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10060 Round steel bars/Round Bar 140 EN10060 S235JR.FCStd",
+      "sha256": "1f89ff12d77d61ddc02150de9ea5b88677be0ad386de8348224f3142efec1a50"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_035_angle_bar_l180x180x1",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L180x180x16 EN10056 S235JR.FCStd",
+      "sha256": "f31e50dbf1966f8d68d36aff0289899de7db44fee4eaed28609bf24997621d76"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_036_sprocket_ansi_simple",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex ⅝x⅜/Sprocket ANSI simplex ⅝x⅜ z22.FCStd",
+      "sha256": "6d157452221920a0d17f73ca4cb02b55d804541dd0dcbcac03a27a5137de6543"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_037_flat_bar_80x40_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 80x40 EN10058 S235JR.FCStd",
+      "sha256": "fabd6ab200745139c4cc742b3722f8ec845a9195f53b8c93c5b3c7376843ed16"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_038_sprocket_iso606_simp",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex ¼x⅛/Sprocket ISO606 simplex ¼x⅛ z21.FCStd",
+      "sha256": "94d853b251b55434f0d03ce11a6ddf091db7bdb1a839565c07758d434e2f179b"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_039_flat_bar_80x30_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 80x30 EN10058 S235JR.FCStd",
+      "sha256": "653123831913d826454d755f2c878f983a4dc5a1a32a17a907b6cf33ff72af8d"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_040_sprocket_ansi_simple",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 2x1¼/Sprocket ANSI simplex 2x1¼ z38.FCStd",
+      "sha256": "415d93818983f36bd459b3cf157bbd5cbe90131df584c5faa194148f0e6b6207"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_041_flat_bar_70x40_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 70x40 EN10058 S235JR.FCStd",
+      "sha256": "debd9813cbd6f82235950887b996ee239522373940d6e03b522b07ff55369290"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_042_angle_bar_110x70x12_",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10056 Unequal Angle Bars/Angle Bar 110x70x12 EN10056 S235JR.FCStd",
+      "sha256": "ab1c8153b0ef7e758a34dbe33566b11359a943a0261cf3f76ca2fab3254a1509"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_043_t-slot_20x20_90_join",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/Generic/T-slot_20x20_90_joint.FCStd",
+      "sha256": "c9af260bb536ee835a665df72e1a36714d20c1028fb3add415d27d33b5f7ab72"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_044_angle_bar_l160x160x1",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L160x160x17 EN10056 S235JR.FCStd",
+      "sha256": "35236ed5a44d7e332f769db079cd24d350693bcb5e4606ce058db9d0ebbeec0e"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_045_he-a-profile_450_din",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/DIN1025-3 HE-A-Profiles/HE-A-Profile 450 DIN1025-3 S235JR.FCStd",
+      "sha256": "d6aee7c9926910861aa537cd054ae16dd756543d208c7e1b7b327c5d42af74a1"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_046_square_hollow_sectio",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 80x80x6.3 EN10219 S235JRH.FCStd",
+      "sha256": "85a3a9b453cfa329ea064fe4422f1f0aaf75d31e0a33e55eccce296dead752f3"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_047_screw_m5x150_iso4762",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M5x150 ISO4762 8,8 A2K.FCStd",
+      "sha256": "9d0f1ea47631ba125f176dddf4451f0105aaf89e55d6214aeaee0cb386cf2a0c"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_048_u_number_1closemean",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Unified/Close/U_Number_1/U_Number_1CloseMean.FCStd",
+      "sha256": "454d5ea568912f8669f59ed4be644961edaec09b366953c5196482c9ea8bb72b"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_049_angle_bar_l75x75x7_e",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L75x75x7 EN10056 S235JR.FCStd",
+      "sha256": "c95faacfdc50abb1817f5c30714e4545f1c5f2cf48d7c51d4f4b86d394775fa5"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_050_m64normalmax",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Normal/M64/M64NormalMax.FCStd",
+      "sha256": "0fcdca8102e6b8b2658d6ce1fe0baad0b506961240d33809d3017960a0e3afb4"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_051_iso4762_hex_socket_h",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762_Hex_Socket_Head_Cap_Screw_M3x25.fcstd",
+      "sha256": "7957784688bfb0cdf5a4e1ee4ef299a55bf3b412c552437f3dfd8206867b9984"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_052_flat_bar_55x10_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 55x10 EN10058 S235JR.FCStd",
+      "sha256": "4222a9f614b676dcb47e5fc313391d608af6ac9fdb57f8122d485a658a4dabf2"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_053_square_hollow_sectio",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 140x140x6.3 EN10219 S235JRH.FCStd",
+      "sha256": "f0ecbbd96639817911a76846e4b4d6dd648ba5063bb303be45fdc24b16675fcb"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_054_u_1s4normalmax",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Unified/Normal/U_1s4/U_1s4NormalMax.FCStd",
+      "sha256": "681bff84e633df60fe1c8ab9d5aca20aed71779e611976bf3c22c46c12f1408f"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_055_angle_bar_l180x180x1",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L180x180x12 EN10056 S235JR.FCStd",
+      "sha256": "652b90eeaa66fd508c94ca6d42a51c1811f07b7938f0621c4070fb85d8edf96b"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_056_led_holder_plug",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Enclosures/PL5/LED_holder_plug.FCStd",
+      "sha256": "ebefabd89718e8cbf9c87dc3cf2add471ae1f1bef0b3d216288b9de872229a97"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_057_round_bar_135_en1006",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10060 Round steel bars/Round Bar 135 EN10060 S235JR.FCStd",
+      "sha256": "098acd2e03841b2d5bb1d44cf5bc10955d4180dbeef5f2ad090379e46baa5172"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_058_sprocket_iso606_simp",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 8x3,0/Sprocket ISO606 simplex 8x3,0 z16.FCStd",
+      "sha256": "1d418f4a61592ed41f05ac60f1e0a2e93654318caccf446a913334f4f594e248"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_059_square_hollow_sectio",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 160x160x6 EN10219 S235JRH.FCStd",
+      "sha256": "bab68bb43aa112e11938eb93ee14e4b9db33d3eaf23ed91aa0df374beae028cd"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_060_sprocket_ansi_simple",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex ⅜x⁷⁄₃₂/Sprocket ANSI simplex ⅜x⁷⁄₃₂ z22.FCStd",
+      "sha256": "6716e976c29fce223df2b8120f5b7bf4ecb2a730d92ec11a1ce05f98af9678c6"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_061_screw_m20x70_iso4762",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M20x70 ISO4762 8,8 A2K.FCStd",
+      "sha256": "ebca6599006ebe62ab27a864bf059c1defb9c281fc56d2cd3273edc2ed088ca9"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_062_flat_bar_120x6_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 120x6 EN10058 S235JR.FCStd",
+      "sha256": "938ceacedde0542825e23823be79179e4ef7b981f906e900915dd5762333bace"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_063_square_hollow_sectio",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 400x400x12.5 EN10219 S235JRH.FCStd",
+      "sha256": "664852a0149d16fe6d6f3d5c5e3619fb003cb973c4f58ec8ce84bc2d4649665d"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_064_square_bar_200_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10059 Square steel bars/Square Bar 200 EN10059 S235JR.FCStd",
+      "sha256": "945c7da01a5373f6b4cb60b65d64789682bd050bfa4a25d77319f2ef8d4fb681"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_065_square_bar_130_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10059 Square steel bars/Square Bar 130 EN10059 S235JR.FCStd",
+      "sha256": "23d5d63a235a77088cacb282179df673e780e0d630b800da29af2d8bcb168325"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_066_sprocket_ansi_simple",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex ⅜x⁷⁄₃₂/Sprocket ANSI simplex ⅜x⁷⁄₃₂ z15.FCStd",
+      "sha256": "502e08add8b518233fc98d6f3d14a8ccfa599083312118f0c871fa558c215514"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_067_screw_m14x35_iso4762",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M14x35 ISO4762 8,8 A2K.FCStd",
+      "sha256": "1edf1c342fda038317371ecc9662b537e4a881ba2c8561a44c0bb49f14f71a82"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_068_flat_bar_90x30_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 90x30 EN10058 S235JR.FCStd",
+      "sha256": "2ff6e497f6c33e5d73218ee77416d4157e72339584976a8ca1cc4891f59e5ad2"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_069_gantry_plate_20mm_v_",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Mountings/Gantry_plate/Gantry_plate_20mm_v_slot.FCStd",
+      "sha256": "5cb97295156ed263cc70852d53a97caf36618da43d0c2d329cb3cc4cea73cfc2"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_070_m3loosemean",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Loose/M3/M3LooseMean.FCStd",
+      "sha256": "661893a3695665eff0e5f5965709e93f3df1e11bb60b3c9f29c105e33139bf4d"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_071_screw_m14x65_iso4762",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M14x65 ISO4762 8,8 A2K.FCStd",
+      "sha256": "fe671dcec796653d09b3099dd536cef0cb1c9957a1c2b806ad8c5603fac667ca"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_072_square_hollow_sectio",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 60x60x2.5 EN10219 S235JRH.FCStd",
+      "sha256": "9dbd9e5025d029d534eed61d65a07a539bf35ecb5caa41ff6b89d0ef0fa3ca41"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_073_sprocket_iso606_simp",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex ¼x⅛/Sprocket ISO606 simplex ¼x⅛ z31.FCStd",
+      "sha256": "efae67b12eec2d2375fd0c59834f542bd5ff2663138f89da7eeb18644a1a02a9"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_074_m6closemin",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Close/M6/M6CloseMin.FCStd",
+      "sha256": "b29962a3735e18a9dbbb43aae7366002a57bdefbe911c3f2a6b69959a4b36665"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_075_he-a-profile_220_din",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/DIN1025-3 HE-A-Profiles/HE-A-Profile 220 DIN1025-3 S235JR.FCStd",
+      "sha256": "e2a977aea240e830ed698dc7dd8fe311ef153966626e0661f06f165a29249bc4"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_076_m4loosemean",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Loose/M4/M4LooseMean.FCStd",
+      "sha256": "30f5ed215b9c2b8978a9d17ff3ff583a16308acd9e7f1ec2df5c4ecf71e9640d"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_077_m12normalmean",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Normal/M12/M12NormalMean.FCStd",
+      "sha256": "b99e78f511f482362e7d7e1e38cb1ba64481986e2758e3bf754516c62e40433e"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_078_flat_bar_30x25_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 30x25 EN10058 S235JR.FCStd",
+      "sha256": "44046712639c775d88cdc5b8aa50b0c183571aac3cf78a523d6e427e0f52c8b3"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_079_square_hollow_sectio",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 70x70x6.3 EN10219 S235JRH.FCStd",
+      "sha256": "b3b6b3a412027679d513d7fc2a7506effad85e60b63edb3e1ad5e19589120348"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_080_u_number_5normalmax",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Unified/Normal/U_Number_5/U_Number_5NormalMax.FCStd",
+      "sha256": "53d9f5fd79bbefe2d59a0a3c1216d52fc7b0091a1bb1012e0cda2078788ed2fa"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_081_square_bar_140_en100",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10059 Square steel bars/Square Bar 140 EN10059 S235JR.FCStd",
+      "sha256": "7cf7d795e31ea1aab673b576feb0447c788376c64dcc7524eca672cd69cec239"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_082_sprocket_iso606_simp",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex ¼x⅛/Sprocket ISO606 simplex ¼x⅛ z09.FCStd",
+      "sha256": "0cd622cdc918b7b92bc44817d43278bd84e8364c8fc5f23bfabbf391712d8701"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_083_rectangular_hollow_s",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10219 Rectangular Hollow Sections/Rectangular hollow section 500x300x20 EN10219 S235JRH.FCStd",
+      "sha256": "26cb083024b4a67e61997960400a4a4d0bc35f675ef68d63a6303a467e5305fa"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_084_screw_m8x140_iso4762",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M8x140 ISO4762 8,8 A2K.FCStd",
+      "sha256": "5184b614cdf0489fccd47a3d9398313f3d71a749271b000cba5730b44707c86d"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_085_flat_bar_120x25_en10",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 120x25 EN10058 S235JR.FCStd",
+      "sha256": "cb1b6ab73861f1fd383833a3b8067c608b786f855aa60c3ba59e45af838ee72c"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_086_screw_m16x300_iso476",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M16x300 ISO4762 8,8 A2K.FCStd",
+      "sha256": "5682de982619a90fb569611f273dfc32aa854d7a20e10588c4d56a397c81b64f"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_087_angle_bar_70x50x9_en",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/EN10056 Unequal Angle Bars/Angle Bar 70x50x9 EN10056 S235JR.FCStd",
+      "sha256": "cf622a4bcec880aab97cf1aecc1c9d4bb36176e82c9a19f7f47862ccaffeb672"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_088_profile_bosh_30x30mm",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Profiles EN/BOSCH/Profile Bosh 30x30mm.FCStd",
+      "sha256": "655af80b84baee0db98258eb83246ffa5d59ce45c15b072b206ccd2930a9f483"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_089_iso4762_hex_socket_h",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762_Hex_Socket_Head_Cap_Screw_M6x12.fcstd",
+      "sha256": "668e797f98f0b98f7afb08914621427f9713fc20cacbf97382476f0e69c9aef0"
+    },
+    {
+      "dataset": "freecad_library",
+      "item_id": "fc_090_m12closemean",
+      "license": "LGPL-2.1-or-CC-BY-3.0",
+      "fetch_mode": "github_raw_pinned",
+      "pinned_commit": "398e28462638aa1ce4d234d187b169a271d557bf",
+      "source_ref": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Close/M12/M12CloseMean.FCStd",
+      "sha256": "e2afdacb05a3222b5eab6e63b9c9bcaf500600467dfc156bf43b63f50b8226df"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_106813_7376b13c_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 107,
+      "archive_member": "106813_7376b13c_0000.json",
+      "sha256": "a1d89e7ee318f1a527232f6a0a8ca5e7ce3fa5cffef035593e25e2c752ee8c7a"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_106815_f6580357_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 108,
+      "archive_member": "106815_f6580357_0000.json",
+      "sha256": "2f32a8cfcd01ffa149968cb827066af6769b69e8c875cfac73a9e53f215b9b16"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_106817_bb28b7aa_0004",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 111,
+      "archive_member": "106817_bb28b7aa_0004.json",
+      "sha256": "3d65829f2506d5371cc23ba3085961ef440134fc9e00d8564c419d893f640d93"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_107055_0500fdd1_0009",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 112,
+      "archive_member": "107055_0500fdd1_0009.json",
+      "sha256": "82eebb84680b9af721a933a2bc97dde6469f45e10a6a4d5717e1bdb9b98f03d9"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_107055_0500fdd1_0014",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 114,
+      "archive_member": "107055_0500fdd1_0014.json",
+      "sha256": "7fb00fa47c556fcec0986a9f168716c881449bbdaed5065b5729167b5f470f8e"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_120800_6ee246cf_0001",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 500,
+      "archive_member": "120800_6ee246cf_0001.json",
+      "sha256": "09de5b540d795ac0bbb91e6fe758f2e74e9723b408ba9204c64d35c5c6693c17"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_120872_5a39c4ca_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 504,
+      "archive_member": "120872_5a39c4ca_0000.json",
+      "sha256": "5c9d1aed17b4124055c15caf3f3349f7d0604fcc42ea857bcbdee686fdf05b9c"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_120963_e17cdfa1_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 506,
+      "archive_member": "120963_e17cdfa1_0000.json",
+      "sha256": "be3a065ee24972688f2cb000cab56cc59b8f3a1986b9b7adb7a8ac390b11f52e"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_121027_9ae27724_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 508,
+      "archive_member": "121027_9ae27724_0000.json",
+      "sha256": "a85f8daa366989e6473c2c418edf4d96215e83189a86db71948080679d84b2ce"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_121174_1345e289_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 510,
+      "archive_member": "121174_1345e289_0000.json",
+      "sha256": "ab95e71e50c4fab3ad956fbf151cee1dd73b30a9f661304b92dadcf6e66ec7d7"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_121184_3075d4dc_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 511,
+      "archive_member": "121184_3075d4dc_0000.json",
+      "sha256": "fcce092b3b46b7ef2e3ee4619d2856453ebbce16143342b4f345f5863015c1a4"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_121187_d1994db6_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 512,
+      "archive_member": "121187_d1994db6_0000.json",
+      "sha256": "0052a8f1ebb6d1938e259febaa1074488069701a13b30e46e6fd4549e961d0ce"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_121264_68fcc38a_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 514,
+      "archive_member": "121264_68fcc38a_0000.json",
+      "sha256": "9b575a83304b3dc1bc8a82634c59620de9a951e9a5a228bb7b390f1ffd85337f"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_121267_6afe53d3_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 515,
+      "archive_member": "121267_6afe53d3_0000.json",
+      "sha256": "24b74b231c5626cb7056335a599c620394142fe53f1b1b84030a6c1213987489"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_121371_3af239ff_0002",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 516,
+      "archive_member": "121371_3af239ff_0002.json",
+      "sha256": "3781f438baa366026ac95817fbed3823266aabcc4108b9149e83f6dc811f5326"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_121467_899f0850_0002",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 517,
+      "archive_member": "121467_899f0850_0002.json",
+      "sha256": "9461c0687280090a0c45d7d8fbcd4893bda0b02f08a390b02cd3abb0dc301892"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_121467_899f0850_0003",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 518,
+      "archive_member": "121467_899f0850_0003.json",
+      "sha256": "fca7997ff1bee9be00d069cbe15b6acd61789d044d938fc8724cf779c6a3f0f2"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_121469_bb776055_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 519,
+      "archive_member": "121469_bb776055_0000.json",
+      "sha256": "8c03dd00244387f672cfa02388ffb90ae2eec9c372223bf7c42c5ac2363dc118"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133402_47273d61_0028",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1000,
+      "archive_member": "133402_47273d61_0028.json",
+      "sha256": "1cb0389b812609b259faaa89b8a9fbcfb23171e2c1d6781f52a028b83da9a71d"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133402_47273d61_0029",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1001,
+      "archive_member": "133402_47273d61_0029.json",
+      "sha256": "3a0a13e0d7bdd98338fe14c0cc061a456811b7f886625ce1ee962b1e928e9904"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133402_47273d61_0031",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1003,
+      "archive_member": "133402_47273d61_0031.json",
+      "sha256": "362a67decccd10fa9f347b262275143bfb55060a687c848a47d6adba2d81b87d"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133402_47273d61_0032",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1004,
+      "archive_member": "133402_47273d61_0032.json",
+      "sha256": "c41386b565efe2a64c151e58cff1272b3c0fe540bab1ce05eb3616e566b69287"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133402_47273d61_0037",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1008,
+      "archive_member": "133402_47273d61_0037.json",
+      "sha256": "9e8b8a16f0b3d296e3b65f10eb3ebea4f0b50bd6d68b4468d99b71a44a7b43c5"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133402_47273d61_0038",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1009,
+      "archive_member": "133402_47273d61_0038.json",
+      "sha256": "cc709873be0b3556a8e8669907ddc66f3ba12b01e2501919df539913c1528ee0"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133424_315bcaeb_0001",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1010,
+      "archive_member": "133424_315bcaeb_0001.json",
+      "sha256": "6e58c4deeca453f6d3b7c97e575a008047b9478c331626640de7f05826ecaa19"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133439_0ddc18c5_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1011,
+      "archive_member": "133439_0ddc18c5_0000.json",
+      "sha256": "fe773f8f3c694cd1e61bae929bd8b8f19b118b3bd17f0f15eda94cf46a97c6ce"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133466_609f225b_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1012,
+      "archive_member": "133466_609f225b_0000.json",
+      "sha256": "049a8b56727b30cea557612784b150ee70d057ee7c4ccecb5ec37df5e818c09a"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133564_b5340c41_0002",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1014,
+      "archive_member": "133564_b5340c41_0002.json",
+      "sha256": "1f8ef87fc57115866de3f5dcef1484d7e156c20b53ef7a649da0f8427883044e"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133596_89dea5d1_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1018,
+      "archive_member": "133596_89dea5d1_0000.json",
+      "sha256": "a876628519287a5e51ae504b3cae6119df7f6238c1f1d97990e3db3e760af1f7"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_133604_d1452929_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 1019,
+      "archive_member": "133604_d1452929_0000.json",
+      "sha256": "a489b4ae838cd2392243873e51f6a233f1c93fb6f7bb29edd7c2702baac7d73c"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_42329_df7f540f_0074",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 5600,
+      "archive_member": "42329_df7f540f_0074.json",
+      "sha256": "abcc3ce61333b451b8e0641924a8adedd718900655e3b84b43f95f0352eb081d"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_42333_53c85dac_0007",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 5603,
+      "archive_member": "42333_53c85dac_0007.json",
+      "sha256": "295ddcebb080cf47aad16c84521739597fc1186a1dffcb352a7c8283c5ca1ff6"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_42333_53c85dac_0043",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 5609,
+      "archive_member": "42333_53c85dac_0043.json",
+      "sha256": "62779b512987a8bf5acb033cc38b9c1bd53b79fc580943f40bd00911e4400e22"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_42333_53c85dac_0044",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 5610,
+      "archive_member": "42333_53c85dac_0044.json",
+      "sha256": "b5140469fcb9ecc6f97edb81d4d418652841e57473dd0f9dc1965b63b76c1631"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_42429_5c0a47d5_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 5611,
+      "archive_member": "42429_5c0a47d5_0000.json",
+      "sha256": "03fc86d6079d87ab816724cb6c972b299cd883db2dd29c304293628153269d4c"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_42429_78ffab1b_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 5612,
+      "archive_member": "42429_78ffab1b_0000.json",
+      "sha256": "8c76f364d9b82ea7b608f951f9d2a4a6d2d9500647ac3a83ba209798ca33c704"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_42429_967ff817_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 5613,
+      "archive_member": "42429_967ff817_0000.json",
+      "sha256": "db72fa81774ba5d6f87f89fe43e3fdebe50f544c3e02ac4a4e0d3458f064a667"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_42429_deca15fc_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 5616,
+      "archive_member": "42429_deca15fc_0000.json",
+      "sha256": "4c08d417d5870902a97166440f77e7de4e6097f979086086171172ce488c5103"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_42429_df14cc7f_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 5617,
+      "archive_member": "42429_df14cc7f_0000.json",
+      "sha256": "6f138f9347da80ce1506aabb0d637303ab684bec24fb5f3d214996e4c5007259"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_51916_fa226b15_0007",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6500,
+      "archive_member": "51916_fa226b15_0007.json",
+      "sha256": "8883c1c1f131e5894a8201c0787fd74d7fbe3f27f91426c9cfcb8472ef2e59cd"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_51916_fa226b15_0010",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6502,
+      "archive_member": "51916_fa226b15_0010.json",
+      "sha256": "715edcab83a41c558a7a2d725586b27b4f654517cf9bf38066513b9f14ee05da"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_51916_fa226b15_0012",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6504,
+      "archive_member": "51916_fa226b15_0012.json",
+      "sha256": "9bac278789c68340b805d1086b6e3d96b4756b4554f8b636ecc29121beec1295"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_51932_c1f74efe_0001",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6507,
+      "archive_member": "51932_c1f74efe_0001.json",
+      "sha256": "4c5cc1fc0cdf88d68ccec5b6f98f4eb6264f864f64ad39078d35877c32571ec2"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_51940_aa0fca73_0003",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6509,
+      "archive_member": "51940_aa0fca73_0003.json",
+      "sha256": "f2ef0b442cfc306922d8767afcce2c737a5828ce54d90e8354338ec6df276f88"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_51940_aa0fca73_0005",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6510,
+      "archive_member": "51940_aa0fca73_0005.json",
+      "sha256": "d435b0c6f1ecf5c1bd3d792449e5f7d4c289f2db3cbe16228fb8a9e010ba6111"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_51940_aa0fca73_0009",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6512,
+      "archive_member": "51940_aa0fca73_0009.json",
+      "sha256": "cdb6de1cdf5f0c46efec031e2a459da79950c830f877459b9886f714670d06ae"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_51940_aa0fca73_0011",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6514,
+      "archive_member": "51940_aa0fca73_0011.json",
+      "sha256": "50cdf6f52585ceeff7e75f510c80caa23e200eadf96f364709181077e7979518"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_51940_aa0fca73_0015",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6516,
+      "archive_member": "51940_aa0fca73_0015.json",
+      "sha256": "e5004ec46e474a5c8dae0f0905fec42de95abc910cb3a90c9df3553a0a1744b4"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_51940_aa0fca73_0016",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6517,
+      "archive_member": "51940_aa0fca73_0016.json",
+      "sha256": "68d8cabd20973b11471e45c263adf6897297cd09345e71e5cc22fbb527ee4196"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55197_77c1ca4a_0003",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6901,
+      "archive_member": "55197_77c1ca4a_0003.json",
+      "sha256": "141ec02bc4fabb726748599271ef7623f6b5075708af215d79a7679055dd6508"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55203_2df85156_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6903,
+      "archive_member": "55203_2df85156_0000.json",
+      "sha256": "53129fc2744119e9abed46917d559785fba62a269ea323d2abd662fe1dc4cdb9"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55207_9a9a54a1_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6904,
+      "archive_member": "55207_9a9a54a1_0000.json",
+      "sha256": "78e17f8aab2ec1d07e5a2128d2d2aa97ac31241a7fc09858a3c882226647ffb6"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55210_474c3ef7_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6905,
+      "archive_member": "55210_474c3ef7_0000.json",
+      "sha256": "c8fbb0879b056ee83b74618131aafddb92cdabf3cd3ee33ca5abd2c3d151ff89"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55216_d28562a7_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6907,
+      "archive_member": "55216_d28562a7_0000.json",
+      "sha256": "241458a453da47a8b3cf462e3ad7d133f3e45781acd51cdeada76fba50e55e5a"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55228_41934c1f_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6908,
+      "archive_member": "55228_41934c1f_0000.json",
+      "sha256": "6fbfcf1dbf591b080ae16de601bcd68c2ec206911e73f77b1a639dbec249a814"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55230_077b4106_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6909,
+      "archive_member": "55230_077b4106_0000.json",
+      "sha256": "1e8b48f6ed846352102cc8b065e86909b319f1af67ca9987483bdfc1c6d0b716"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55245_473548f5_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6913,
+      "archive_member": "55245_473548f5_0000.json",
+      "sha256": "ff54d09b74b40e34e18b58bf4d98d2aa8ade2301383ca88a878a8dfbc87313fd"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55247_13a4b5ed_0001",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6914,
+      "archive_member": "55247_13a4b5ed_0001.json",
+      "sha256": "b13b69663cf851201ef550e35a4aa93e8c1ea9d2f4739fa40b0611df34675186"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55255_e0101aad_0001",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6915,
+      "archive_member": "55255_e0101aad_0001.json",
+      "sha256": "e0daf6628ae7e9ce5c5b21805348ef58817398d8d759c494b4f595fc69c78680"
+    },
+    {
+      "dataset": "fusion360_gallery",
+      "item_id": "f360_55278_d699fcaa_0000",
+      "license": "CC-BY-NC-4.0",
+      "fetch_mode": "hf_datasets_server_row",
+      "source_ref": "chandar-lab/Fusion360-ds",
+      "split": "validation",
+      "row_index": 6918,
+      "archive_member": "55278_d699fcaa_0000.json",
+      "sha256": "6828099eaac93383134969a455e0c97ad74c643df7a6185716af86d9f1773137"
+    }
+  ]
+}

@@ -63,7 +63,8 @@ def fetch_manifest_items(
                 cache_dir,
                 local_archive_dir=local_archive_dir,
                 mirror_url=mirror_url,
-                timeout=max(timeout, 180.0),
+                hf_token=hf_token,
+                timeout=max(timeout, 600.0),
             )
         )
     if "deepcad" in by_ds:

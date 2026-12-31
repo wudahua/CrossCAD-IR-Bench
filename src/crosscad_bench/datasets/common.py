@@ -154,3 +154,71 @@ def download_bytes(
         raise FetchError(f"HTTP {exc.code} fetching {url}: {exc.reason}") from exc
     except urllib.error.URLError as exc:
         raise FetchError(f"Network error fetching {url}: {exc.reason}") from exc
+
+
+def download_to_file(
+    url: str,
+    dest_path: Path,
+    *,
+    expected_kind: ExpectedKind = "any",
+    timeout: float = 600.0,
+    headers: dict[str, str] | None = None,
+    chunk_size: int = 65536,
+) -> Path:
+    """Stream URL response in chunks to a temporary file and atomically replace dest_path.
+
+    Sniffs the first chunk to reject HTML quota/rate-limit pages immediately without
+    buffering multi-gigabyte archives in memory.
+    """
+    dest = Path(dest_path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    req_headers = {"User-Agent": "CrossCAD-IR-Bench/0.1"}
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+    fd, tmp_name = tempfile.mkstemp(prefix=".dl_", dir=str(dest.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status = getattr(resp, "status", 200)
+            if status in (429, 503):
+                raise FetchRateLimitedError(f"FETCH_RATE_LIMITED: HTTP {status} for {url}")
+            content_type = (resp.headers.get("Content-Type") or "").lower()
+            if "text/html" in content_type and not url.lower().endswith((".html", ".htm")):
+                raise FetchRateLimitedError(
+                    f"FETCH_RATE_LIMITED: unexpected Content-Type={content_type} for {url}"
+                )
+            with os.fdopen(fd, "wb") as fh:
+                fd = -1
+                first_chunk = True
+                total = 0
+                while True:
+                    chunk = resp.read(chunk_size)
+                    if not chunk:
+                        break
+                    if first_chunk:
+                        sniff_payload_bytes(chunk, expected_kind, source_label=url)
+                        first_chunk = False
+                    fh.write(chunk)
+                    total += len(chunk)
+                if total == 0:
+                    raise FetchError(f"Empty payload from {url}")
+        os.replace(tmp_path, dest)
+        return dest
+    except urllib.error.HTTPError as exc:
+        if exc.code in (403, 429, 503):
+            raise FetchRateLimitedError(f"FETCH_RATE_LIMITED: HTTP {exc.code} for {url}") from exc
+        raise FetchError(f"HTTP {exc.code} fetching {url}: {exc.reason}") from exc
+    except urllib.error.URLError as exc:
+        raise FetchError(f"Network error fetching {url}: {exc.reason}") from exc
+    finally:
+        if fd != -1:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
