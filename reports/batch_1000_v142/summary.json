@@ -1,0 +1,109 @@
+{
+  "by_dataset": {
+    "deepcad": {
+      "clean": 500,
+      "passed": 443,
+      "raw": 500
+    },
+    "freecad_library": {
+      "clean": 266,
+      "passed": 0,
+      "raw": 300
+    },
+    "fusion360_gallery": {
+      "clean": 195,
+      "passed": 134,
+      "raw": 200
+    }
+  },
+  "c_adapter_subreasons": [
+    {
+      "count": 61,
+      "dataset": "fusion360_gallery",
+      "error_code": "OCCT_COMPOUND_CENTER_OF_MASS_BUG",
+      "sample_item_ids": [
+        "f360_106815_f6580357_0000",
+        "f360_107055_0500fdd1_0013",
+        "f360_107055_0500fdd1_0014",
+        "f360_107260_5d11b1b9_0000",
+        "f360_107386_7eb12469_0000"
+      ]
+    },
+    {
+      "count": 57,
+      "dataset": "deepcad",
+      "error_code": "OCCT_COMPOUND_CENTER_OF_MASS_BUG",
+      "sample_item_ids": [
+        "dc_0009_00092425",
+        "dc_0010_00101479",
+        "dc_0013_00131013",
+        "dc_0013_00135198",
+        "dc_0014_00144967"
+      ]
+    }
+  ],
+  "categories": {
+    "A_protocol_semantic": 0,
+    "B_transpiler_or_exporter": 266,
+    "C_adapter_or_kernel": 118,
+    "D_dirty_source_data": 39,
+    "INFRA_FETCH_ERROR": 0,
+    "PASS": 577
+  },
+  "funnel": {
+    "s1_transpiled": {
+      "clean_passed": 695,
+      "clean_rate": 0.723205,
+      "clean_total": 961,
+      "passed": 695,
+      "raw_rate": 0.695,
+      "raw_total": 1000
+    },
+    "s2_l0_valid": {
+      "clean_passed": 695,
+      "clean_rate": 0.723205,
+      "clean_total": 961,
+      "passed": 695,
+      "raw_rate": 0.695,
+      "raw_total": 1000
+    },
+    "s3_l2_compiled": {
+      "clean_passed": 695,
+      "clean_rate": 0.723205,
+      "clean_total": 961,
+      "passed": 695,
+      "raw_rate": 0.695,
+      "raw_total": 1000
+    },
+    "s4_l3_reloaded_match": {
+      "clean_passed": 577,
+      "clean_rate": 0.600416,
+      "clean_total": 961,
+      "passed": 577,
+      "raw_rate": 0.577,
+      "raw_total": 1000
+    }
+  },
+  "node_coverage": {
+    "extrude": {
+      "in_s4_pass_items": 1147,
+      "total_occurrences": 1750
+    },
+    "sketch": {
+      "in_s4_pass_items": 1147,
+      "total_occurrences": 1750
+    }
+  },
+  "occt_referee": {
+    "checked_items": 0,
+    "worst_symmetric_max_mm": null
+  },
+  "report_schema": "crosscad-bench-summary/1",
+  "self_heal_warnings": {},
+  "totals": {
+    "clean_total": 961,
+    "dirty_excluded": 39,
+    "raw_total": 1000
+  },
+  "triage_A_candidates": []
+}

@@ -13,6 +13,7 @@ from .classifier import (
     annotate_records,
     classify_record,
     cluster_a_candidates,
+    cluster_c_subreasons,
 )
 from .report_builder import build_summary, render_summary_markdown, write_report_bundle
 
@@ -28,6 +29,7 @@ __all__ = [
     "build_summary",
     "classify_record",
     "cluster_a_candidates",
+    "cluster_c_subreasons",
     "render_summary_markdown",
     "write_report_bundle",
 ]

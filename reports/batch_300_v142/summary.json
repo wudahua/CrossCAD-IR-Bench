@@ -2,7 +2,7 @@
   "by_dataset": {
     "deepcad": {
       "clean": 150,
-      "passed": 112,
+      "passed": 134,
       "raw": 150
     },
     "freecad_library": {
@@ -11,61 +11,104 @@
       "raw": 90
     },
     "fusion360_gallery": {
-      "clean": 60,
-      "passed": 32,
+      "clean": 58,
+      "passed": 38,
       "raw": 60
     }
   },
+  "c_adapter_subreasons": [
+    {
+      "count": 17,
+      "dataset": "fusion360_gallery",
+      "error_code": "OCCT_OTHER_BUILD_ERROR",
+      "sample_item_ids": [
+        "f360_106815_f6580357_0000",
+        "f360_107055_0500fdd1_0014",
+        "f360_121027_9ae27724_0000",
+        "f360_121174_1345e289_0000",
+        "f360_121264_68fcc38a_0000"
+      ]
+    },
+    {
+      "count": 16,
+      "dataset": "deepcad",
+      "error_code": "OCCT_OTHER_BUILD_ERROR",
+      "sample_item_ids": [
+        "dc_0014_00144967",
+        "dc_0015_00152462",
+        "dc_0025_00256514",
+        "dc_0029_00293822",
+        "dc_0030_00304331"
+      ]
+    },
+    {
+      "count": 2,
+      "dataset": "fusion360_gallery",
+      "error_code": "OCCT_WIRE_OR_FACE_FAILED",
+      "sample_item_ids": [
+        "f360_133424_315bcaeb_0001",
+        "f360_133604_d1452929_0000"
+      ]
+    },
+    {
+      "count": 1,
+      "dataset": "fusion360_gallery",
+      "error_code": "BASELINE_NEGATIVE_VOLUME",
+      "sample_item_ids": [
+        "f360_55216_d28562a7_0000"
+      ]
+    }
+  ],
   "categories": {
-    "A_protocol_semantic": 50,
+    "A_protocol_semantic": 0,
     "B_transpiler_or_exporter": 79,
-    "C_adapter_or_kernel": 16,
-    "D_dirty_source_data": 11,
+    "C_adapter_or_kernel": 36,
+    "D_dirty_source_data": 13,
     "INFRA_FETCH_ERROR": 0,
-    "PASS": 144
+    "PASS": 172
   },
   "funnel": {
     "s1_transpiled": {
-      "clean_passed": 160,
-      "clean_rate": 0.553633,
-      "clean_total": 289,
-      "passed": 160,
-      "raw_rate": 0.533333,
+      "clean_passed": 208,
+      "clean_rate": 0.724739,
+      "clean_total": 287,
+      "passed": 208,
+      "raw_rate": 0.693333,
       "raw_total": 300
     },
     "s2_l0_valid": {
-      "clean_passed": 160,
-      "clean_rate": 0.553633,
-      "clean_total": 289,
-      "passed": 160,
-      "raw_rate": 0.533333,
+      "clean_passed": 208,
+      "clean_rate": 0.724739,
+      "clean_total": 287,
+      "passed": 208,
+      "raw_rate": 0.693333,
       "raw_total": 300
     },
     "s3_l2_compiled": {
-      "clean_passed": 160,
-      "clean_rate": 0.553633,
-      "clean_total": 289,
-      "passed": 160,
-      "raw_rate": 0.533333,
+      "clean_passed": 208,
+      "clean_rate": 0.724739,
+      "clean_total": 287,
+      "passed": 208,
+      "raw_rate": 0.693333,
       "raw_total": 300
     },
     "s4_l3_reloaded_match": {
-      "clean_passed": 144,
-      "clean_rate": 0.49827,
-      "clean_total": 289,
-      "passed": 144,
-      "raw_rate": 0.48,
+      "clean_passed": 172,
+      "clean_rate": 0.599303,
+      "clean_total": 287,
+      "passed": 172,
+      "raw_rate": 0.573333,
       "raw_total": 300
     }
   },
   "node_coverage": {
     "extrude": {
-      "in_s4_pass_items": 185,
-      "total_occurrences": 222
+      "in_s4_pass_items": 319,
+      "total_occurrences": 467
     },
     "sketch": {
-      "in_s4_pass_items": 185,
-      "total_occurrences": 222
+      "in_s4_pass_items": 319,
+      "total_occurrences": 467
     }
   },
   "occt_referee": {
@@ -75,34 +118,9 @@
   "report_schema": "crosscad-bench-summary/1",
   "self_heal_warnings": {},
   "totals": {
-    "clean_total": 289,
-    "dirty_excluded": 11,
+    "clean_total": 287,
+    "dirty_excluded": 13,
     "raw_total": 300
   },
-  "triage_A_candidates": [
-    {
-      "count": 34,
-      "dataset": "deepcad",
-      "error_code": "multi_region_subloop",
-      "sample_item_ids": [
-        "dc_0002_00024399",
-        "dc_0006_00067561",
-        "dc_0008_00081523",
-        "dc_0015_00153050",
-        "dc_0019_00199650"
-      ]
-    },
-    {
-      "count": 16,
-      "dataset": "fusion360_gallery",
-      "error_code": "multi_region_subloop",
-      "sample_item_ids": [
-        "f360_120800_6ee246cf_0001",
-        "f360_120872_5a39c4ca_0000",
-        "f360_120963_e17cdfa1_0000",
-        "f360_121027_9ae27724_0000",
-        "f360_121174_1345e289_0000"
-      ]
-    }
-  ]
+  "triage_A_candidates": []
 }
