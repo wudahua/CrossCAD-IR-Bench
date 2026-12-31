@@ -1,6 +1,6 @@
 {
   "chamfer": {
-    "in_s4_pass_items": 0,
+    "in_s4_pass_items": 4,
     "total_occurrences": 4
   },
   "circular_pattern": {
@@ -8,27 +8,35 @@
     "total_occurrences": 3
   },
   "combine": {
-    "in_s4_pass_items": 0,
-    "total_occurrences": 1
+    "in_s4_pass_items": 2,
+    "total_occurrences": 6
   },
   "extrude": {
-    "in_s4_pass_items": 481,
-    "total_occurrences": 506
+    "in_s4_pass_items": 539,
+    "total_occurrences": 552
   },
   "linear_pattern": {
     "in_s4_pass_items": 0,
-    "total_occurrences": 1
+    "total_occurrences": 2
+  },
+  "loft": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 2
   },
   "mirror": {
     "in_s4_pass_items": 3,
     "total_occurrences": 3
   },
   "revolve": {
-    "in_s4_pass_items": 0,
-    "total_occurrences": 4
+    "in_s4_pass_items": 16,
+    "total_occurrences": 21
   },
   "sketch": {
-    "in_s4_pass_items": 481,
-    "total_occurrences": 510
+    "in_s4_pass_items": 555,
+    "total_occurrences": 581
+  },
+  "sweep": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 2
   }
 }

@@ -1,4 +1,15 @@
 {
+  "b_transpiler_subreasons": [
+    {
+      "count": 2,
+      "dataset": "freecad_library",
+      "error_code": "GAP_UNSUPPORTED_FEATURE_TREE",
+      "sample_item_ids": [
+        "fc_054_led_holder_plug",
+        "fc_186_gt2pulley"
+      ]
+    }
+  ],
   "by_dataset": {
     "deepcad": {
       "clean": 500,
@@ -6,8 +17,8 @@
       "raw": 500
     },
     "freecad_library": {
-      "clean": 266,
-      "passed": 40,
+      "clean": 267,
+      "passed": 238,
       "raw": 300
     },
     "fusion360_gallery": {
@@ -18,15 +29,24 @@
   },
   "c_adapter_subreasons": [
     {
-      "count": 14,
+      "count": 24,
       "dataset": "freecad_library",
       "error_code": "BASELINE_FAIL",
       "sample_item_ids": [
+        "fc_015_led_holder",
+        "fc_016_screw_m5x65_iso4762_",
         "fc_028_sprocket_iso606_simp",
-        "fc_056_sprocket_iso606_simp",
-        "fc_068_gantry_plate_20mm_v_",
-        "fc_085_profile_bosh_30x30mm",
-        "fc_142_t_type_square_nut"
+        "fc_045_screw_m5x150_iso4762",
+        "fc_056_sprocket_iso606_simp"
+      ]
+    },
+    {
+      "count": 2,
+      "dataset": "freecad_library",
+      "error_code": "OCCT_DEGENERATE_CURVE",
+      "sample_item_ids": [
+        "fc_094_sk08",
+        "fc_225_screw_tornillo_screw"
       ]
     },
     {
@@ -37,78 +57,114 @@
         "f360_107573_b6e2ab64_0001",
         "f360_133564_b5340c41_0004"
       ]
+    },
+    {
+      "count": 1,
+      "dataset": "freecad_library",
+      "error_code": "OCCT_OTHER_BUILD_ERROR",
+      "sample_item_ids": [
+        "fc_241_sprocket_iso606_simp"
+      ]
     }
   ],
   "categories": {
     "A_protocol_semantic": 0,
-    "B_transpiler_or_exporter": 212,
-    "C_adapter_or_kernel": 16,
-    "D_dirty_source_data": 39,
+    "B_transpiler_or_exporter": 2,
+    "C_adapter_or_kernel": 29,
+    "D_dirty_source_data": 38,
     "INFRA_FETCH_ERROR": 0,
-    "PASS": 733
+    "PASS": 931
   },
   "funnel": {
     "s1_transpiled": {
-      "clean_passed": 749,
-      "clean_rate": 0.779396,
-      "clean_total": 961,
-      "passed": 749,
-      "raw_rate": 0.749,
+      "clean_passed": 960,
+      "clean_rate": 0.997921,
+      "clean_total": 962,
+      "passed": 960,
+      "raw_rate": 0.96,
       "raw_total": 1000
     },
     "s2_l0_valid": {
-      "clean_passed": 749,
-      "clean_rate": 0.779396,
-      "clean_total": 961,
-      "passed": 749,
-      "raw_rate": 0.749,
+      "clean_passed": 960,
+      "clean_rate": 0.997921,
+      "clean_total": 962,
+      "passed": 960,
+      "raw_rate": 0.96,
       "raw_total": 1000
     },
     "s3_l2_compiled": {
-      "clean_passed": 749,
-      "clean_rate": 0.779396,
-      "clean_total": 961,
-      "passed": 749,
-      "raw_rate": 0.749,
+      "clean_passed": 960,
+      "clean_rate": 0.997921,
+      "clean_total": 962,
+      "passed": 960,
+      "raw_rate": 0.96,
       "raw_total": 1000
     },
     "s4_l3_reloaded_match": {
-      "clean_passed": 733,
-      "clean_rate": 0.762747,
-      "clean_total": 961,
-      "passed": 733,
-      "raw_rate": 0.733,
+      "clean_passed": 931,
+      "clean_rate": 0.967775,
+      "clean_total": 962,
+      "passed": 931,
+      "raw_rate": 0.931,
       "raw_total": 1000
     }
   },
   "node_coverage": {
     "chamfer": {
-      "in_s4_pass_items": 0,
-      "total_occurrences": 1
+      "in_s4_pass_items": 10,
+      "total_occurrences": 21
     },
     "circular_pattern": {
-      "in_s4_pass_items": 0,
-      "total_occurrences": 9
+      "in_s4_pass_items": 1,
+      "total_occurrences": 11
+    },
+    "combine": {
+      "in_s4_pass_items": 7,
+      "total_occurrences": 20
     },
     "extrude": {
-      "in_s4_pass_items": 1786,
-      "total_occurrences": 1822
+      "in_s4_pass_items": 1991,
+      "total_occurrences": 2063
     },
     "fillet": {
+      "in_s4_pass_items": 8,
+      "total_occurrences": 8
+    },
+    "helix": {
       "in_s4_pass_items": 0,
-      "total_occurrences": 1
+      "total_occurrences": 2
     },
     "hole": {
       "in_s4_pass_items": 0,
       "total_occurrences": 1
     },
-    "revolve": {
+    "linear_pattern": {
       "in_s4_pass_items": 0,
-      "total_occurrences": 9
+      "total_occurrences": 2
+    },
+    "loft": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 2
+    },
+    "mirror": {
+      "in_s4_pass_items": 3,
+      "total_occurrences": 3
+    },
+    "mirror_body": {
+      "in_s4_pass_items": 1,
+      "total_occurrences": 1
+    },
+    "revolve": {
+      "in_s4_pass_items": 60,
+      "total_occurrences": 84
     },
     "sketch": {
-      "in_s4_pass_items": 1786,
-      "total_occurrences": 1831
+      "in_s4_pass_items": 2051,
+      "total_occurrences": 2157
+    },
+    "sweep": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 4
     }
   },
   "occt_referee": {
@@ -118,91 +174,16 @@
   "report_schema": "crosscad-bench-summary/1",
   "self_heal_warnings": {},
   "totals": {
-    "clean_total": 961,
-    "dirty_excluded": 39,
+    "clean_total": 962,
+    "dirty_excluded": 38,
     "raw_total": 1000
   },
   "triage_A_candidates": [],
   "unsupported_feature_types": [
     {
-      "count": 66,
-      "share_of_flagged": 0.725275,
-      "type_id": "PartDesign::Pocket"
-    },
-    {
-      "count": 15,
-      "share_of_flagged": 0.164835,
-      "type_id": "PartDesign::Pad"
-    },
-    {
-      "count": 5,
-      "share_of_flagged": 0.054945,
-      "type_id": "PartDesign::Revolution"
-    },
-    {
-      "count": 4,
-      "share_of_flagged": 0.043956,
-      "type_id": "PartDesign::Chamfer"
-    },
-    {
-      "count": 4,
-      "share_of_flagged": 0.043956,
-      "type_id": "PartDesign::Fillet"
-    },
-    {
       "count": 2,
-      "share_of_flagged": 0.021978,
-      "type_id": "Part::Feature"
-    },
-    {
-      "count": 2,
-      "share_of_flagged": 0.021978,
+      "share_of_flagged": 1.0,
       "type_id": "Part::FeaturePython"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.010989,
-      "type_id": "Part::Compound"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.010989,
-      "type_id": "Part::Sweep"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.010989,
-      "type_id": "PartDesign::LinearPattern"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.010989,
-      "type_id": "PartDesign::Mirrored:missing_originals"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.010989,
-      "type_id": "PartDesign::MultiTransform"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.010989,
-      "type_id": "PartDesign::Pocket:UpToFace"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.010989,
-      "type_id": "PartDesign::Pocket:UpToFirst"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.010989,
-      "type_id": "PartDesign::PolarPattern:missing_original"
-    },
-    {
-      "count": 1,
-      "share_of_flagged": 0.010989,
-      "type_id": "empty_sketch:Sketch"
     }
   ]
 }

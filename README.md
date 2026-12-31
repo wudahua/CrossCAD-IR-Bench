@@ -54,13 +54,13 @@ uv run crosscad-bench report \
 
 ## Latest Results
 
-- **20-fixture MIT smoke (`v0.4.2`)**: [reports/latest_smoke_20.md](reports/latest_smoke_20.md) — `20/20` passed across `S1`–`S4` + OCCT referee `< 0.01 mm` (zero-drift byte-identical).
-- **1,000-model stratified batch (`seed=20261231`, `v0.4.2`)**: [reports/batch_1000_v142/SUMMARY.md](reports/batch_1000_v142/SUMMARY.md) — `1,000/1,000` completed in `11m58s` across 4 shards (zero crashes, `0 INFRA_FETCH_ERROR`), **`733/1,000` raw (`73.30%`) / `733/961` clean (`76.27%`)** S4 pass:
+- **20-fixture MIT smoke (`v0.5.1`)**: [reports/latest_smoke_20.md](reports/latest_smoke_20.md) — `20/20` passed across `S1`–`S4` + OCCT referee `< 0.01 mm` (zero-drift byte-identical).
+- **1,000-model stratified batch (`seed=20261231`, `v0.5.1 @ e31a513e`)**: [reports/batch_1000_v142/SUMMARY.md](reports/batch_1000_v142/SUMMARY.md) — `1,000/1,000` completed in `16m13s` across 4 shards (zero crashes, `0 INFRA_FETCH_ERROR`), **`931/1,000` raw (`93.10%`) / `931/962` clean (`96.78%`)** S4 pass (`S1–S3: 960/962 = 99.79%`):
   - **`deepcad` (500)**: **`500/500` (`100.00%`)**
   - **`fusion360_gallery` (200, CC-BY-NC-4.0)**: **`193/200` (`96.50%` raw / `98.97%` clean)**
-  - **`freecad_library` (300 @ `398e284626`)**: **`40/266` clean (`15.04%`)** (`212 B_transpiler_or_exporter`, top `PartDesign::Pocket` `72.53%`; `14` `BASELINE_FAIL`; `34 D_dirty_source_data`)
+  - **`freecad_library` (300 @ `398e284626`)**: **`238/267` clean (`89.14%`)** (`+74.10 pp` vs M4 `15.04%`! Only `2 B_transpiler_or_exporter` [`Part::FeaturePython`], `24` `BASELINE_FAIL`, `2 OCCT_DEGENERATE_CURVE`, `1 OCCT_OTHER_BUILD_ERROR`, `33 D_dirty_source_data`)
   - **`A_protocol_semantic`**: **`0`** across all 1,000 models!
-- **300-model progression (`M2 → M3 → M4`)**: [reports/batch_300_v142/SUMMARY.md](reports/batch_300_v142/SUMMARY.md) — `144/300` (M2) → `172/300` (M3 `v0.4.0`) → **`215/300` (M4 `v0.4.2`: `DeepCAD 150/150`, `Fusion 55/60`, `FreeCAD-library 10/79` clean)**.
+- **300-model progression (`M2 → M3 → M4 → M5`)**: [reports/batch_300_v142/SUMMARY.md](reports/batch_300_v142/SUMMARY.md) — `144/300` (M2) → `172/300` (M3 `v0.4.0`) → `215/300` (M4 `v0.4.2`) → **`277/300` (M5 `v0.5.1`: `96.52%` clean; `DeepCAD 150/150`, `Fusion 55/58`, `FreeCAD-library 72/79 = 91.14%`)**.
 - **`RFC-004` Empirical Assessment & MIT Candidates**: [reports/rfc004_empirical_assessment_v142.md](reports/rfc004_empirical_assessment_v142.md) + [manifests/rfc004_candidates/](manifests/rfc004_candidates/README.md).
 - **`S12` 3-kernel OCCT referee**: [reports/s12_occt_referee_v142.md](reports/s12_occt_referee_v142.md) — CATIA CGM vs SW Parasolid vs FreeCAD OCCT (`no_window` & `circular_window` agree to sub-0.02 mm³; 6-point periodic cubic spline diverges `16,855.92 < 16,868.18 < 16,873.11 mm³`).
 
@@ -70,3 +70,4 @@ uv run crosscad-bench report \
 - **M2 (Done)**: 300-model stratified manifest (`DeepCAD 150` / `FreeCAD-library 90` / `Fusion 60`), 4-shard baseline report, streaming archive hardening, and `S12` visor 3-kernel OCCT attribution.
 - **M3 (Done)**: Upgraded to `MCP_FreeCAD_MechDog v0.4.0`, eliminated `multi_region_subloop` false positives, added `C_adapter_or_kernel` sub-reason breakdown, completed initial `1,000/1,000` run, and pinpointed `Part.Compound.CenterOfMass`.
 - **M4 (Done)**: Upgraded to `MCP_FreeCAD_MechDog v0.4.2`, integrated `GAP_BREP_ONLY_NO_FEATURE_TREE` / `GAP_UNSUPPORTED_FEATURE_TREE` diagnostics, achieved **`733/1,000` (`DeepCAD 500/500`, `Fusion 193/195 clean`, `FreeCAD-library 40/266 clean`)**, and published the `RFC-004` empirical assessment with clean-room MIT minimal reproducers.
+- **M5 (Done)**: Fixed `_PROBE_SCRIPT` root-only baseline volume & added `b_transpiler_subreasons` observability, pinpointed two `v0.5.0` exporter regressions (`Part::Extrusion` `Dir.Length` fallback & legacy `PartDesign` base deps), upgraded to `MCP_FreeCAD_MechDog v0.5.1` (`e31a513e`), and pushed `FreeCAD-library` from **`15.04% → 89.14%`** (`238/267` clean) and 1,000-model clean S4 from **`76.27% → 96.78%`** (`931/962`, `B: 212 → 2`, `A: 0`, `INFRA: 0`).

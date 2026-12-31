@@ -1,15 +1,12 @@
 {
   "b_transpiler_subreasons": [
     {
-      "count": 46,
+      "count": 2,
       "dataset": "freecad_library",
       "error_code": "GAP_UNSUPPORTED_FEATURE_TREE",
       "sample_item_ids": [
-        "fc_001_square_bar_40_en1005",
-        "fc_002_flat_bar_60x6_en1005",
-        "fc_003_upe-profile_200_din1",
-        "fc_004_he-m-profile_340_din",
-        "fc_005_angle_bar_70x50x6_en"
+        "fc_043_t-slot_20x20_90_join",
+        "fc_056_led_holder_plug"
       ]
     }
   ],
@@ -21,7 +18,7 @@
     },
     "freecad_library": {
       "clean": 79,
-      "passed": 14,
+      "passed": 72,
       "raw": 90
     },
     "fusion360_gallery": {
@@ -32,23 +29,14 @@
   },
   "c_adapter_subreasons": [
     {
-      "count": 15,
-      "dataset": "freecad_library",
-      "error_code": "OCCT_OTHER_BUILD_ERROR",
-      "sample_item_ids": [
-        "fc_012_screw_m5x22_iso4762_",
-        "fc_014_screw_m2x8_iso4762_8",
-        "fc_015_led_holder",
-        "fc_016_screw_m5x65_iso4762_",
-        "fc_019_screw_m5x35_iso4762_"
-      ]
-    },
-    {
-      "count": 2,
+      "count": 5,
       "dataset": "freecad_library",
       "error_code": "BASELINE_FAIL",
       "sample_item_ids": [
+        "fc_015_led_holder",
+        "fc_016_screw_m5x65_iso4762_",
         "fc_028_sprocket_iso606_simp",
+        "fc_047_screw_m5x150_iso4762",
         "fc_058_sprocket_iso606_simp"
       ]
     },
@@ -68,69 +56,53 @@
       "sample_item_ids": [
         "f360_55216_d28562a7_0000"
       ]
-    },
-    {
-      "count": 1,
-      "dataset": "freecad_library",
-      "error_code": "OCCT_BOOLEAN_OR_SOLID_FAILED",
-      "sample_item_ids": [
-        "fc_051_iso4762_hex_socket_h"
-      ]
-    },
-    {
-      "count": 1,
-      "dataset": "freecad_library",
-      "error_code": "OCCT_FEATURE_OP_FAILED",
-      "sample_item_ids": [
-        "fc_089_iso4762_hex_socket_h"
-      ]
     }
   ],
   "categories": {
     "A_protocol_semantic": 0,
-    "B_transpiler_or_exporter": 46,
-    "C_adapter_or_kernel": 22,
+    "B_transpiler_or_exporter": 2,
+    "C_adapter_or_kernel": 8,
     "D_dirty_source_data": 13,
     "INFRA_FETCH_ERROR": 0,
-    "PASS": 219
+    "PASS": 277
   },
   "funnel": {
     "s1_transpiled": {
-      "clean_passed": 241,
-      "clean_rate": 0.839721,
+      "clean_passed": 285,
+      "clean_rate": 0.993031,
       "clean_total": 287,
-      "passed": 241,
-      "raw_rate": 0.803333,
+      "passed": 285,
+      "raw_rate": 0.95,
       "raw_total": 300
     },
     "s2_l0_valid": {
-      "clean_passed": 241,
-      "clean_rate": 0.839721,
+      "clean_passed": 285,
+      "clean_rate": 0.993031,
       "clean_total": 287,
-      "passed": 241,
-      "raw_rate": 0.803333,
+      "passed": 285,
+      "raw_rate": 0.95,
       "raw_total": 300
     },
     "s3_l2_compiled": {
-      "clean_passed": 241,
-      "clean_rate": 0.839721,
+      "clean_passed": 285,
+      "clean_rate": 0.993031,
       "clean_total": 287,
-      "passed": 241,
-      "raw_rate": 0.803333,
+      "passed": 285,
+      "raw_rate": 0.95,
       "raw_total": 300
     },
     "s4_l3_reloaded_match": {
-      "clean_passed": 219,
-      "clean_rate": 0.763066,
+      "clean_passed": 277,
+      "clean_rate": 0.965157,
       "clean_total": 287,
-      "passed": 219,
-      "raw_rate": 0.73,
+      "passed": 277,
+      "raw_rate": 0.923333,
       "raw_total": 300
     }
   },
   "node_coverage": {
     "chamfer": {
-      "in_s4_pass_items": 0,
+      "in_s4_pass_items": 4,
       "total_occurrences": 4
     },
     "circular_pattern": {
@@ -138,28 +110,36 @@
       "total_occurrences": 3
     },
     "combine": {
-      "in_s4_pass_items": 0,
-      "total_occurrences": 1
+      "in_s4_pass_items": 2,
+      "total_occurrences": 6
     },
     "extrude": {
-      "in_s4_pass_items": 481,
-      "total_occurrences": 506
+      "in_s4_pass_items": 539,
+      "total_occurrences": 552
     },
     "linear_pattern": {
       "in_s4_pass_items": 0,
-      "total_occurrences": 1
+      "total_occurrences": 2
+    },
+    "loft": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 2
     },
     "mirror": {
       "in_s4_pass_items": 3,
       "total_occurrences": 3
     },
     "revolve": {
-      "in_s4_pass_items": 0,
-      "total_occurrences": 4
+      "in_s4_pass_items": 16,
+      "total_occurrences": 21
     },
     "sketch": {
-      "in_s4_pass_items": 481,
-      "total_occurrences": 510
+      "in_s4_pass_items": 555,
+      "total_occurrences": 581
+    },
+    "sweep": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 2
     }
   },
   "occt_referee": {
@@ -176,18 +156,13 @@
   "triage_A_candidates": [],
   "unsupported_feature_types": [
     {
-      "count": 44,
-      "share_of_flagged": 0.956522,
-      "type_id": "Part::Extrusion:non_positive_length"
-    },
-    {
       "count": 1,
-      "share_of_flagged": 0.021739,
+      "share_of_flagged": 0.5,
       "type_id": "Part::FeaturePython"
     },
     {
       "count": 1,
-      "share_of_flagged": 0.021739,
+      "share_of_flagged": 0.5,
       "type_id": "dead_brep:Part::Feature"
     }
   ]
