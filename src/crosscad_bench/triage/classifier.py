@@ -156,6 +156,31 @@ def count_unsupported_feature_types(records: list[dict[str, Any]], *, top_k: int
     ]
 
 
+def cluster_b_subreasons(records: list[dict[str, Any]], *, top_k: int = 15) -> list[dict[str, Any]]:
+    """Cluster top-K `B_transpiler_or_exporter` failure sub-reasons by `(error_code, dataset)`."""
+    counts: Counter[tuple[str, str]] = Counter()
+    examples: dict[tuple[str, str], list[str]] = {}
+    for rec in records:
+        if classify_record(rec) != CAT_B:
+            continue
+        code = str(rec.get("error_code") or "UNKNOWN_EXPORT_ERROR")
+        dataset = str(rec.get("dataset") or "unknown")
+        key = (code, dataset)
+        counts[key] += 1
+        examples.setdefault(key, []).append(str(rec.get("item_id") or ""))
+
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1]))[:top_k]
+    return [
+        {
+            "error_code": code,
+            "dataset": dataset,
+            "count": count,
+            "sample_item_ids": sorted(examples[(code, dataset)])[:5],
+        }
+        for (code, dataset), count in ranked
+    ]
+
+
 def cluster_c_subreasons(records: list[dict[str, Any]], *, top_k: int = 15) -> list[dict[str, Any]]:
     """Cluster top-K `C_adapter_or_kernel` failure sub-reasons by `(error_code, dataset)`."""
     counts: Counter[tuple[str, str]] = Counter()

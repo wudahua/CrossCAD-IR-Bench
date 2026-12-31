@@ -1,34 +1,34 @@
 # CrossCAD-IR-Bench Summary Report
 
 - **Schema**: `crosscad-bench-summary/1`
-- **Total raw samples**: `1000` | **Excluded `D_dirty_source_data`**: `39` | **Effective clean denominator**: `961`
+- **Total raw samples**: `1000` | **Excluded `D_dirty_source_data`**: `38` | **Effective clean denominator**: `962`
 
 ## Four-Stage Conversion Funnel
 
 | Stage | Passed | Raw Pass Rate | Clean Pass Rate (excl. `D_dirty_source_data`) |
 | --- | ---: | ---: | ---: |
-| `S1_transpiled` | 749/1000 | 74.90% | 749/961 (77.94%) |
-| `S2_l0_valid` | 749/1000 | 74.90% | 749/961 (77.94%) |
-| `S3_l2_compiled` | 749/1000 | 74.90% | 749/961 (77.94%) |
-| `S4_l3_reloaded_match` | 733/1000 | 73.30% | 733/961 (76.27%) |
+| `S1_transpiled` | 960/1000 | 96.00% | 960/962 (99.79%) |
+| `S2_l0_valid` | 960/1000 | 96.00% | 960/962 (99.79%) |
+| `S3_l2_compiled` | 960/1000 | 96.00% | 960/962 (99.79%) |
+| `S4_l3_reloaded_match` | 931/1000 | 93.10% | 931/962 (96.78%) |
 
 ## By Dataset
 
 | Dataset | Raw | Clean | S4 Passed | Raw Rate | Clean Rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `deepcad` | 500 | 500 | 500 | 100.00% | 100.00% |
-| `freecad_library` | 300 | 266 | 40 | 13.33% | 15.04% |
+| `freecad_library` | 300 | 267 | 238 | 79.33% | 89.14% |
 | `fusion360_gallery` | 200 | 195 | 193 | 96.50% | 98.97% |
 
 ## Root-Cause Triage Breakdown
 
 | Category | Count | Share (Raw) |
 | --- | ---: | ---: |
-| `PASS` | 733 | 73.30% |
+| `PASS` | 931 | 93.10% |
 | `A_protocol_semantic` | 0 | 0.00% |
-| `B_transpiler_or_exporter` | 212 | 21.20% |
-| `C_adapter_or_kernel` | 16 | 1.60% |
-| `D_dirty_source_data` | 39 | 3.90% |
+| `B_transpiler_or_exporter` | 2 | 0.20% |
+| `C_adapter_or_kernel` | 29 | 2.90% |
+| `D_dirty_source_data` | 38 | 3.80% |
 | `INFRA_FETCH_ERROR` | 0 | 0.00% |
 
 ## OCCT Neutral Referee Cross-Check
@@ -40,41 +40,41 @@
 
 | Node Type | Occurrences | In S4-Passed Items |
 | --- | ---: | ---: |
-| `chamfer` | 1 | 0 |
-| `circular_pattern` | 9 | 0 |
-| `extrude` | 1822 | 1786 |
-| `fillet` | 1 | 0 |
+| `chamfer` | 21 | 10 |
+| `circular_pattern` | 11 | 1 |
+| `combine` | 20 | 7 |
+| `extrude` | 2063 | 1991 |
+| `fillet` | 8 | 8 |
+| `helix` | 2 | 0 |
 | `hole` | 1 | 0 |
-| `revolve` | 9 | 0 |
-| `sketch` | 1831 | 1786 |
+| `linear_pattern` | 2 | 0 |
+| `loft` | 2 | 0 |
+| `mirror` | 3 | 3 |
+| `mirror_body` | 1 | 1 |
+| `revolve` | 84 | 60 |
+| `sketch` | 2157 | 2051 |
+| `sweep` | 4 | 0 |
+
+## `B_transpiler_or_exporter` Failure Sub-Reason Breakdown
+
+| Error Code | Dataset | Count | Sample Item IDs |
+| --- | --- | ---: | --- |
+| `GAP_UNSUPPORTED_FEATURE_TREE` | `freecad_library` | 2 | `fc_054_led_holder_plug`, `fc_186_gt2pulley` |
 
 ## `C_adapter_or_kernel` Failure Sub-Reason Breakdown
 
 | Error Code | Dataset | Count | Sample Item IDs |
 | --- | --- | ---: | --- |
-| `BASELINE_FAIL` | `freecad_library` | 14 | `fc_028_sprocket_iso606_simp`, `fc_056_sprocket_iso606_simp`, `fc_068_gantry_plate_20mm_v_`, `fc_085_profile_bosh_30x30mm`, `fc_142_t_type_square_nut` |
+| `BASELINE_FAIL` | `freecad_library` | 24 | `fc_015_led_holder`, `fc_016_screw_m5x65_iso4762_`, `fc_028_sprocket_iso606_simp`, `fc_045_screw_m5x150_iso4762`, `fc_056_sprocket_iso606_simp` |
+| `OCCT_DEGENERATE_CURVE` | `freecad_library` | 2 | `fc_094_sk08`, `fc_225_screw_tornillo_screw` |
 | `OCCT_OTHER_BUILD_ERROR` | `fusion360_gallery` | 2 | `f360_107573_b6e2ab64_0001`, `f360_133564_b5340c41_0004` |
+| `OCCT_OTHER_BUILD_ERROR` | `freecad_library` | 1 | `fc_241_sprocket_iso606_simp` |
 
 ## Unsupported Feature Tree Types (`FreeCAD-library`)
 
 | FreeCAD `TypeId` | Records Mentioning | Share of Flagged |
 | --- | ---: | ---: |
-| `PartDesign::Pocket` | 66 | 72.53% |
-| `PartDesign::Pad` | 15 | 16.48% |
-| `PartDesign::Revolution` | 5 | 5.49% |
-| `PartDesign::Chamfer` | 4 | 4.40% |
-| `PartDesign::Fillet` | 4 | 4.40% |
-| `Part::Feature` | 2 | 2.20% |
-| `Part::FeaturePython` | 2 | 2.20% |
-| `Part::Compound` | 1 | 1.10% |
-| `Part::Sweep` | 1 | 1.10% |
-| `PartDesign::LinearPattern` | 1 | 1.10% |
-| `PartDesign::Mirrored:missing_originals` | 1 | 1.10% |
-| `PartDesign::MultiTransform` | 1 | 1.10% |
-| `PartDesign::Pocket:UpToFace` | 1 | 1.10% |
-| `PartDesign::Pocket:UpToFirst` | 1 | 1.10% |
-| `PartDesign::PolarPattern:missing_original` | 1 | 1.10% |
-| `empty_sketch:Sketch` | 1 | 1.10% |
+| `Part::FeaturePython` | 2 | 100.00% |
 
 ## Top `A_protocol_semantic` Candidates (for `RFC-004`)
 

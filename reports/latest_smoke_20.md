@@ -51,6 +51,10 @@
 | `surface_planar` | 2 | 2 |
 | `thicken` | 1 | 1 |
 
+## `B_transpiler_or_exporter` Failure Sub-Reason Breakdown
+
+No `B_transpiler_or_exporter` failures recorded in this run.
+
 ## `C_adapter_or_kernel` Failure Sub-Reason Breakdown
 
 No `C_adapter_or_kernel` failures recorded in this run.
