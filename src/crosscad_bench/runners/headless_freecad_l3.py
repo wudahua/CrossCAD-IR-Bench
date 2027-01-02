@@ -11,7 +11,7 @@ from typing import Any
 import crosscad_ir.baseline as cx_baseline
 
 from ..referee.occt_referee import resolve_freecadcmd, run_occt_referee
-from .l0_l2_gate import extract_sketch_intent_metrics, run_l0_gate, run_l2_gate
+from .l0_l2_gate import extract_profile15_metrics, extract_sketch_intent_metrics, run_l0_gate, run_l2_gate
 
 _EXPORT_STEP_SCRIPT = r"""
 import sys, FreeCAD, Part
@@ -222,10 +222,11 @@ def run_isolated_l3(
     }
 
     # S2: L0 offline validation + strict verify_export
-    l0 = run_l0_gate(graph, profile="1.4", strict_intent=True, strict_fields=True)
+    l0 = run_l0_gate(graph, strict_intent=True, strict_fields=True)
     record["output_kind"] = l0["output_kind"]
     record["node_types"] = l0["node_types"]
     record["self_heal_warnings"] = l0["self_heal_warnings"]
+    record["profile15_features"] = extract_profile15_metrics(graph)
     record["sketch_intent"] = extract_sketch_intent_metrics(
         graph,
         dataset=dataset,
@@ -293,6 +294,7 @@ def run_isolated_l3(
                 graph,
                 dataset=dataset,
                 validation_warnings=l0.get("warnings"),
+                validation_errors=l0.get("errors"),
                 design_intent_metrics=compiled.get("design_intent_metrics"),
             )
 

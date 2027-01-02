@@ -56,6 +56,72 @@ def _empty_intent_bucket() -> dict[str, int]:
     return {"models_with_sketch_intent": 0, **{k: 0 for k in _INTENT_SUM_KEYS}}
 
 
+_PROFILE15_COUNT_KEYS = (
+    "virtual_sharp_refs",
+    "edge_anchor_full_loop",
+    "edge_anchor_adjacent_normals",
+    "extrude_two_sided",
+    "extrude_draft_outer_cut",
+    "extrude_region_anchors",
+    "base_brep_nodes",
+)
+
+
+def _aggregate_profile15_adoption(records: list[dict[str, Any]]) -> dict[str, Any]:
+    out = {
+        "models_schema_15": 0,
+        "models_schema_15_s4_passed": 0,
+        "models_with_virtual_sharp": 0,
+        "virtual_sharp_refs": 0,
+        "models_with_full_loop": 0,
+        "edge_anchor_full_loop": 0,
+        "models_with_adjacent_normals": 0,
+        "edge_anchor_adjacent_normals": 0,
+        "models_with_two_sided_extrude": 0,
+        "extrude_two_sided": 0,
+        "models_with_draft_outer_cut": 0,
+        "extrude_draft_outer_cut": 0,
+        "models_with_region_anchors": 0,
+        "extrude_region_anchors": 0,
+        "base_brep_nodes": 0,
+    }
+    for r in records:
+        p15 = r.get("profile15_features")
+        if not isinstance(p15, dict):
+            continue
+        if p15.get("is_schema_15"):
+            out["models_schema_15"] += 1
+            if r.get("s4_l3_reloaded_match"):
+                out["models_schema_15_s4_passed"] += 1
+        vs = int(p15.get("virtual_sharp_refs") or 0)
+        fl = int(p15.get("edge_anchor_full_loop") or 0)
+        an = int(p15.get("edge_anchor_adjacent_normals") or 0)
+        ts = int(p15.get("extrude_two_sided") or 0)
+        do = int(p15.get("extrude_draft_outer_cut") or 0)
+        ra = int(p15.get("extrude_region_anchors") or 0)
+        bb = int(p15.get("base_brep_nodes") or 0)
+        if vs > 0:
+            out["models_with_virtual_sharp"] += 1
+        if fl > 0:
+            out["models_with_full_loop"] += 1
+        if an > 0:
+            out["models_with_adjacent_normals"] += 1
+        if ts > 0:
+            out["models_with_two_sided_extrude"] += 1
+        if do > 0:
+            out["models_with_draft_outer_cut"] += 1
+        if ra > 0:
+            out["models_with_region_anchors"] += 1
+        out["virtual_sharp_refs"] += vs
+        out["edge_anchor_full_loop"] += fl
+        out["edge_anchor_adjacent_normals"] += an
+        out["extrude_two_sided"] += ts
+        out["extrude_draft_outer_cut"] += do
+        out["extrude_region_anchors"] += ra
+        out["base_brep_nodes"] += bb
+    return out
+
+
 def _aggregate_sketch_intent_coverage(records: list[dict[str, Any]]) -> dict[str, Any]:
     totals = _empty_intent_bucket()
     by_ds: dict[str, dict[str, Any]] = {}
@@ -164,6 +230,7 @@ def build_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         "by_dataset": by_dataset,
         "node_coverage": node_coverage,
         "sketch_intent_coverage": _aggregate_sketch_intent_coverage(annotated),
+        "profile15_adoption": _aggregate_profile15_adoption(annotated),
         "self_heal_warnings": self_heal,
         "occt_referee": referee_stats,
         "unsupported_feature_types": count_unsupported_feature_types(annotated, top_k=20),
@@ -288,6 +355,24 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             )
     else:
         lines.append("No sketch design intent telemetry recorded in this run.")
+
+    p15 = summary.get("profile15_adoption") or {}
+    if p15.get("models_schema_15", 0) > 0 or any(int(p15.get(k) or 0) > 0 for k in _PROFILE15_COUNT_KEYS):
+        lines.extend([
+            "",
+            "## Profile 1.5.0 Feature Adoption",
+            "",
+            "| Feature | Models | Count / Nodes |",
+            "| --- | ---: | ---: |",
+            f"| `crosscad-ir/1.5` schema (`S4` passed) | {p15.get('models_schema_15', 0)} ({p15.get('models_schema_15_s4_passed', 0)}) | {p15.get('models_schema_15', 0)} |",
+            f"| `P0-3` `virtual_sharp` refs | {p15.get('models_with_virtual_sharp', 0)} | {p15.get('virtual_sharp_refs', 0)} |",
+            f"| `P0-4` `edgeAnchor.full_loop` | {p15.get('models_with_full_loop', 0)} | {p15.get('edge_anchor_full_loop', 0)} |",
+            f"| `P0-4` `edgeAnchor.adjacent_normals` | {p15.get('models_with_adjacent_normals', 0)} | {p15.get('edge_anchor_adjacent_normals', 0)} |",
+            f"| `P0-1b` two-sided / two-dir thin extrude | {p15.get('models_with_two_sided_extrude', 0)} | {p15.get('extrude_two_sided', 0)} |",
+            f"| `P0-1a` draft / outer cut extrude | {p15.get('models_with_draft_outer_cut', 0)} | {p15.get('extrude_draft_outer_cut', 0)} |",
+            f"| `P0-2` 2D `region_anchors` extrude | {p15.get('models_with_region_anchors', 0)} | {p15.get('extrude_region_anchors', 0)} |",
+            f"| `P1-3` `base_brep` nodes | — | {p15.get('base_brep_nodes', 0)} |",
+        ])
 
     if summary["self_heal_warnings"]:
         lines.extend(["", "## `self_heal_check` Warnings", ""])

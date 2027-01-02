@@ -12,7 +12,7 @@ import crosscad_ir as cx
 import crosscad_ir.baseline as cx_baseline
 
 from ..runners.headless_freecad_l3 import _classify_l3_error, resolve_freecadcmd
-from ..runners.l0_l2_gate import extract_sketch_intent_metrics, run_l0_gate
+from ..runners.l0_l2_gate import extract_profile15_metrics, extract_sketch_intent_metrics, run_l0_gate
 from .errors import DirtySourceDataError, ProtocolSemanticGapError, TranspilerGapError
 
 PROTOCOL_GAP_FC_TYPES = frozenset(
@@ -323,10 +323,11 @@ def run_fcstd_roundtrip(
             )
         raise TranspilerGapError(exp_code, exp_msg, unsupported_types=unsupported)
     graph = exported["ir"]
-    l0 = run_l0_gate(graph, profile="1.4", strict_intent=True, strict_fields=True)
+    l0 = run_l0_gate(graph, strict_intent=True, strict_fields=True)
     nodes = [n for n in (graph.get("nodes") or []) if isinstance(n, dict)]
     node_types = dict(sorted(Counter(str(n.get("type", "unknown")) for n in nodes).items()))
     output_kind = probe.get("output_kind") or cx_baseline.infer_graph_output_kind(graph)
+    profile15_features = extract_profile15_metrics(graph)
     sketch_intent = extract_sketch_intent_metrics(
         graph,
         dataset="freecad_library",
@@ -342,6 +343,7 @@ def run_fcstd_roundtrip(
             "output_kind": output_kind,
             "node_types": node_types,
             "sketch_intent": sketch_intent,
+            "profile15_features": profile15_features,
             "ir": graph,
             "l0": l0,
             "l2": {"ok": False},
@@ -366,6 +368,7 @@ def run_fcstd_roundtrip(
             "output_kind": output_kind,
             "node_types": node_types,
             "sketch_intent": sketch_intent,
+            "profile15_features": profile15_features,
             "ir": graph,
             "l0": l0,
             "l2": {"ok": False},
@@ -390,6 +393,7 @@ def run_fcstd_roundtrip(
                 graph,
                 dataset="freecad_library",
                 validation_warnings=l0.get("warnings"),
+                validation_errors=l0.get("errors"),
                 design_intent_metrics=compiled.get("design_intent_metrics"),
             )
 
@@ -417,6 +421,7 @@ def run_fcstd_roundtrip(
         "output_kind": output_kind,
         "node_types": node_types,
         "sketch_intent": sketch_intent,
+        "profile15_features": profile15_features,
         "ir": graph,
         "l0": l0,
         "l2": {"ok": True},
