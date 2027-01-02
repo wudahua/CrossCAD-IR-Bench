@@ -1,0 +1,246 @@
+{
+  "b_transpiler_subreasons": [
+    {
+      "count": 2,
+      "dataset": "freecad_library",
+      "error_code": "GAP_UNSUPPORTED_FEATURE_TREE",
+      "sample_item_ids": [
+        "fc_043_t-slot_20x20_90_join",
+        "fc_056_led_holder_plug"
+      ]
+    }
+  ],
+  "by_dataset": {
+    "deepcad": {
+      "clean": 150,
+      "passed": 150,
+      "raw": 150
+    },
+    "freecad_library": {
+      "clean": 79,
+      "passed": 72,
+      "raw": 90
+    },
+    "fusion360_gallery": {
+      "clean": 58,
+      "passed": 55,
+      "raw": 60
+    }
+  },
+  "c_adapter_subreasons": [
+    {
+      "count": 5,
+      "dataset": "freecad_library",
+      "error_code": "BASELINE_FAIL",
+      "sample_item_ids": [
+        "fc_015_led_holder",
+        "fc_016_screw_m5x65_iso4762_",
+        "fc_028_sprocket_iso606_simp",
+        "fc_047_screw_m5x150_iso4762",
+        "fc_058_sprocket_iso606_simp"
+      ]
+    },
+    {
+      "count": 2,
+      "dataset": "fusion360_gallery",
+      "error_code": "OCCT_WIRE_OR_FACE_FAILED",
+      "sample_item_ids": [
+        "f360_133424_315bcaeb_0001",
+        "f360_133604_d1452929_0000"
+      ]
+    },
+    {
+      "count": 1,
+      "dataset": "fusion360_gallery",
+      "error_code": "BASELINE_ZERO_VOLUME",
+      "sample_item_ids": [
+        "f360_55216_d28562a7_0000"
+      ]
+    }
+  ],
+  "categories": {
+    "A_protocol_semantic": 0,
+    "B_transpiler_or_exporter": 2,
+    "C_adapter_or_kernel": 8,
+    "D_dirty_source_data": 13,
+    "INFRA_FETCH_ERROR": 0,
+    "PASS": 277
+  },
+  "funnel": {
+    "s1_transpiled": {
+      "clean_passed": 285,
+      "clean_rate": 0.993031,
+      "clean_total": 287,
+      "passed": 285,
+      "raw_rate": 0.95,
+      "raw_total": 300
+    },
+    "s2_l0_valid": {
+      "clean_passed": 285,
+      "clean_rate": 0.993031,
+      "clean_total": 287,
+      "passed": 285,
+      "raw_rate": 0.95,
+      "raw_total": 300
+    },
+    "s3_l2_compiled": {
+      "clean_passed": 285,
+      "clean_rate": 0.993031,
+      "clean_total": 287,
+      "passed": 285,
+      "raw_rate": 0.95,
+      "raw_total": 300
+    },
+    "s4_l3_reloaded_match": {
+      "clean_passed": 277,
+      "clean_rate": 0.965157,
+      "clean_total": 287,
+      "passed": 277,
+      "raw_rate": 0.923333,
+      "raw_total": 300
+    }
+  },
+  "node_coverage": {
+    "chamfer": {
+      "in_s4_pass_items": 4,
+      "total_occurrences": 4
+    },
+    "circular_pattern": {
+      "in_s4_pass_items": 1,
+      "total_occurrences": 3
+    },
+    "combine": {
+      "in_s4_pass_items": 2,
+      "total_occurrences": 6
+    },
+    "extrude": {
+      "in_s4_pass_items": 539,
+      "total_occurrences": 552
+    },
+    "linear_pattern": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 2
+    },
+    "loft": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 2
+    },
+    "mirror": {
+      "in_s4_pass_items": 3,
+      "total_occurrences": 3
+    },
+    "revolve": {
+      "in_s4_pass_items": 16,
+      "total_occurrences": 21
+    },
+    "sketch": {
+      "in_s4_pass_items": 555,
+      "total_occurrences": 581
+    },
+    "sweep": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 2
+    }
+  },
+  "occt_referee": {
+    "checked_items": 0,
+    "worst_symmetric_max_mm": null
+  },
+  "report_schema": "crosscad-bench-summary/1",
+  "self_heal_warnings": {},
+  "sketch_intent_coverage": {
+    "auxiliary_added": 6,
+    "by_dataset": {
+      "deepcad": {
+        "auxiliary_added": 0,
+        "constraints_exported": 0,
+        "constraints_retained": 0,
+        "constraints_rolled_back": 0,
+        "constraints_source": 0,
+        "dimensions_exported": 0,
+        "dimensions_retained": 0,
+        "dimensions_rolled_back": 0,
+        "dimensions_source": 0,
+        "dropped_external_relations": 0,
+        "dropped_unsupported_anchors": 0,
+        "fully_defined_sketches": 0,
+        "models_with_sketch_intent": 0,
+        "silent_unexported_count": 0,
+        "sketches_total": 302,
+        "source_intent_available": false,
+        "undeclared_vendor_field_count": 0
+      },
+      "freecad_library": {
+        "auxiliary_added": 6,
+        "constraints_exported": 1838,
+        "constraints_retained": 1835,
+        "constraints_rolled_back": 3,
+        "constraints_source": 1988,
+        "dimensions_exported": 514,
+        "dimensions_retained": 513,
+        "dimensions_rolled_back": 1,
+        "dimensions_source": 517,
+        "dropped_external_relations": 153,
+        "dropped_unsupported_anchors": 147,
+        "fully_defined_sketches": 36,
+        "models_with_sketch_intent": 67,
+        "silent_unexported_count": 0,
+        "sketches_total": 114,
+        "source_intent_available": true,
+        "undeclared_vendor_field_count": 0
+      },
+      "fusion360_gallery": {
+        "auxiliary_added": 0,
+        "constraints_exported": 0,
+        "constraints_retained": 0,
+        "constraints_rolled_back": 0,
+        "constraints_source": 0,
+        "dimensions_exported": 0,
+        "dimensions_retained": 0,
+        "dimensions_rolled_back": 0,
+        "dimensions_source": 0,
+        "dropped_external_relations": 0,
+        "dropped_unsupported_anchors": 0,
+        "fully_defined_sketches": 0,
+        "models_with_sketch_intent": 0,
+        "silent_unexported_count": 0,
+        "sketches_total": 165,
+        "source_intent_available": false,
+        "undeclared_vendor_field_count": 0
+      }
+    },
+    "constraints_exported": 1838,
+    "constraints_retained": 1835,
+    "constraints_rolled_back": 3,
+    "constraints_source": 1988,
+    "dimensions_exported": 514,
+    "dimensions_retained": 513,
+    "dimensions_rolled_back": 1,
+    "dimensions_source": 517,
+    "dropped_external_relations": 153,
+    "dropped_unsupported_anchors": 147,
+    "fully_defined_sketches": 36,
+    "models_with_sketch_intent": 67,
+    "silent_unexported_count": 0,
+    "sketches_total": 581,
+    "undeclared_vendor_field_count": 0
+  },
+  "totals": {
+    "clean_total": 287,
+    "dirty_excluded": 13,
+    "raw_total": 300
+  },
+  "triage_A_candidates": [],
+  "unsupported_feature_types": [
+    {
+      "count": 1,
+      "share_of_flagged": 0.5,
+      "type_id": "Part::FeaturePython"
+    },
+    {
+      "count": 1,
+      "share_of_flagged": 0.5,
+      "type_id": "dead_brep:Part::Feature"
+    }
+  ]
+}

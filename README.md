@@ -1,8 +1,8 @@
 # CrossCAD-IR-Bench
 
-[![ci-smoke](https://github.com/wudahua/CrossCAD-IR-Bench/actions/workflows/ci-smoke.yml/badge.svg)](https://github.com/wudahua/CrossCAD-IR-Bench/actions/workflows/ci-smoke.yml) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![CrossCAD-IR](https://img.shields.io/badge/CrossCAD--IR-v1.4.2-blue) ![MCP_FreeCAD_MechDog](https://img.shields.io/badge/FreeCAD--MCP-v0.5.1-orange) ![1000-model](https://img.shields.io/badge/1%2C000--model%20clean%20S4-96.78%25-brightgreen)
+[![ci-smoke](https://github.com/wudahua/CrossCAD-IR-Bench/actions/workflows/ci-smoke.yml/badge.svg)](https://github.com/wudahua/CrossCAD-IR-Bench/actions/workflows/ci-smoke.yml) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![CrossCAD-IR](https://img.shields.io/badge/CrossCAD--IR-v1.4.5-blue) ![MCP_FreeCAD_MechDog](https://img.shields.io/badge/FreeCAD--MCP-v0.6.4-orange) ![1000-model](https://img.shields.io/badge/1%2C000--model%20clean%20S4-96.67%25-brightgreen)
 
-当前已完成 **Phase 7.5（`BENCH-M5`）千件开源模型满血验收**：基于 [`CrossCAD-IR v1.4.2`](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.2) 与 [`MCP_FreeCAD_MechDog v0.5.1`](https://github.com/wudahua/MCP_FreeCAD_MechDog/releases/tag/v0.5.1)（`e31a513e`）+ FreeCAD `1.1.1` / OCCT `7.8.1`，完成 **`1,000` 件**分层抽样（`seed = 20261231`）无头长尾压测，有效清洁总通过率达 **`931/962 = 96.78%`**（`S1–S3` 合法编译率 **`960/962 = 99.79%`**）：**`DeepCAD 500/500 = 100.00%`**、**`Fusion 360 193/195 = 98.97%`**、社区野生 **`FreeCAD-library 238/267 = 89.14%`**（较 M4 `+74.10 pp`），全量 **`A_protocol_semantic = 0`**、`INFRA_FETCH_ERROR = 0`，并完成 `S12` 三核（CATIA CGM / SW Parasolid / FreeCAD OCCT）中立几何对拍。[千件终榜报告](reports/batch_1000_v142/SUMMARY.md) · [RFC-004 实证评估](reports/rfc004_empirical_assessment_v142.md) · [S12 三核裁判](reports/s12_occt_referee_v142.md) · [300 件基准](reports/batch_300_v142/SUMMARY.md) · [20 件烟测](reports/latest_smoke_20.md) · [数据集许可](DATASET_LICENSES.md)
+当前已完成 **Phase 8.6（`BENCH-M6`）防漏门禁与 2.0 草图意图千件基线复测**：基于 [`CrossCAD-IR v1.4.5`](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.4.5)（`5aa2cf79`）与 [`MCP_FreeCAD_MechDog v0.6.4`](https://github.com/wudahua/MCP_FreeCAD_MechDog/releases/tag/v0.6.4)（`01aff2bf`）+ FreeCAD `1.1.1` / OCCT `7.8.1`，全量启用最严 `verify_export(strict_intent=True, strict_fields=True)` 完成 **`1,000` 件**分层抽样（`seed = 20261231`，`13m41s`）：有效清洁总通过率 **`930/962 = 96.67%`**（较 M5 `931/962` 仅 `fc_085` 1 例 DogLeg 求解超时变化，并提前在 S1 拦截 2 例 `helix` 未声明字段），**`DeepCAD 500/500 = 100.00%`**、**`Fusion 360 193/195 = 98.97%`**、野生 **`FreeCAD-library 237/267 = 88.76%`**；首次产出 2.0 草图设计意图真实基线（`223` 件野生模型 / `400` 张草图 / `138` 全约束，约束 `6,300→5,855→5,571 / 6 RB`，尺寸 **`1,585→1,576→1,548 / 0 RB`**，**`SKETCH_INTENT_UNEXPORTED = 0`**，转译器 `UNDECLARED_VENDOR_FIELD = 0`，`A_protocol_semantic = 0`）。[v1.4.5 千件终榜](reports/batch_1000_v145/SUMMARY.md) · [M6 / RFC-004 实证评估](reports/rfc004_empirical_assessment_v145.md) · [v1.4.5 300 件基准](reports/batch_300_v145/SUMMARY.md) · [v1.4.2 历史千件终榜](reports/batch_1000_v142/SUMMARY.md) · [S12 三核裁判](reports/s12_occt_referee_v142.md) · [20 件烟测](reports/latest_smoke_20.md) · [数据集许可](DATASET_LICENSES.md)
 
 > 用 1,000 份真实开源参数化模型给 [`CrossCAD-IR`](https://github.com/wudahua/CrossCAD-IR) 做「无头全量体检」，并用第三方 **OCCT** 给四核互通结果做「中立几何裁决」——**零外部 CAD 模型入库**，每项结论都可复现、可审计。
 
@@ -33,36 +33,36 @@
 
 ### 1. 千件分层压测终榜（`sample_1000_seed20261231`）
 
-| 指标 | M3 (`v0.4.0`) | M4 (`v0.4.2`) | **M5 (`v0.5.1 @ e31a513e`)** | 总跃迁（M3→M5） |
-| --- | ---: | ---: | ---: | ---: |
-| 4 分片并发总耗时 | 12m59s | 11m58s | **16m13s** | +3m14s |
-| `S1_transpiled`（→`S3` 合法编译） | 695/1,000 (69.50%) | 749/1,000 (74.90%) | **960/962 (99.79% clean)** | **+265** |
-| **`S4_l3_reloaded_match` (Raw)** | 577/1,000 (57.70%) | 733/1,000 (73.30%) | **931/1,000 (93.10%)** | **+354 (+35.40 pp)** |
-| **`S4_l3_reloaded_match` (Clean)** | 577/961 (60.04%) | 733/961 (76.27%) | **931/962 (96.78%)** | **+354 (+36.74 pp)** |
-| **`DeepCAD` (500)** | 443/500 (88.60%) | 500/500 (100.00%) | **500/500 (100.00%)** | **+57 (+11.40 pp)** |
-| **`Fusion 360 Gallery` (200, CC-BY-NC-4.0)** | 134/200 (68.72% clean) | 193/195 (98.97% clean) | **193/195 (98.97% clean)** | **+59 (+30.25 pp)** |
-| **`FreeCAD-library` (300 @ `398e284626`)** | 0/266 (0.00% clean) | 40/266 (15.04% clean) | **238/267 (89.14% clean)** | **+238 (+89.14 pp)** |
-| `A_protocol_semantic` | 0 | 0 | **0** | 0 |
-| `B_transpiler_or_exporter` | 266 | 212 | **2** *(均为 `Part::FeaturePython`)* | **-264 (-99.25%)** |
-| `C_adapter_or_kernel` | 118 | 16 | **29** *(24 例 `BASELINE_FAIL`)* | **-89 (-75.42%)** |
-| `D_dirty_source_data` | 39 | 39 | **38** | -1 |
-| `INFRA_FETCH_ERROR` | 0 | 0 | **0** | 0 |
+| 指标 | M4 (`v0.4.2`) | M5 (`v1.4.2 / v0.5.1`) | **M6 (`v1.4.5 / v0.6.4`)** |
+| --- | ---: | ---: | ---: |
+| 4 分片并发总耗时 | 11m58s | 16m13s | **13m41s** |
+| `S1_transpiled`（→`S3` 合法编译） | 749/1,000 (74.90%) | 960/962 (99.79% clean) | **958/962 (99.58% clean)** |
+| **`S4_l3_reloaded_match` (Raw)** | 733/1,000 (73.30%) | 931/1,000 (93.10%) | **930/1,000 (93.00%)** |
+| **`S4_l3_reloaded_match` (Clean)** | 733/961 (76.27%) | 931/962 (96.78%) | **930/962 (96.67%)** |
+| **`DeepCAD` (500)** | 500/500 (100.00%) | 500/500 (100.00%) | **500/500 (100.00%)** |
+| **`Fusion 360 Gallery` (200, CC-BY-NC-4.0)** | 193/195 (98.97% clean) | 193/195 (98.97% clean) | **193/195 (98.97% clean)** |
+| **`FreeCAD-library` (300 @ `398e284626`)** | 40/266 (15.04% clean) | 238/267 (89.14% clean) | **237/267 (88.76% clean)** |
+| `A_protocol_semantic` | 0 | 0 | **0** |
+| `B_transpiler_or_exporter` | 212 | 2 | **4** *(2 `FeaturePython` + 2 `helix` 未声明字段)* |
+| `C_adapter_or_kernel` | 16 | 29 | **28** *(23 `BASELINE_FAIL` + 2 退化圆 + 3 其他)* |
+| `D_dirty_source_data` | 39 | 38 | **38** |
+| `INFRA_FETCH_ERROR` | 0 | 0 | **0** |
 
-> 活跃节点覆盖已由 M4 的 `7` 类扩展至 **`14` 类**：`sketch (2051/2157)`、`extrude (1991/2063)`、`revolve (60/84)`、`chamfer (10/21)`、`fillet (8/8)`、`combine (7/20)`、`mirror (3/3)`、`mirror_body (1/1)`、`circular_pattern (1/11)`、`sweep (0/4)`、`helix (0/2)`、`linear_pattern (0/2)`、`loft (0/2)`、`hole (0/1)`。明细见 [reports/batch_1000_v142/SUMMARY.md](reports/batch_1000_v142/SUMMARY.md)。
+> **2.0 草图设计意图真实基线（`FreeCAD-library` `sample_1000`）**：`223` 件带意图模型 / `400` 张草图（`138` 全约束），约束 `6,300 → 5,855 (92.94%) → 5,571 (95.15%) / 6 RB`，驱动尺寸 **`1,585 → 1,576 (99.43%) → 1,548 (98.22%) / 0 RB`**，`Drop Ext=454`、`Drop Unsup=441`、`SKETCH_INTENT_UNEXPORTED=0`（`DeepCAD` / `Fusion 360` 诚实标注 `source_intent_available: false`）。明细见 [reports/batch_1000_v145/SUMMARY.md](reports/batch_1000_v145/SUMMARY.md) 与 [reports/rfc004_empirical_assessment_v145.md](reports/rfc004_empirical_assessment_v145.md)（历史 `v1.4.2` 终榜保留只读于 [reports/batch_1000_v142/SUMMARY.md](reports/batch_1000_v142/SUMMARY.md)）。
 
-### 2. 300 件固定基准四阶段演进（`M2 → M3 → M4 → M5`）
+### 2. 300 件固定基准五阶段演进（`M2 → M6`）
 
-| 基准 | M2 (`97ade746`) | M3 (`v0.4.0`) | M4 (`v0.4.2`) | **M5 (`v0.5.1`)** |
-| --- | ---: | ---: | ---: | ---: |
-| `sample_300` Clean `S4` | 144/289 (49.83%) | 172/287 (59.93%) | 215/287 (74.91%) | **277/287 (96.52%)** |
-| `FreeCAD-library` (90) | 0/79 (0.00%) | 0/79 (0.00%) | 10/79 (12.66%) | **72/79 (91.14%)** |
-| `DeepCAD` (150) / `Fusion` (60) | 112 / 32 | 134 / 38 | 150 / 55 | **150/150 / 55/58** |
+| 基准 | M2 (`97ade746`) | M3 (`v0.4.0`) | M4 (`v0.4.2`) | M5 (`v1.4.2 / v0.5.1`) | **M6 (`v1.4.5 / v0.6.4`)** |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `sample_300` Clean `S4` | 144/289 (49.83%) | 172/287 (59.93%) | 215/287 (74.91%) | 277/287 (96.52%) | **277/287 (96.52%)** |
+| `FreeCAD-library` (90) | 0/79 (0.00%) | 0/79 (0.00%) | 10/79 (12.66%) | 72/79 (91.14%) | **72/79 (91.14%)** |
+| `DeepCAD` (150) / `Fusion` (60) | 112 / 32 | 134 / 38 | 150 / 55 | 150/150 / 55/58 | **150/150 / 55/58** |
 
-明细见 [reports/batch_300_v142/SUMMARY.md](reports/batch_300_v142/SUMMARY.md)。
+明细见 [reports/batch_300_v145/SUMMARY.md](reports/batch_300_v145/SUMMARY.md)（历史只读：[reports/batch_300_v142/SUMMARY.md](reports/batch_300_v142/SUMMARY.md)）。
 
 ### 3. `S12` 三核中立裁判与 `20` 件内置烟测
 
-- **`20` 件 MIT 合成烟测（`v0.5.1`）**：[reports/latest_smoke_20.md](reports/latest_smoke_20.md) — `S1`–`S4` **`20/20`** 全绿 + OCCT 双向偏差 `< 0.01 mm`（字节级零漂移）。
+- **`20` 件 MIT 合成烟测（`v1.4.5 / v0.6.4`）**：[reports/latest_smoke_20.md](reports/latest_smoke_20.md) — `S1`–`S4` **`20/20`** 全绿 + OCCT 双向偏差 `< 0.01 mm`（含 `Sketch Design Intent Coverage (2.0)` 表，字节级零漂移）。
 - **`S12` 三核 OCCT 几何对拍**：[reports/s12_occt_referee_v142.md](reports/s12_occt_referee_v142.md) — CATIA CGM vs SW Parasolid vs FreeCAD OCCT：`no_window` 与 `circular_window` 差异 `< 0.02 mm³`；唯独 6 点闭合周期三次样条出现内核参数化分化（`16,855.92 < 16,868.18 < 16,873.11 mm³`），已沉淀为 MIT 洁净室候选 [`cand_01_periodic_cubic_spline.json`](manifests/rfc004_candidates/cand_01_periodic_cubic_spline.json)。
 
 ---
@@ -119,10 +119,11 @@ uv run crosscad-bench report \
 
 | 我想… | 查看文档 |
 | --- | --- |
-| 查看 1,000 件终榜与 14 类节点覆盖明细 | [reports/batch_1000_v142/SUMMARY.md](reports/batch_1000_v142/SUMMARY.md) |
-| 阅读 `M2 → M5` 跃迁与是否开启 `RFC-004` 的实证结论 | [reports/rfc004_empirical_assessment_v142.md](reports/rfc004_empirical_assessment_v142.md) |
+| 查看 `v1.4.5` 1,000 件终榜与 2.0 草图意图覆盖基线 | [reports/batch_1000_v145/SUMMARY.md](reports/batch_1000_v145/SUMMARY.md) |
+| 阅读 `M6` 防漏门禁审计与 `RFC-004` Stage 1 实证评估 | [reports/rfc004_empirical_assessment_v145.md](reports/rfc004_empirical_assessment_v145.md) |
 | 查看 `S12` 三核（CGM / Parasolid / OCCT）几何对拍报告 | [reports/s12_occt_referee_v142.md](reports/s12_occt_referee_v142.md) |
-| 查看 300 件固定基准报告 / 20 件烟测报告 | [reports/batch_300_v142/SUMMARY.md](reports/batch_300_v142/SUMMARY.md)、[reports/latest_smoke_20.md](reports/latest_smoke_20.md) |
+| 查看 `v1.4.5` 300 件固定基准 / 20 件烟测报告 | [reports/batch_300_v145/SUMMARY.md](reports/batch_300_v145/SUMMARY.md)、[reports/latest_smoke_20.md](reports/latest_smoke_20.md) |
+| 查看 `v1.4.2` 历史只读千件终榜与评估报告 | [reports/batch_1000_v142/SUMMARY.md](reports/batch_1000_v142/SUMMARY.md)、[reports/rfc004_empirical_assessment_v142.md](reports/rfc004_empirical_assessment_v142.md) |
 | 查看 `RFC-004` MIT 洁净室最小复现候选夹具 | [manifests/rfc004_candidates/README.md](manifests/rfc004_candidates/README.md) |
 | 了解外部数据集来源、许可限制与引用规范 | [DATASET_LICENSES.md](DATASET_LICENSES.md) |
 | 阅读开发红线、本地校验与跨仓异步协同约定 | [AGENTS.md](AGENTS.md) |
@@ -136,6 +137,7 @@ uv run crosscad-bench report \
 - **M3（已完成）**：升至 `MCP_FreeCAD_MechDog v0.4.0`，消除 `multi_region_subloop` 假阳性，新增 `C_adapter_or_kernel` 子原因聚类，完成首轮千件全量跑批。
 - **M4（已完成）**：升至 `v0.4.2`，接入 `GAP_BREP_ONLY_NO_FEATURE_TREE` / `GAP_UNSUPPORTED_FEATURE_TREE` 诊断，达 `733/1,000`（`DeepCAD 500/500`、`Fusion 193/195`、`FreeCAD-library 40/266`），发布 `RFC-004` 评估报告与 MIT 候选夹具。
 - **M5（已完成 · Phase 7.5 结项）**：修复 `_PROBE_SCRIPT` 仅计根实体体积并新增 `b_transpiler_subreasons` 可观测性，定位并驱动上游 `v0.5.1` 修复 `Part::Extrusion` `Dir.Length` 回退与旧链基体先导，推动 `FreeCAD-library` 从 **`15.04% → 89.14%`**（`238/267`）、千件总榜从 **`76.27% → 96.78%`**（`931/962`，`B: 212 → 2`，`A: 0`，`INFRA: 0`）。
+- **M6（已完成 · Phase 8.6 交卷）**：升锁 `crosscad-ir@v1.4.5` + `MCP_FreeCAD_MechDog@v0.6.4`，全量开启 `verify_export(strict_intent=True, strict_fields=True)` 并上线 `sketch_intent_coverage` 聚合统计；复跑千件（`13m41s`，`930/962 = 96.67%`、`SKETCH_INTENT_UNEXPORTED=0`），产出 2.0 草图意图真实基线（`223` 模型 / `400` 草图 / 驱动尺寸保留率 `98.22%` / `0 RB`），精准披露 `fc_085` DogLeg 超时及 `fc_219`/`fc_225` `helix` 未声明字段。
 
 ---
 

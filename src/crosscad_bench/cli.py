@@ -109,6 +109,19 @@ def _run_one_item(
         try:
             rt = run_fcstd_roundtrip(src_path, timeout=timeout)
         except TranspilerError as exc:
+            sketch_intent = None
+            if exc.subcode in ("EXPORT_SILENT_INTENT_LOSS", "SKETCH_INTENT_UNEXPORTED"):
+                sketch_intent = {
+                    "source_intent_available": True,
+                    "has_sketch_intent": False,
+                    "silent_unexported_count": 1,
+                }
+            elif exc.subcode in ("EXPORT_UNDECLARED_VENDOR_FIELD", "UNDECLARED_VENDOR_FIELD"):
+                sketch_intent = {
+                    "source_intent_available": True,
+                    "has_sketch_intent": False,
+                    "undeclared_vendor_field_count": 1,
+                }
             rec = {
                 "item_id": item_id,
                 "dataset": dataset,
@@ -121,6 +134,8 @@ def _run_one_item(
                 "error_detail": exc.message,
                 "unsupported_types": exc.unsupported_types,
             }
+            if sketch_intent is not None:
+                rec["sketch_intent"] = sketch_intent
             rec["triage_category"] = classify_record(rec)
             return rec
         except Exception as exc:  # noqa: BLE001
@@ -148,6 +163,7 @@ def _run_one_item(
             "s4_l3_reloaded_match": ok_s4,
             "output_kind": rt.get("output_kind"),
             "node_types": rt.get("node_types") or {},
+            "sketch_intent": rt.get("sketch_intent") or {},
             "l3_verdict": cmp_v,
             "error_stage": rt.get("error_stage"),
             "error_code": rt.get("error_code"),

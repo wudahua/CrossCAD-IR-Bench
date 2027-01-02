@@ -380,6 +380,7 @@ def transpile_parts_json(
     }
     meta = {
         "source_format": source_format,
+        "source_intent_available": False,
         "schema_variant": "parts_json",
         "scale_to_m": scale_to_m,
         "feature_count": step_idx,

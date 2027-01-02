@@ -33,6 +33,59 @@ def _rate(num: int, den: int) -> float:
     return round(num / den, 6)
 
 
+_INTENT_SUM_KEYS = (
+    "sketches_total",
+    "fully_defined_sketches",
+    "constraints_source",
+    "constraints_exported",
+    "constraints_retained",
+    "constraints_rolled_back",
+    "dimensions_source",
+    "dimensions_exported",
+    "dimensions_retained",
+    "dimensions_rolled_back",
+    "dropped_external_relations",
+    "dropped_unsupported_anchors",
+    "auxiliary_added",
+    "silent_unexported_count",
+    "undeclared_vendor_field_count",
+)
+
+
+def _empty_intent_bucket() -> dict[str, int]:
+    return {"models_with_sketch_intent": 0, **{k: 0 for k in _INTENT_SUM_KEYS}}
+
+
+def _aggregate_sketch_intent_coverage(records: list[dict[str, Any]]) -> dict[str, Any]:
+    totals = _empty_intent_bucket()
+    by_ds: dict[str, dict[str, Any]] = {}
+    for r in records:
+        ds = str(r.get("dataset") or "unknown")
+        b = by_ds.get(ds)
+        if b is None:
+            b = {
+                "source_intent_available": (ds == "freecad_library"),
+                **_empty_intent_bucket(),
+            }
+            by_ds[ds] = b
+        si = r.get("sketch_intent")
+        if not isinstance(si, dict):
+            continue
+        if si.get("source_intent_available"):
+            b["source_intent_available"] = True
+        if si.get("has_sketch_intent"):
+            totals["models_with_sketch_intent"] += 1
+            b["models_with_sketch_intent"] += 1
+        for k in _INTENT_SUM_KEYS:
+            val = int(si.get(k) or 0)
+            totals[k] += val
+            b[k] += val
+    return {
+        **totals,
+        "by_dataset": {k: by_ds[k] for k in sorted(by_ds)},
+    }
+
+
 def build_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
     """Compute deterministic 4-stage funnel metrics, dual denominators, and coverage."""
     annotated = sorted(
@@ -110,6 +163,7 @@ def build_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         "categories": categories,
         "by_dataset": by_dataset,
         "node_coverage": node_coverage,
+        "sketch_intent_coverage": _aggregate_sketch_intent_coverage(annotated),
         "self_heal_warnings": self_heal,
         "occt_referee": referee_stats,
         "unsupported_feature_types": count_unsupported_feature_types(annotated, top_k=20),
@@ -205,6 +259,35 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             lines.append(f"| `{ntype}` | {info['total_occurrences']} | {info['in_s4_pass_items']} |")
     else:
         lines.append("| *(none)* | 0 | 0 |")
+
+    lines.extend([
+        "",
+        "## Sketch Design Intent Coverage (2.0)",
+        "",
+    ])
+    sic = summary.get("sketch_intent_coverage") or {}
+    sic_ds = sic.get("by_dataset") or {}
+    if sic_ds:
+        lines.extend([
+            "| Dataset | `source_intent_available` | Models w/ Intent | Sketches (FD) | Constraints (Src→Exp→Ret / RB) | Dimensions (Src→Exp→Ret / RB) | Drop Ext | Drop Unsup | Silent Unexp | Undecl Field |",
+            "| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ])
+        for ds, info in sic_ds.items():
+            lines.append(
+                f"| `{ds}` | `{str(bool(info.get('source_intent_available'))).lower()}` | "
+                f"{info.get('models_with_sketch_intent', 0)} | "
+                f"{info.get('sketches_total', 0)} ({info.get('fully_defined_sketches', 0)}) | "
+                f"{info.get('constraints_source', 0)}→{info.get('constraints_exported', 0)}→"
+                f"{info.get('constraints_retained', 0)} / {info.get('constraints_rolled_back', 0)} | "
+                f"{info.get('dimensions_source', 0)}→{info.get('dimensions_exported', 0)}→"
+                f"{info.get('dimensions_retained', 0)} / {info.get('dimensions_rolled_back', 0)} | "
+                f"{info.get('dropped_external_relations', 0)} | "
+                f"{info.get('dropped_unsupported_anchors', 0)} | "
+                f"{info.get('silent_unexported_count', 0)} | "
+                f"{info.get('undeclared_vendor_field_count', 0)} |"
+            )
+    else:
+        lines.append("No sketch design intent telemetry recorded in this run.")
 
     if summary["self_heal_warnings"]:
         lines.extend(["", "## `self_heal_check` Warnings", ""])

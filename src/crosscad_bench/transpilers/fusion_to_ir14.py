@@ -273,6 +273,7 @@ def transpile_fusion360(
     }
     meta = {
         "source_format": "fusion360_gallery",
+        "source_intent_available": False,
         "scale_to_m": scale_to_m,
         "feature_count": step_idx,
     }
