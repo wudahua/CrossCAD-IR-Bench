@@ -164,6 +164,7 @@ def _run_one_item(
             "output_kind": rt.get("output_kind"),
             "node_types": rt.get("node_types") or {},
             "sketch_intent": rt.get("sketch_intent") or {},
+            "profile15_features": rt.get("profile15_features") or {},
             "l3_verdict": cmp_v,
             "error_stage": rt.get("error_stage"),
             "error_code": rt.get("error_code"),

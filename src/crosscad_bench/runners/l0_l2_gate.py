@@ -101,14 +101,89 @@ def extract_sketch_intent_metrics(
     }
 
 
+def extract_profile15_metrics(graph: dict[str, Any] | None) -> dict[str, Any]:
+    """Extract deterministic Profile 1.5.0 feature adoption counters for one model record."""
+    g = graph if isinstance(graph, dict) else {}
+    sv = str(g.get("schema_version") or "")
+    nodes = [n for n in (g.get("nodes") or []) if isinstance(n, dict)]
+
+    virtual_sharp_refs = 0
+    edge_anchor_full_loop = 0
+    edge_anchor_adjacent_normals = 0
+    extrude_two_sided = 0
+    extrude_draft_outer_cut = 0
+    extrude_region_anchors = 0
+    base_brep_nodes = 0
+
+    for node in nodes:
+        ntype = str(node.get("type") or "")
+        if ntype == "sketch":
+            for coll_key in ("constraints", "dimensions"):
+                items = node.get(coll_key)
+                if not isinstance(items, list):
+                    continue
+                for item in items:
+                    if not isinstance(item, dict):
+                        continue
+                    refs = item.get("refs")
+                    if not isinstance(refs, list):
+                        continue
+                    for ref in refs:
+                        if isinstance(ref, dict) and "virtual_sharp" in ref:
+                            virtual_sharp_refs += 1
+        elif ntype == "extrude":
+            if (
+                node.get("end2") is not None
+                or node.get("depth2") is not None
+                or node.get("thin_type") == "two_direction"
+                or node.get("thin_thickness2") is not None
+            ):
+                extrude_two_sided += 1
+            da = node.get("draft_angle")
+            has_draft = isinstance(da, (int, float)) and not isinstance(da, bool) and float(da) > 0.0
+            if has_draft or node.get("flip_side_to_cut") is True:
+                extrude_draft_outer_cut += 1
+            ra = node.get("region_anchors")
+            if isinstance(ra, list) and len(ra) > 0:
+                extrude_region_anchors += 1
+        elif ntype == "base_brep":
+            base_brep_nodes += 1
+
+        edges = node.get("edges")
+        if isinstance(edges, list):
+            for edge in edges:
+                if not isinstance(edge, dict):
+                    continue
+                if edge.get("full_loop") is True:
+                    edge_anchor_full_loop += 1
+                adj = edge.get("adjacent_normals")
+                if isinstance(adj, list) and len(adj) > 0:
+                    edge_anchor_adjacent_normals += 1
+
+    return {
+        "schema_version": sv,
+        "is_schema_15": sv.startswith("crosscad-ir/1.5"),
+        "virtual_sharp_refs": virtual_sharp_refs,
+        "edge_anchor_full_loop": edge_anchor_full_loop,
+        "edge_anchor_adjacent_normals": edge_anchor_adjacent_normals,
+        "extrude_two_sided": extrude_two_sided,
+        "extrude_draft_outer_cut": extrude_draft_outer_cut,
+        "extrude_region_anchors": extrude_region_anchors,
+        "base_brep_nodes": base_brep_nodes,
+    }
+
+
 def run_l0_gate(
     graph: dict[str, Any],
     *,
-    profile: str = "1.4",
+    profile: str | None = None,
     strict_intent: bool = True,
     strict_fields: bool = True,
 ) -> dict[str, Any]:
     """Run offline CrossCAD-IR L0 + strict `verify_export` gate."""
+    if profile is None:
+        sv = str((graph or {}).get("schema_version") or "")
+        profile = "1.5" if sv.startswith("crosscad-ir/1.5") else "1.4"
     ve = cx.verify_export(
         graph,
         profile=profile,
