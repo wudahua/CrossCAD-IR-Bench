@@ -28,7 +28,7 @@ dependencies = [
 
 [project.optional-dependencies]
 freecad = [
-  "freecad-mcp @ git+https://github.com/wudahua/MCP_FreeCAD_MechDog@4ac1cee37c19cf8bbd3f8b8369e21f357d76e36e ; python_version >= '3.12'",
+  "freecad-mcp @ git+https://github.com/wudahua/MCP_FreeCAD_MechDog@618c4e6457aa1a5412c342c4643990edb1a1627a ; python_version >= '3.12'",
 ]
 hf = [
   "huggingface_hub>=0.24",
