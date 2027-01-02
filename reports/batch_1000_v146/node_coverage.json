@@ -1,0 +1,58 @@
+{
+  "chamfer": {
+    "in_s4_pass_items": 10,
+    "total_occurrences": 21
+  },
+  "circular_pattern": {
+    "in_s4_pass_items": 1,
+    "total_occurrences": 11
+  },
+  "combine": {
+    "in_s4_pass_items": 7,
+    "total_occurrences": 20
+  },
+  "extrude": {
+    "in_s4_pass_items": 1991,
+    "total_occurrences": 2063
+  },
+  "fillet": {
+    "in_s4_pass_items": 8,
+    "total_occurrences": 8
+  },
+  "helix": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 2
+  },
+  "hole": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 1
+  },
+  "linear_pattern": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 2
+  },
+  "loft": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 2
+  },
+  "mirror": {
+    "in_s4_pass_items": 3,
+    "total_occurrences": 3
+  },
+  "mirror_body": {
+    "in_s4_pass_items": 1,
+    "total_occurrences": 1
+  },
+  "revolve": {
+    "in_s4_pass_items": 60,
+    "total_occurrences": 84
+  },
+  "sketch": {
+    "in_s4_pass_items": 2051,
+    "total_occurrences": 2159
+  },
+  "sweep": {
+    "in_s4_pass_items": 0,
+    "total_occurrences": 4
+  }
+}

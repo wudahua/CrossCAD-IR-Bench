@@ -22,13 +22,13 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
 ]
 dependencies = [
-  "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.5",
+  "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.6",
   "jsonschema>=4.20,<5",
 ]
 
 [project.optional-dependencies]
 freecad = [
-  "freecad-mcp @ git+https://github.com/wudahua/MCP_FreeCAD_MechDog@01aff2bf727e086c32b82fc1b91a5307debcc4f6 ; python_version >= '3.12'",
+  "freecad-mcp @ git+https://github.com/wudahua/MCP_FreeCAD_MechDog@4ac1cee37c19cf8bbd3f8b8369e21f357d76e36e ; python_version >= '3.12'",
 ]
 hf = [
   "huggingface_hub>=0.24",
@@ -53,7 +53,7 @@ packages = ["src/crosscad_bench"]
 
 [tool.uv]
 override-dependencies = [
-  "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.5",
+  "crosscad-ir @ git+https://github.com/wudahua/CrossCAD-IR@v1.4.6",
 ]
 
 [tool.pytest.ini_options]
