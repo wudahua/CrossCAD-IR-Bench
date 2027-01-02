@@ -11,7 +11,7 @@ from typing import Any
 import crosscad_ir.baseline as cx_baseline
 
 from ..referee.occt_referee import resolve_freecadcmd, run_occt_referee
-from .l0_l2_gate import run_l0_gate, run_l2_gate
+from .l0_l2_gate import extract_sketch_intent_metrics, run_l0_gate, run_l2_gate
 
 _EXPORT_STEP_SCRIPT = r"""
 import sys, FreeCAD, Part
@@ -123,6 +123,21 @@ def _sanitize_detail(text: str, limit: int = 400) -> str:
     return tail[:limit]
 
 
+_STRUCTURED_FAIL_CLOSED_CODES = frozenset(
+    {
+        "GAP_UNSUPPORTED_SUBMODE",
+        "OCCT_FILLET_TOPOLOGY_ERROR",
+        "REGION_ANCHOR_NOT_FOUND",
+        "ASSEMBLY_COMPONENT_FAILED",
+        "CROSSCAD_GAP_REJECTED",
+        "EXPORT_UNDECLARED_VENDOR_FIELD",
+        "EXPORT_SILENT_INTENT_LOSS",
+        "UNDECLARED_VENDOR_FIELD",
+        "SKETCH_INTENT_UNEXPORTED",
+    }
+)
+
+
 def _classify_l3_error(compiled: dict[str, Any]) -> tuple[str, str]:
     """Classify FreeCADCmd L3 build failures into deterministic sub-reason codes."""
     if compiled.get("timed_out"):
@@ -136,6 +151,12 @@ def _classify_l3_error(compiled: dict[str, Any]) -> tuple[str, str]:
     combined = f"{compiled.get('output') or ''}\n{compiled.get('error') or ''}"
     low = combined.lower()
     detail = _sanitize_detail(combined)
+
+    upstream_code = str(compiled.get("error_code") or "").strip()
+    if upstream_code in _STRUCTURED_FAIL_CLOSED_CODES:
+        return upstream_code, detail or upstream_code
+    if compiled.get("degraded"):
+        return upstream_code or "DEGRADED_REBUILD", detail or "degraded rebuild"
 
     if "compound' object has no attribute 'centerofmass" in low or "centerofmass" in low and "compound" in low:
         return "OCCT_COMPOUND_CENTER_OF_MASS_BUG", detail
@@ -200,11 +221,18 @@ def run_isolated_l3(
         "referee_p95_mm": None,
     }
 
-    # S2: L0 offline validation
-    l0 = run_l0_gate(graph, profile="1.4")
+    # S2: L0 offline validation + strict verify_export
+    l0 = run_l0_gate(graph, profile="1.4", strict_intent=True, strict_fields=True)
     record["output_kind"] = l0["output_kind"]
     record["node_types"] = l0["node_types"]
     record["self_heal_warnings"] = l0["self_heal_warnings"]
+    record["sketch_intent"] = extract_sketch_intent_metrics(
+        graph,
+        dataset=dataset,
+        validation_warnings=l0.get("warnings"),
+        validation_errors=l0.get("errors"),
+        design_intent_metrics=None,
+    )
     if not l0["ok"]:
         first_err = l0["errors"][0] if l0["errors"] else {"code": "L0_INVALID", "message": "L0 validation failed"}
         record["error_stage"] = "S2_l0"
@@ -259,6 +287,14 @@ def run_isolated_l3(
             record["error_code"] = "SUBPROCESS_EXCEPTION"
             record["error_detail"] = str(exc)[:500]
             return record
+
+        if isinstance(compiled.get("design_intent_metrics"), dict):
+            record["sketch_intent"] = extract_sketch_intent_metrics(
+                graph,
+                dataset=dataset,
+                validation_warnings=l0.get("warnings"),
+                design_intent_metrics=compiled.get("design_intent_metrics"),
+            )
 
         if not compiled.get("ok"):
             err_code, err_detail = _classify_l3_error(compiled)

@@ -12,6 +12,7 @@ import crosscad_ir as cx
 import crosscad_ir.baseline as cx_baseline
 
 from ..runners.headless_freecad_l3 import _classify_l3_error, resolve_freecadcmd
+from ..runners.l0_l2_gate import extract_sketch_intent_metrics, run_l0_gate
 from .errors import DirtySourceDataError, ProtocolSemanticGapError, TranspilerGapError
 
 PROTOCOL_GAP_FC_TYPES = frozenset(
@@ -322,10 +323,17 @@ def run_fcstd_roundtrip(
             )
         raise TranspilerGapError(exp_code, exp_msg, unsupported_types=unsupported)
     graph = exported["ir"]
-    l0 = cx.validate(graph, profile="1.4").to_dict()
+    l0 = run_l0_gate(graph, profile="1.4", strict_intent=True, strict_fields=True)
     nodes = [n for n in (graph.get("nodes") or []) if isinstance(n, dict)]
     node_types = dict(sorted(Counter(str(n.get("type", "unknown")) for n in nodes).items()))
     output_kind = probe.get("output_kind") or cx_baseline.infer_graph_output_kind(graph)
+    sketch_intent = extract_sketch_intent_metrics(
+        graph,
+        dataset="freecad_library",
+        validation_warnings=l0.get("warnings"),
+        validation_errors=l0.get("errors"),
+        design_intent_metrics=None,
+    )
 
     if not l0.get("ok"):
         first_err = (l0.get("errors") or [{}])[0]
@@ -333,6 +341,7 @@ def run_fcstd_roundtrip(
             "probe": probe,
             "output_kind": output_kind,
             "node_types": node_types,
+            "sketch_intent": sketch_intent,
             "ir": graph,
             "l0": l0,
             "l2": {"ok": False},
@@ -356,6 +365,7 @@ def run_fcstd_roundtrip(
             "probe": probe,
             "output_kind": output_kind,
             "node_types": node_types,
+            "sketch_intent": sketch_intent,
             "ir": graph,
             "l0": l0,
             "l2": {"ok": False},
@@ -374,6 +384,14 @@ def run_fcstd_roundtrip(
             compiled = {"ok": False, "timed_out": True, "error": f"compile timed out after {timeout:g}s"}
         except Exception as exc:  # noqa: BLE001
             compiled = {"ok": False, "error": str(exc)[:300]}
+
+        if isinstance(compiled.get("design_intent_metrics"), dict):
+            sketch_intent = extract_sketch_intent_metrics(
+                graph,
+                dataset="freecad_library",
+                validation_warnings=l0.get("warnings"),
+                design_intent_metrics=compiled.get("design_intent_metrics"),
+            )
 
         cmp_result = None
         if compiled.get("ok") and probe.get("baseline") and compiled.get("baseline"):
@@ -398,6 +416,7 @@ def run_fcstd_roundtrip(
         "probe": probe,
         "output_kind": output_kind,
         "node_types": node_types,
+        "sketch_intent": sketch_intent,
         "ir": graph,
         "l0": l0,
         "l2": {"ok": True},

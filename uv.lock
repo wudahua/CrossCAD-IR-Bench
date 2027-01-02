@@ -15,7 +15,7 @@ resolution-markers = [
 ]
 
 [manifest]
-overrides = [{ name = "crosscad-ir", git = "https://github.com/wudahua/CrossCAD-IR?rev=v1.4.2" }]
+overrides = [{ name = "crosscad-ir", git = "https://github.com/wudahua/CrossCAD-IR?rev=v1.4.5" }]
 
 [[package]]
 name = "annotated-doc"
@@ -244,8 +244,8 @@ hf = [
 
 [package.metadata]
 requires-dist = [
-    { name = "crosscad-ir", git = "https://github.com/wudahua/CrossCAD-IR?rev=v1.4.2" },
-    { name = "freecad-mcp", marker = "python_full_version >= '3.12' and extra == 'freecad'", git = "https://github.com/wudahua/MCP_FreeCAD_MechDog?rev=e31a513e20efb882973274dc315a28169c29158e" },
+    { name = "crosscad-ir", git = "https://github.com/wudahua/CrossCAD-IR?rev=v1.4.5" },
+    { name = "freecad-mcp", marker = "python_full_version >= '3.12' and extra == 'freecad'", git = "https://github.com/wudahua/MCP_FreeCAD_MechDog?rev=01aff2bf727e086c32b82fc1b91a5307debcc4f6" },
     { name = "huggingface-hub", marker = "extra == 'hf'", specifier = ">=0.24" },
     { name = "jsonschema", specifier = ">=4.20,<5" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8,<10" },
@@ -254,8 +254,8 @@ provides-extras = ["freecad", "hf", "dev"]
 
 [[package]]
 name = "crosscad-ir"
-version = "1.4.2"
-source = { git = "https://github.com/wudahua/CrossCAD-IR?rev=v1.4.2#9d41e060f195fd8950ad3e2e2e2798e9022e9a69" }
+version = "1.4.5"
+source = { git = "https://github.com/wudahua/CrossCAD-IR?rev=v1.4.5#5aa2cf794f90394cad986c5ed7f8f89a6630a21c" }
 dependencies = [
     { name = "jsonschema" },
 ]
@@ -378,8 +378,8 @@ wheels = [
 
 [[package]]
 name = "freecad-mcp"
-version = "0.5.1"
-source = { git = "https://github.com/wudahua/MCP_FreeCAD_MechDog?rev=e31a513e20efb882973274dc315a28169c29158e#e31a513e20efb882973274dc315a28169c29158e" }
+version = "0.6.4"
+source = { git = "https://github.com/wudahua/MCP_FreeCAD_MechDog?rev=01aff2bf727e086c32b82fc1b91a5307debcc4f6#01aff2bf727e086c32b82fc1b91a5307debcc4f6" }
 dependencies = [
     { name = "anyio", version = "4.17.0", source = { registry = "https://pypi.org/simple" } },
     { name = "certifi" },

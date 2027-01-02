@@ -204,25 +204,3 @@ def cluster_c_subreasons(records: list[dict[str, Any]], *, top_k: int = 15) -> l
         }
         for (code, dataset), count in ranked
     ]
-
-
-def count_unsupported_feature_types(records: list[dict[str, Any]], *, top_k: int = 20) -> list[dict[str, Any]]:
-    """Aggregate `unsupported_types` reported by `GAP_UNSUPPORTED_FEATURE_TREE` diagnostics."""
-    counts: Counter[str] = Counter()
-    total_flagged = 0
-    for rec in records:
-        utypes = rec.get("unsupported_types") or []
-        if not utypes:
-            continue
-        total_flagged += 1
-        for ut in sorted({str(t) for t in utypes if str(t).strip()}):
-            counts[ut] += 1
-    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:top_k]
-    return [
-        {
-            "type_id": type_id,
-            "count": count,
-            "share_of_flagged": round(count / total_flagged, 6) if total_flagged > 0 else 0.0,
-        }
-        for type_id, count in ranked
-    ]

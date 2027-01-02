@@ -51,6 +51,12 @@
 | `surface_planar` | 2 | 2 |
 | `thicken` | 1 | 1 |
 
+## Sketch Design Intent Coverage (2.0)
+
+| Dataset | `source_intent_available` | Models w/ Intent | Sketches (FD) | Constraints (Src→Exp→Ret / RB) | Dimensions (Src→Exp→Ret / RB) | Drop Ext | Drop Unsup | Silent Unexp | Undecl Field |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `synthetic_mit` | `false` | 0 | 19 (0) | 0→0→0 / 0 | 0→0→0 / 0 | 0 | 0 | 0 | 0 |
+
 ## `B_transpiler_or_exporter` Failure Sub-Reason Breakdown
 
 No `B_transpiler_or_exporter` failures recorded in this run.

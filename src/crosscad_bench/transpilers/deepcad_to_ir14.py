@@ -423,6 +423,7 @@ def transpile_deepcad(
     }
     meta = {
         "source_format": "deepcad",
+        "source_intent_available": False,
         "scale_to_m": scale_to_m,
         "feature_count": step_idx,
         "two_sides_splits": two_sides_splits,
