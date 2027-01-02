@@ -1,8 +1,8 @@
 # CrossCAD-IR-Bench
 
-[![ci-smoke](https://github.com/wudahua/CrossCAD-IR-Bench/actions/workflows/ci-smoke.yml/badge.svg)](https://github.com/wudahua/CrossCAD-IR-Bench/actions/workflows/ci-smoke.yml) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![CrossCAD-IR](https://img.shields.io/badge/CrossCAD--IR-v1.5.0-blue) ![MCP_FreeCAD_MechDog](https://img.shields.io/badge/FreeCAD--MCP-v0.7.0-orange) ![1000-model](https://img.shields.io/badge/1%2C000--model%20clean%20S4-97.40%25-brightgreen)
+[![ci-smoke](https://github.com/wudahua/CrossCAD-IR-Bench/actions/workflows/ci-smoke.yml/badge.svg)](https://github.com/wudahua/CrossCAD-IR-Bench/actions/workflows/ci-smoke.yml) ![license](https://img.shields.io/badge/license-MIT-green) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![CrossCAD-IR](https://img.shields.io/badge/CrossCAD--IR-v1.5.0-blue) ![MCP_FreeCAD_MechDog](https://img.shields.io/badge/FreeCAD--MCP-v0.7.2-orange) ![1000-model](https://img.shields.io/badge/1%2C000--model%20clean%20S4-97.61%25-brightgreen)
 
-当前已完成 **Phase 9 / `BENCH-M7` `Profile 1.5.0` 千件野生实效复测**：基于 [`CrossCAD-IR v1.5.0`](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.5.0)（`d276d282`）与 [`MCP_FreeCAD_MechDog v0.7.0`](https://github.com/wudahua/MCP_FreeCAD_MechDog/releases/tag/v0.7.0)（`24106aff`）+ FreeCAD `1.1.1` / OCCT `7.8.1`，完成 **`1,000` 件**分层抽样复跑（`seed = 20261231`，2 分片 `--timeout 90`，`23m12s`）：严格主榜 **`937/962 = 97.40%`**（`DeepCAD 500/500 = 100%`、`Fusion 360 193/195 = 98.97%`、`FreeCAD-library 244/267 = 91.39%`、`circular_pattern 8/11 → 10/11`），全局 **`A=0`**、**`SKETCH_INTENT_UNEXPORTED=0`**、**`EXPORT_UNDECLARED_VENDOR_FIELD=0`**、**`INFRA=0`**；并实证定位两项关键发现：① **`P0-4` 上游 `v0.7.0` 回归**（`_freecad_worker.py` 在 `Part.Face.normalAt(u,v)` 已计入 `Orientation` 后又按 `Reversed` 二次取反，导致 `adjacent_normals` 硬过滤错拒真边、`chamfer 12/21 → 1/21`、`5` 件回归 `PASS → OCCT_DEGENERATE_CURVE`，已报请 `v0.7.1` 修复）；② **`P0-3 virtual_sharp` 野生触发 `0/445`**（Top 10 源件剖析证实未回收锚点主因为草图 X/Y 主轴引用 `geo_id in (-1, -2)`）。[M7 千件终榜](reports/batch_1000_v150/SUMMARY.md) · [Profile 1.5.0 实证报告](reports/batch_1000_v150/PROFILE_150_EMPIRICAL_REPORT.md) · [M6.2 历史千件](reports/batch_1000_v146_fc068/SUMMARY.md) · [ISO 4762 重算审计](reports/batch_1000_v146_fc068/ISO4762_OCCT_RECOMPUTE_AUDIT.md) · [RFC-004 实证评估](reports/rfc004_empirical_assessment_v146.md) · [S12 三核裁判](reports/s12_occt_referee_v142.md) · [20 件烟测](reports/latest_smoke_20.md) · [数据集许可](DATASET_LICENSES.md)
+当前已完成 **Phase 9 / `BENCH-M7.1` 验收复测**：基于 [`CrossCAD-IR v1.5.0`](https://github.com/wudahua/CrossCAD-IR/releases/tag/v1.5.0)（`d276d282`）与 [`MCP_FreeCAD_MechDog v0.7.2`](https://github.com/wudahua/MCP_FreeCAD_MechDog/releases/tag/v0.7.2)（`0cee0dba`）+ FreeCAD `1.1.1` / OCCT `7.8.1`，完成 **`1,000` 件**分层抽样复跑（`seed = 20261231`，2 分片 `--timeout 90`，`20m41s`）：严格主榜 **`939/962 = 97.61%`**（`DeepCAD 500/500 = 100%`、`Fusion 360 193/195 = 98.97%`、`FreeCAD-library 246/267 = 92.13%`），**`v0.7.0` 回归 7/7 全部闭环**（`chamfer 1/21 → 12/21`、`OCCT_DEGENERATE_CURVE 7 → 0`、`best_dist=inf = 0`、`crosscad-ir/1.5` 通过 `6/16 → 11/16`），**2.0 草图设计意图保留率创历史新高**（约束 **`5,819/5,882 = 98.93%`**、尺寸 **`1,586/1,588 = 99.87%`**、`144` 全约束草图），全局 **`A=0`**、**`SKETCH_INTENT_UNEXPORTED=0`**、**`EXPORT_UNDECLARED_VENDOR_FIELD=0`**、**`INFRA=0`**。[M7.1 千件终榜](reports/batch_1000_v150_fc072/SUMMARY.md) · [M7.1 验收报告](reports/batch_1000_v150_fc072/M7_1_VERIFICATION_REPORT.md) · [M7 实证报告](reports/batch_1000_v150/PROFILE_150_EMPIRICAL_REPORT.md) · [M6.2 历史千件](reports/batch_1000_v146_fc068/SUMMARY.md) · [ISO 4762 重算审计](reports/batch_1000_v146_fc068/ISO4762_OCCT_RECOMPUTE_AUDIT.md) · [S12 三核裁判](reports/s12_occt_referee_v142.md) · [20 件烟测](reports/latest_smoke_20.md) · [数据集许可](DATASET_LICENSES.md)
 
 > 用 1,000 份真实开源参数化模型给 [`CrossCAD-IR`](https://github.com/wudahua/CrossCAD-IR) 做「无头全量体检」，并用第三方 **OCCT** 给四核互通结果做「中立几何裁决」——**零外部 CAD 模型入库**，每项结论都可复现、可审计。
 
@@ -33,19 +33,20 @@
 
 ### 1. 千件分层压测终榜（`sample_1000_seed20261231`）
 
-| 指标 | M5 (`v1.4.2 / v0.5.1`) | M6.1 (`v1.4.6 / v0.6.6`) | M6.2 (`v1.4.6 / v0.6.8`) | **M7 (`v1.5.0 / v0.7.0`)** |
-| --- | ---: | ---: | ---: | ---: |
-| 并发配置与耗时 | 4 分片 (`16m13s`) | 4 分片 (`13m33s`) | 2 分片 / `90s` (`24m42s`) | **2 分片 / `90s` (`23m12s`)** |
-| `S1_transpiled`（→`S3` 合法编译） | 960/962 (99.79% clean) | 960/962 (99.79% clean) | 960/962 (99.79% clean) | **960/962 (99.79% clean)** |
-| **`S4_l3_reloaded_match` (Raw)** | 931/1,000 (93.10%) | 931/1,000 (93.10%) | 940/1,000 (94.00%) | **937/1,000 (93.70%)** |
-| **`S4_l3_reloaded_match` (Clean)** | 931/962 (96.78%) | 931/962 (96.78%) | 940/962 (97.71%) *(重算参考 `98.54%`)* | **937/962 (97.40%)** *(含 5 件 `P0-4` 回归)* |
-| **`DeepCAD` (500)** | 500/500 (100.00%) | 500/500 (100.00%) | 500/500 (100.00%) | **500/500 (100.00%)** |
-| **`Fusion 360 Gallery` (200, CC-BY-NC-4.0)** | 193/195 (98.97% clean) | 193/195 (98.97% clean) | 193/195 (98.97% clean) | **193/195 (98.97% clean)** |
-| **`FreeCAD-library` (300 @ `398e284626`)** | 238/267 (89.14% clean) | 238/267 (89.14% clean) | 247/267 (92.51% clean) | **244/267 (91.39% clean)** |
-| `A_protocol_semantic` / `SKETCH_INTENT_UNEXPORTED` / `UNDECLARED_VENDOR_FIELD` | `0 / — / —` | `0 / 0 / 0` | `0 / 0 / 0` | **`0 / 0 / 0`** |
-| `B / C / D / INFRA` | `2 / 29 / 38 / 0` | `2 / 29 / 38 / 0` | `2 / 20 / 38 / 0` | **`2 / 23 / 38 / 0`** |
+| 指标 | M6.2 (`v1.4.6 / v0.6.8`) | M7 (`v1.5.0 / v0.7.0`) | **M7.1 (`v1.5.0 / v0.7.2`)** |
+| --- | ---: | ---: | ---: |
+| 并发配置与耗时 | 2 分片 / `90s` (`24m42s`) | 2 分片 / `90s` (`23m12s`) | **2 分片 / `90s` (`20m41s`)** |
+| `S1_transpiled`（→`S3` 合法编译） | 960/962 (99.79% clean) | 960/962 (99.79% clean) | **960/962 (99.79% clean)** |
+| **`S4_l3_reloaded_match` (Raw)** | 940/1,000 (94.00%) | 937/1,000 (93.70%) | **939/1,000 (93.90%)** |
+| **`S4_l3_reloaded_match` (Clean)** | 940/962 (97.71%) *(重算参考 `98.54%`)* | 937/962 (97.40%) *(含 5 件 `P0-4` 回归)* | **939/962 (97.61%)** *(含 4 链轮抖动)* |
+| **`DeepCAD` (500)** | 500/500 (100.00%) | 500/500 (100.00%) | **500/500 (100.00%)** |
+| **`Fusion 360 Gallery` (200, CC-BY-NC-4.0)** | 193/195 (98.97% clean) | 193/195 (98.97% clean) | **193/195 (98.97% clean)** |
+| **`FreeCAD-library` (300 @ `398e284626`)** | 247/267 (92.51% clean) | 244/267 (91.39% clean) | **246/267 (92.13% clean)** |
+| `chamfer` / `OCCT_DEGENERATE_CURVE` | `12/21` / `1` | `1/21` / `7` | **`12/21` / `0` ✅** |
+| `A_protocol_semantic` / `SKETCH_INTENT_UNEXPORTED` / `UNDECLARED_VENDOR_FIELD` | `0 / 0 / 0` | `0 / 0 / 0` | **`0 / 0 / 0`** |
+| `B / C / D / INFRA` | `2 / 20 / 38 / 0` | `2 / 23 / 38 / 0` | **`2 / 21 / 38 / 0`** |
 
-> **2.0 草图设计意图与 `Profile 1.5.0` 野生基线（`FreeCAD-library` `sample_1000`）**：`225` 件带意图模型 / `409` 张草图（`139` 全约束），约束 **`6,332 → 5,882 → 5,502 / 69 RB`**（M6.2 为 `5,796 / 73`，下降因 6 件 `chamfer` 回归未完成 L3 编译），驱动尺寸 **`1,598 → 1,588 → 1,501 / 2 RB`**，`Drop Ext=460`、`Drop Unsup=445`（`virtual_sharp=0`，剖析系草图 X/Y 主轴引用 `geo_id -1/-2`），`SKETCH_INTENT_UNEXPORTED=0`、`UNDECLARED_VENDOR_FIELD=0`。明细见 [reports/batch_1000_v150/SUMMARY.md](reports/batch_1000_v150/SUMMARY.md) 与 [PROFILE_150_EMPIRICAL_REPORT.md](reports/batch_1000_v150/PROFILE_150_EMPIRICAL_REPORT.md)。
+> **2.0 草图设计意图新高（`FreeCAD-library` `sample_1000`）**：`225` 件带意图模型 / `409` 张草图（**`144`** 全约束），约束 **`6,332 → 5,882 → 5,819 / 63 RB`（导出后保留 `98.93%`）**，驱动尺寸 **`1,598 → 1,588 → 1,586 / 2 RB`（导出后保留 `99.87%`）**，`Drop Ext=460`、`Drop Unsup=445`（`virtual_sharp=0`，已纳入 `RFC-005` `@x_axis/@y_axis` 候选），`SKETCH_INTENT_UNEXPORTED=0`、`UNDECLARED_VENDOR_FIELD=0`。明细见 [reports/batch_1000_v150_fc072/SUMMARY.md](reports/batch_1000_v150_fc072/SUMMARY.md) 与 [M7_1_VERIFICATION_REPORT.md](reports/batch_1000_v150_fc072/M7_1_VERIFICATION_REPORT.md)。
 
 ### 2. 300 件固定基准五阶段演进（`M2 → M6`）
 
@@ -116,6 +117,7 @@ uv run crosscad-bench report \
 
 | 我想… | 查看文档 |
 | --- | --- |
+| 查看 `M7.1`（`v1.5.0 / v0.7.2`）千件验收终榜与 `P0-4` 闭环报告 | [reports/batch_1000_v150_fc072/SUMMARY.md](reports/batch_1000_v150_fc072/SUMMARY.md)、[M7_1_VERIFICATION_REPORT.md](reports/batch_1000_v150_fc072/M7_1_VERIFICATION_REPORT.md) |
 | 查看 `M7`（`v1.5.0 / v0.7.0`）千件终榜与 `Profile 1.5.0` 野生实证报告 | [reports/batch_1000_v150/SUMMARY.md](reports/batch_1000_v150/SUMMARY.md)、[PROFILE_150_EMPIRICAL_REPORT.md](reports/batch_1000_v150/PROFILE_150_EMPIRICAL_REPORT.md) |
 | 查看 `M6.2`（`v1.4.6 / v0.6.8`）千件终榜与 8 例螺钉 OCCT 重算审计 | [reports/batch_1000_v146_fc068/SUMMARY.md](reports/batch_1000_v146_fc068/SUMMARY.md)、[ISO4762_OCCT_RECOMPUTE_AUDIT.md](reports/batch_1000_v146_fc068/ISO4762_OCCT_RECOMPUTE_AUDIT.md) |
 | 查看 `M6.1`（`v1.4.6 / v0.6.6`）千件终榜与 `RFC-004` 收益估算 | [reports/batch_1000_v146/SUMMARY.md](reports/batch_1000_v146/SUMMARY.md)、[reports/rfc004_empirical_assessment_v146.md](reports/rfc004_empirical_assessment_v146.md) |
@@ -139,7 +141,8 @@ uv run crosscad-bench report \
 - **M6（已完成 · Phase 8.6 验收）**：升锁 `crosscad-ir@v1.4.5` + `MCP_FreeCAD_MechDog@v0.6.4`，全量开启 `verify_export(strict_intent=True, strict_fields=True)` 并上线 `sketch_intent_coverage` 聚合统计；复跑千件（`13m41s`，`930/962 = 96.67%`、`SKETCH_INTENT_UNEXPORTED=0`），产出 2.0 草图意图真实基线（`223` 模型 / `400` 草图 / 驱动尺寸保留率 `98.22%` / `0 RB`），精准披露 `fc_085` DogLeg 超时及 `fc_219`/`fc_225` `helix` 未声明字段。
 - **M6.1（已完成 · Phase 9 验收）**：升锁 `crosscad-ir@v1.4.6` + `MCP_FreeCAD_MechDog@v0.6.6`，三件专项 **3/3 闭环**（`fc_085` 恢复 `PASS_CORE_STRICT`，`fc_219`/`fc_225` 未声明字段清零）；千件复跑 **`13m33s`** 达 **`931/962 = 96.78%`**（`S1: 960/962 = 99.79%`、`A=0`、`SKETCH_INTENT_UNEXPORTED=0`、`EXPORT_UNDECLARED_VENDOR_FIELD=0`），并输出 31 件残余样本对 `RFC-004` 各候选项的预期收益估算。
 - **M6.2（已完成 · 验收）**：升锁 `MCP_FreeCAD_MechDog@v0.6.8`，千件复跑（2 分片 / `90s` / `24m42s`）严格主榜跃升至 **`940/962 = 97.71%`**（`FreeCAD-library 247/267 = 92.51%`，`+9` 新增通过；`circular_pattern 8/11`、`helix 1/2`、`sweep 1/4`；草图约束保留 **`98.54%`** / 尺寸保留 **`99.62%`**），并以 **OCCT `7.8.1`** 原位重算科学坐实 `8/8` 例 ISO 4762 螺钉仅差 `2.55e-15 ~ 2.28e-12`（重算参考 `948/962 = 98.54%`）。
-- **M7（已完成 · 交卷并报上游回归）**：升锁 `crosscad-ir@v1.5.0` + `MCP_FreeCAD_MechDog@v0.7.0`，上线 `Profile 1.5.0` 自动校验与采用度遥测；千件复跑（2 分片 / `90s` / `23m12s`）严格主榜 **`937/962 = 97.40%`**（`DeepCAD 500/500`、`Fusion 193/195`、`FreeCAD-library 244/267 = 91.39%`、`circular_pattern 8/11 → 10/11`、`A=0`、零未导出意图、零未声明字段）；实证定位 **`v0.7.0` `Face.normalAt` 二次取反回归**（`chamfer 12/21 → 1/21`，`5` 件回归待 `v0.7.1` 修复）与 **`P0-3 virtual_sharp` `0/445` 野生主轴锚点实情**。
+- **M7（已完成 · 验收）**：升锁 `crosscad-ir@v1.5.0` + `MCP_FreeCAD_MechDog@v0.7.0`，上线 `Profile 1.5.0` 自动校验与采用度遥测；千件复跑（2 分片 / `90s` / `23m12s`）严格主榜 `937/962 = 97.40%`；定位 `v0.7.0` `Face.normalAt` 二次取反回归与 `P0-3 virtual_sharp` `0/445` 野生主轴锚点实情（已入 `RFC-005`）。
+- **M7.1（已完成 · 交卷）**：升锁 `MCP_FreeCAD_MechDog@v0.7.2`（`0cee0dba`），千件复跑（2 分片 / `90s` / `20m41s`）严格主榜 **`939/962 = 97.61%`**（`FreeCAD-library 246/267 = 92.13%`），**`v0.7.0` `P0-4` 回归 7/7 闭环**（`chamfer 1/21 → 12/21`、`OCCT_DEGENERATE_CURVE 7 → 0`、`crosscad-ir/1.5` `6/16 → 11/16`），2.0 草图意图保留率创历史新高（约束 **`98.93%`**、尺寸 **`99.87%`**、全约束草图 **`144`**）。
 
 ---
 
@@ -171,7 +174,7 @@ uv run crosscad-bench report \
 | **SOLIDWORKS 工程图** | [Solidworks_AssetMate_MechDog](https://github.com/wudahua/Solidworks_AssetMate_MechDog) | 一条命令出工程图，覆盖出图、标注、自检与原生 BOM 明细表 | MIT |
 | **CATIA V5 建模** | [MCP_CATIA_MechDog](https://github.com/wudahua/MCP_CATIA_MechDog) | 一句话生成可编辑原生特征树，COM Automation 驱动 | MIT |
 | **FreeCAD 建模** | [MCP_FreeCAD_MechDog](https://github.com/wudahua/MCP_FreeCAD_MechDog) | 开源免费第 4 核，基于 OpenCASCADE（OCCT）实现可编辑参数化建模与跨核互通 | MIT |
-| **千件压测与几何裁判** | [CrossCAD-IR-Bench](https://github.com/wudahua/CrossCAD-IR-Bench)（本项目） | 1,000 份开源参数化模型无头长尾压测（M7 `v1.5.0 / v0.7.0` 严格总榜 `97.40%`：DeepCAD `100%` / Fusion `98.97%` / 野生 FreeCAD `91.39%`；历史最高 M6.2 `97.71%`）与第三方 OCCT 中立几何裁判 | MIT |
+| **千件压测与几何裁判** | [CrossCAD-IR-Bench](https://github.com/wudahua/CrossCAD-IR-Bench)（本项目） | 1,000 份开源参数化模型无头长尾压测（M7.1 `v1.5.0 / v0.7.2` 严格总榜 `97.61%`：DeepCAD `100%` / Fusion `98.97%` / 野生 FreeCAD `92.13%`；草图约束保留 `98.93%`）与第三方 OCCT 中立几何裁判 | MIT |
 
 ---
 

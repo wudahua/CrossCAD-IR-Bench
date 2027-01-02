@@ -1,0 +1,266 @@
+{
+  "b_transpiler_subreasons": [
+    {
+      "count": 2,
+      "dataset": "freecad_library",
+      "error_code": "GAP_UNSUPPORTED_FEATURE_TREE",
+      "sample_item_ids": [
+        "fc_054_led_holder_plug",
+        "fc_186_gt2pulley"
+      ]
+    }
+  ],
+  "by_dataset": {
+    "deepcad": {
+      "clean": 500,
+      "passed": 500,
+      "raw": 500
+    },
+    "freecad_library": {
+      "clean": 267,
+      "passed": 246,
+      "raw": 300
+    },
+    "fusion360_gallery": {
+      "clean": 195,
+      "passed": 193,
+      "raw": 200
+    }
+  },
+  "c_adapter_subreasons": [
+    {
+      "count": 19,
+      "dataset": "freecad_library",
+      "error_code": "BASELINE_FAIL",
+      "sample_item_ids": [
+        "fc_015_led_holder",
+        "fc_016_screw_m5x65_iso4762_",
+        "fc_028_sprocket_iso606_simp",
+        "fc_045_screw_m5x150_iso4762",
+        "fc_094_sk08"
+      ]
+    },
+    {
+      "count": 2,
+      "dataset": "fusion360_gallery",
+      "error_code": "OCCT_OTHER_BUILD_ERROR",
+      "sample_item_ids": [
+        "f360_107573_b6e2ab64_0001",
+        "f360_133564_b5340c41_0004"
+      ]
+    }
+  ],
+  "categories": {
+    "A_protocol_semantic": 0,
+    "B_transpiler_or_exporter": 2,
+    "C_adapter_or_kernel": 21,
+    "D_dirty_source_data": 38,
+    "INFRA_FETCH_ERROR": 0,
+    "PASS": 939
+  },
+  "funnel": {
+    "s1_transpiled": {
+      "clean_passed": 960,
+      "clean_rate": 0.997921,
+      "clean_total": 962,
+      "passed": 960,
+      "raw_rate": 0.96,
+      "raw_total": 1000
+    },
+    "s2_l0_valid": {
+      "clean_passed": 960,
+      "clean_rate": 0.997921,
+      "clean_total": 962,
+      "passed": 960,
+      "raw_rate": 0.96,
+      "raw_total": 1000
+    },
+    "s3_l2_compiled": {
+      "clean_passed": 960,
+      "clean_rate": 0.997921,
+      "clean_total": 962,
+      "passed": 960,
+      "raw_rate": 0.96,
+      "raw_total": 1000
+    },
+    "s4_l3_reloaded_match": {
+      "clean_passed": 939,
+      "clean_rate": 0.976091,
+      "clean_total": 962,
+      "passed": 939,
+      "raw_rate": 0.939,
+      "raw_total": 1000
+    }
+  },
+  "node_coverage": {
+    "chamfer": {
+      "in_s4_pass_items": 12,
+      "total_occurrences": 21
+    },
+    "circular_pattern": {
+      "in_s4_pass_items": 7,
+      "total_occurrences": 11
+    },
+    "combine": {
+      "in_s4_pass_items": 10,
+      "total_occurrences": 23
+    },
+    "extrude": {
+      "in_s4_pass_items": 2013,
+      "total_occurrences": 2063
+    },
+    "fillet": {
+      "in_s4_pass_items": 8,
+      "total_occurrences": 8
+    },
+    "helix": {
+      "in_s4_pass_items": 1,
+      "total_occurrences": 2
+    },
+    "hole": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 1
+    },
+    "linear_pattern": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 2
+    },
+    "loft": {
+      "in_s4_pass_items": 0,
+      "total_occurrences": 2
+    },
+    "mirror": {
+      "in_s4_pass_items": 3,
+      "total_occurrences": 3
+    },
+    "mirror_body": {
+      "in_s4_pass_items": 1,
+      "total_occurrences": 1
+    },
+    "revolve": {
+      "in_s4_pass_items": 67,
+      "total_occurrences": 84
+    },
+    "sketch": {
+      "in_s4_pass_items": 2082,
+      "total_occurrences": 2159
+    },
+    "sweep": {
+      "in_s4_pass_items": 1,
+      "total_occurrences": 4
+    }
+  },
+  "occt_referee": {
+    "checked_items": 0,
+    "worst_symmetric_max_mm": null
+  },
+  "profile15_adoption": {
+    "base_brep_nodes": 0,
+    "edge_anchor_adjacent_normals": 49,
+    "edge_anchor_full_loop": 21,
+    "extrude_draft_outer_cut": 0,
+    "extrude_region_anchors": 0,
+    "extrude_two_sided": 0,
+    "models_schema_15": 16,
+    "models_schema_15_s4_passed": 11,
+    "models_with_adjacent_normals": 16,
+    "models_with_draft_outer_cut": 0,
+    "models_with_full_loop": 9,
+    "models_with_region_anchors": 0,
+    "models_with_two_sided_extrude": 0,
+    "models_with_virtual_sharp": 0,
+    "virtual_sharp_refs": 0
+  },
+  "report_schema": "crosscad-bench-summary/1",
+  "self_heal_warnings": {},
+  "sketch_intent_coverage": {
+    "auxiliary_added": 0,
+    "by_dataset": {
+      "deepcad": {
+        "auxiliary_added": 0,
+        "constraints_exported": 0,
+        "constraints_retained": 0,
+        "constraints_rolled_back": 0,
+        "constraints_source": 0,
+        "dimensions_exported": 0,
+        "dimensions_retained": 0,
+        "dimensions_rolled_back": 0,
+        "dimensions_source": 0,
+        "dropped_external_relations": 0,
+        "dropped_unsupported_anchors": 0,
+        "fully_defined_sketches": 0,
+        "models_with_sketch_intent": 0,
+        "silent_unexported_count": 0,
+        "sketches_total": 1043,
+        "source_intent_available": false,
+        "undeclared_vendor_field_count": 0
+      },
+      "freecad_library": {
+        "auxiliary_added": 0,
+        "constraints_exported": 5882,
+        "constraints_retained": 5819,
+        "constraints_rolled_back": 63,
+        "constraints_source": 6332,
+        "dimensions_exported": 1588,
+        "dimensions_retained": 1586,
+        "dimensions_rolled_back": 2,
+        "dimensions_source": 1598,
+        "dropped_external_relations": 460,
+        "dropped_unsupported_anchors": 445,
+        "fully_defined_sketches": 144,
+        "models_with_sketch_intent": 225,
+        "silent_unexported_count": 0,
+        "sketches_total": 409,
+        "source_intent_available": true,
+        "undeclared_vendor_field_count": 0
+      },
+      "fusion360_gallery": {
+        "auxiliary_added": 0,
+        "constraints_exported": 0,
+        "constraints_retained": 0,
+        "constraints_rolled_back": 0,
+        "constraints_source": 0,
+        "dimensions_exported": 0,
+        "dimensions_retained": 0,
+        "dimensions_rolled_back": 0,
+        "dimensions_source": 0,
+        "dropped_external_relations": 0,
+        "dropped_unsupported_anchors": 0,
+        "fully_defined_sketches": 0,
+        "models_with_sketch_intent": 0,
+        "silent_unexported_count": 0,
+        "sketches_total": 707,
+        "source_intent_available": false,
+        "undeclared_vendor_field_count": 0
+      }
+    },
+    "constraints_exported": 5882,
+    "constraints_retained": 5819,
+    "constraints_rolled_back": 63,
+    "constraints_source": 6332,
+    "dimensions_exported": 1588,
+    "dimensions_retained": 1586,
+    "dimensions_rolled_back": 2,
+    "dimensions_source": 1598,
+    "dropped_external_relations": 460,
+    "dropped_unsupported_anchors": 445,
+    "fully_defined_sketches": 144,
+    "models_with_sketch_intent": 225,
+    "silent_unexported_count": 0,
+    "sketches_total": 2159,
+    "undeclared_vendor_field_count": 0
+  },
+  "totals": {
+    "clean_total": 962,
+    "dirty_excluded": 38,
+    "raw_total": 1000
+  },
+  "triage_A_candidates": [],
+  "unsupported_feature_types": [
+    {
+      "count": 2,
+      "share_of_flagged": 1.0,
+      "type_id": "Part::FeaturePython"
+    }
+  ]
+}

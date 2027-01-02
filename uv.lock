@@ -245,7 +245,7 @@ hf = [
 [package.metadata]
 requires-dist = [
     { name = "crosscad-ir", git = "https://github.com/wudahua/CrossCAD-IR?rev=v1.5.0" },
-    { name = "freecad-mcp", marker = "python_full_version >= '3.12' and extra == 'freecad'", git = "https://github.com/wudahua/MCP_FreeCAD_MechDog?rev=24106affb131b3e1e369e7ef92336145ed1e132a" },
+    { name = "freecad-mcp", marker = "python_full_version >= '3.12' and extra == 'freecad'", git = "https://github.com/wudahua/MCP_FreeCAD_MechDog?rev=0cee0dba226771cad6bf00bcd56ccaa13c3139ef" },
     { name = "huggingface-hub", marker = "extra == 'hf'", specifier = ">=0.24" },
     { name = "jsonschema", specifier = ">=4.20,<5" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8,<10" },
@@ -378,8 +378,8 @@ wheels = [
 
 [[package]]
 name = "freecad-mcp"
-version = "0.7.0"
-source = { git = "https://github.com/wudahua/MCP_FreeCAD_MechDog?rev=24106affb131b3e1e369e7ef92336145ed1e132a#24106affb131b3e1e369e7ef92336145ed1e132a" }
+version = "0.7.2"
+source = { git = "https://github.com/wudahua/MCP_FreeCAD_MechDog?rev=0cee0dba226771cad6bf00bcd56ccaa13c3139ef#0cee0dba226771cad6bf00bcd56ccaa13c3139ef" }
 dependencies = [
     { name = "anyio", version = "4.17.0", source = { registry = "https://pypi.org/simple" } },
     { name = "certifi" },
